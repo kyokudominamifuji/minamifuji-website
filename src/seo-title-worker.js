@@ -10,6 +10,7 @@ import paperGameHtml from "./tono-paper-game.js";
 import arigatoHtml from "./arigato-game.js";
 import miyakeHtml from "./miyake-game.js";
 import upgradeHomepage from "./homepage-upgrade.js";
+import applyEnglishFinalPass from "./en-final-pass.js";
 
 function ensureAssociationLink(html, path) {
   if (!["/", "/en", "/en/"].includes(path)) return html;
@@ -260,6 +261,8 @@ export default {
         '>音楽と人間の情熱を、講談という語りの力で描く新しい挑戦。</p>',
         '>A new challenge: portraying music and human passion through the storytelling power of Kōdan.</p>'
       );
+      // 届いた直後のHTMLから英語にする（SNSプレビュー・検索エンジン・JSなしの閲覧向け）。
+      html = applyEnglishFinalPass(html);
     }
 
     const headers = new Headers(response.headers);
