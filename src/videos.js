@@ -12,6 +12,7 @@
 //   upload_date  公開日 "YYYY-MM-DD"（検索エンジン向けの動画データに必要）
 //   duration     長さ "M:SS"（表示用。わからなければ空でよい）
 //   home: false  トップページに出さない（/english-kodan だけに出す）
+//   hidden: true  サイトに出さない（ファイルは残して、あとで編集・再利用する）
 //
 // 例:
 // {
@@ -29,6 +30,7 @@ const VIDEOS = [
     src: "/videos/english-kodan/nobunaga-1582.mp4",
     poster: "/videos/english-kodan/nobunaga-1582.webp",
     vertical: true,
+    hidden: true, // 2026-11-30 オーナー指示で非表示。複数の場面を編集した10秒ほどの1本に差し替える予定
     category: "english",
     title_ja: "信長と「いちごパンツ」",
     title_en: "Nobunaga’s strawberry pants",
@@ -41,6 +43,7 @@ const VIDEOS = [
     src: "/videos/english-kodan/why-subtitles.mp4",
     poster: "/videos/english-kodan/why-subtitles.webp",
     vertical: true,
+    hidden: true, // 2026-11-30 オーナー指示で非表示。複数の場面を編集した10秒ほどの1本に差し替える予定
     category: "english",
     home: false,
     title_ja: "字幕は手づくり",
@@ -54,6 +57,7 @@ const VIDEOS = [
     src: "/videos/english-kodan/on-stage.mp4",
     poster: "/videos/english-kodan/on-stage.webp",
     vertical: true,
+    hidden: true, // 2026-11-30 オーナー指示で非表示。複数の場面を編集した10秒ほどの1本に差し替える予定
     category: "english",
     title_ja: "語りと英語字幕",
     title_en: "Japanese on stage, English on screen",
@@ -92,7 +96,7 @@ function isSelfHosted(v) {
 }
 
 export function approvedVideos(filter = () => true) {
-  return VIDEOS.filter(v => v && (VALID_ID.test(v.youtube_id || "") || isSelfHosted(v)) && filter(v));
+  return VIDEOS.filter(v => v && !v.hidden && (VALID_ID.test(v.youtube_id || "") || isSelfHosted(v)) && filter(v));
 }
 
 // 1本ぶんのカード。押すまで YouTube を読み込まない（表示速度・プライバシーのため）。
