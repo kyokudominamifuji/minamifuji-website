@@ -41,7 +41,7 @@ function renderEvent(e) {
     : "";
   const flyerSrc = e.flyer_url;
   const flyer = flyerSrc
-    ? `<figure class="event-flyer"><a href="${esc(flyerSrc)}" target="_blank" rel="noopener noreferrer"><img src="${esc(flyerSrc)}" alt="${esc(e.title_ja || "公演チラシ")}" loading="lazy"></a><figcaption data-ja="チラシをタップすると拡大できます" data-en="Tap the flyer to enlarge">チラシをタップすると拡大できます</figcaption></figure>`
+    ? `<figure class="event-flyer"><a href="${esc(flyerSrc)}" target="_blank" rel="noopener noreferrer"><img src="${esc(flyerSrc)}" alt="${esc(e.title_ja || "公演チラシ")}" data-en-alt="${esc((e.title_en || e.title_ja || "Performance flyer") + (e.title_en ? " — performance flyer" : ""))}" loading="lazy"></a><figcaption data-ja="チラシをタップすると拡大できます" data-en="Tap the flyer to enlarge">チラシをタップすると拡大できます</figcaption></figure>`
     : "";
 
   const capacity = hasCapacity
@@ -79,6 +79,7 @@ const MEDIA = [
     outlet_ja: "Yahoo!ニュース エキスパート",
     outlet_en: "Yahoo! News Japan (Expert)",
     title: "【富士市】英語字幕付き講談! 富士市出身の講談師・旭堂南不二さんが挑む新境地 ‘Kodan’",
+    title_en: "[Fuji City] Kōdan with English subtitles: Fuji-born storyteller Kyokudo Minamifuji breaks new ground with ‘Kodan’ (article in Japanese)",
     summary_ja: "英語字幕付きの講談への挑戦と、富士駅前のゲストハウス「富士と碧」での講談会が、日英併記で紹介されました。",
     summary_en: "A bilingual feature on Minamifuji's English-subtitled Kōdan and his performances at Guesthouse Fuji to Ao near Fuji Station.",
     // 記事は配信終了（2026-11 確認）。リンク切れのため url は付けない
@@ -91,8 +92,8 @@ export function mediaSectionMarkup() {
   const items = MEDIA.map(m => `<li class="mf-media-item">
           <div class="mf-media-meta"><span>${esc(m.date)}</span><span data-ja="${esc(m.outlet_ja)}" data-en="${esc(m.outlet_en || m.outlet_ja)}">${esc(m.outlet_ja)}</span></div>
           ${m.url
-            ? `<a class="mf-media-title" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.title)} ↗</a>`
-            : `<span class="mf-media-title is-static">${esc(m.title)}</span>`}
+            ? `<a class="mf-media-title" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" data-ja="${esc(m.title)} ↗" data-en="${esc(m.title_en || m.title)} ↗">${esc(m.title)} ↗</a>`
+            : `<span class="mf-media-title is-static" data-ja="${esc(m.title)}" data-en="${esc(m.title_en || m.title)}">${esc(m.title)}</span>`}
           ${m.ended ? `<small class="mf-media-note" data-ja="※記事の配信は終了しています" data-en="This article is no longer available online.">※記事の配信は終了しています</small>` : ""}
           <p data-ja="${esc(m.summary_ja)}" data-en="${esc(m.summary_en || m.summary_ja)}">${esc(m.summary_ja)}</p>
         </li>`).join("\n        ");
@@ -226,15 +227,16 @@ function startTime(e) {
   return m ? `${e.date}T${m[1].padStart(2, "0")}:${m[2]}:00+09:00` : e.date;
 }
 
-function eventJsonLd(e) {
-  const [venueName, ...rest] = String(e.venue_ja || "").split(/\s*·\s*/);
+function eventJsonLd(e, lang = "ja") {
+  const en = lang === "en";
+  const [venueName, ...rest] = String((en && e.venue_en) || e.venue_ja || "").split(/\s*·\s*/);
   const address = rest.join(" ").replace(/（[^）]*）/g, "").trim();
   const price = (String(e.price_ja || "").match(/([\d,]+)\s*円/) || [])[1];
   const piece = minamifujiPiece(e);
   const data = {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: e.title_ja,
+    name: (en && e.title_en) || e.title_ja,
     startDate: startTime(e),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -243,10 +245,12 @@ function eventJsonLd(e) {
       name: venueName,
       address: { "@type": "PostalAddress", streetAddress: address || venueName, addressCountry: "JP" }
     },
-    description: [e.category_ja, e.tagline_ja || (piece.ja ? `旭堂南不二『${piece.ja}』` : ""), e.time_ja, e.price_ja].filter(Boolean).join(" ／ "),
-    performer: { "@type": "Person", name: "旭堂南不二", alternateName: "Kyokudo Minamifuji", url: `${SITE_ORIGIN}/` },
-    url: `${SITE_ORIGIN}/#stage`,
-    inLanguage: "ja"
+    description: en
+      ? [e.category_en, e.tagline_en, e.time_en, e.price_en].filter(Boolean).join(" / ")
+      : [e.category_ja, e.tagline_ja || (piece.ja ? `旭堂南不二『${piece.ja}』` : ""), e.time_ja, e.price_ja].filter(Boolean).join(" ／ "),
+    performer: { "@type": "Person", name: en ? "Kyokudo Minamifuji" : "旭堂南不二", alternateName: en ? "旭堂南不二" : "Kyokudo Minamifuji", url: `${SITE_ORIGIN}/` },
+    url: `${SITE_ORIGIN}${en ? "/en/" : "/"}#stage`,
+    inLanguage: lang
   };
   if (e.flyer_url) data.image = [new URL(e.flyer_url, SITE_ORIGIN).href];
   if (price) {
@@ -261,7 +265,7 @@ function eventJsonLd(e) {
   return data;
 }
 
-async function eventsMarkup() {
+async function eventsMarkup(lang = "ja") {
   try {
     const minute = Math.floor(Date.now() / 60000);
     const res = await fetch(`${EVENTS_URL}?v=${minute}`, {
@@ -281,7 +285,7 @@ async function eventsMarkup() {
       .filter(e => e.date < today && e.archive !== false)
       .sort((a, b) => b.date.localeCompare(a.date));
 
-    const ld = upcoming.map(eventJsonLd);
+    const ld = upcoming.map(e => eventJsonLd(e, lang));
     const jsonLd = ld.length
       ? `<script type="application/ld+json" id="mf-events-ld">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`
       : "";
@@ -313,7 +317,8 @@ export default {
       .replace("高座だけでなく、大学で講談を教え、講演やワークショップにも取り組んでいます。世界に向けては、英語での導入と日本語の講談、英語字幕による発信も準備しています。", "講談会やイベントでの高座に加え、講演やワークショップにも取り組んでいます。世界に向けては、英語での導入と日本語の講談、英語字幕による発信も準備しています。")
       .replace("講談会・イベント出演、大学・文化施設での講演、ワークショップ、取材・企画のご相談はメールでお問い合わせください。", "講談会・イベント出演、文化施設などでの講演、ワークショップ、取材・企画のご相談はメールでお問い合わせください。");
 
-    const { upcoming, past, jsonLd } = await eventsMarkup();
+    const path = new URL(request.url).pathname;
+    const { upcoming, past, jsonLd } = await eventsMarkup(path === "/en" || path.startsWith("/en/") ? "en" : "ja");
     html = html.replace(/<article class="event">[\s\S]*?<\/article>/, () => upcoming + "\n" + past);
     if (jsonLd) html = html.replace("</head>", () => jsonLd + "\n</head>");
 

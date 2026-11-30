@@ -44,7 +44,9 @@ function seoHead(lang) {
           "https://www.kamigata-kodan.jp/index.php/member/minamihuji",
           "https://www.instagram.com/373.fuji/"
         ],
-        "description": "静岡県富士市出身の講談師。日本各地で高座に立ち、歴史と物語を今を生きる人へ届ける。",
+        "description": lang === "en"
+          ? "A Japanese Kodan storyteller from Fuji City, Shizuoka, bringing history and stories to today's audiences across Japan."
+          : "静岡県富士市出身の講談師。日本各地で高座に立ち、歴史と物語を今を生きる人へ届ける。",
         "birthPlace": {
           "@type": "Place",
           "name": "Fuji City, Shizuoka, Japan"
@@ -113,7 +115,7 @@ function applyEnglishServerHints(html) {
       document.querySelectorAll('[data-en]').forEach(function(el){
         var text=el.getAttribute('data-en');
         if(text===null)return;
-        if(text.indexOf('\\\\n')>=0){el.innerHTML=text.split('\\\\n').join('<br>');}
+        if(text.indexOf('\\n')>=0){el.innerHTML=text.split('\\n').join('<br>');}
         else{el.textContent=text;}
       });
       var btn=document.getElementById('langBtn');
