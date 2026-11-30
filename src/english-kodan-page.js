@@ -41,7 +41,7 @@ const T = {
     h1: "言葉の壁を越える、講談。",
     h1sub: "KŌDAN WITHOUT BORDERS",
     lead: "語りは日本語のまま。英語字幕が、物語の扉をひらきます。<br>日本語がわからない方も、張り扇の音と語りの熱を、その場で味わえる講談です。",
-    ctaSchedule: "公演日程を見る",
+    ctaSchedule: "動画を見る",
     ctaInvite: "出演を相談する",
     aboutEyebrow: "ABOUT",
     aboutH: "英語字幕講談とは",
@@ -50,7 +50,7 @@ const T = {
       "旭堂南不二の英語字幕講談では、語りはいつもの日本語のまま、内容を英語字幕で映し出します。言葉がわからなくても、物語の筋と登場人物の気持ちを追いかけながら、生の高座を楽しめます。"
     ],
     videoEyebrow: "WATCH",
-    videoH: "高座の様子",
+    videoH: "動画で見る、英語字幕講談",
     photosH: "公演の様子",
     howEyebrow: "HOW IT WORKS",
     howH: "字幕の仕組み",
@@ -105,7 +105,7 @@ const T = {
     h1: "Kōdan Without Borders",
     h1sub: "言葉の壁を越える、講談。",
     lead: "The story is told in Japanese, as it always has been. English subtitles open the door.<br>Even without a word of Japanese, you can feel the crack of the fan and the heat of the telling — live, in the room.",
-    ctaSchedule: "See performance dates",
+    ctaSchedule: "Watch the clips",
     ctaInvite: "Invite Minamifuji",
     aboutEyebrow: "ABOUT",
     aboutH: "What is English-subtitled kōdan?",
@@ -114,7 +114,7 @@ const T = {
       "In Kyokudo Minamifuji's English-subtitled performances, the story is told in Japanese while English subtitles appear on screen — so you can follow the plot and the characters as the performance unfolds."
     ],
     videoEyebrow: "WATCH",
-    videoH: "On stage",
+    videoH: "Watch: kōdan with live English subtitles",
     photosH: "From the performances",
     howEyebrow: "HOW IT WORKS",
     howH: "How the subtitles work",
@@ -407,12 +407,13 @@ ${VIDEO_STYLE}
       <p class="ek-h1sub" lang="${en ? "ja" : "en"}">${esc(t.h1sub)}</p>
       <p class="ek-lead">${t.lead}</p>
       <div class="ek-actions">
-        <a class="ek-btn primary" href="#schedule">${esc(t.ctaSchedule)}</a>
+        ${videos.length ? `<a class="ek-btn primary" href="#video">${esc(t.ctaSchedule)}</a>` : `<a class="ek-btn primary" href="#schedule">${esc(en ? "See performance dates" : "公演日程を見る")}</a>`}
         <a class="ek-btn" href="#invite">${esc(t.ctaInvite)}</a>
       </div>
     </div>
   </section>
 
+${videoSection}
   <section class="ek-section" aria-labelledby="ek-about-h">
     <div class="ek-wrap">
       <p class="ek-eyebrow">${t.aboutEyebrow}</p>
@@ -420,7 +421,7 @@ ${VIDEO_STYLE}
       <div class="ek-copy">${t.about.map(p => `<p>${esc(p)}</p>`).join("")}</div>
     </div>
   </section>
-${videoSection}${photoSection}
+${photoSection}
   <section class="ek-section dark" aria-labelledby="ek-how-h">
     <div class="ek-wrap">
       <p class="ek-eyebrow">${t.howEyebrow}</p>

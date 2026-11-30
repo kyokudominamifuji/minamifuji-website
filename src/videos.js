@@ -4,6 +4,8 @@
 //
 // 項目:
 //   youtube_id   YouTube の動画ID（https://www.youtube.com/watch?v=XXXX の XXXX）
+//   または src / poster  サイトから直接配信する短い動画（assets/videos/ に置く。1本25MB未満）と、その表紙画像
+//   vertical: true  縦長（スマホ撮影の 9:16）
 //   category     "intro"（紹介） / "classic"（古典講談） / "english"（英語字幕講談） / "original"（創作講談）
 //   title_ja, title_en           動画の題
 //   description_ja, description_en  ひとこと紹介（検索エンジン向けの説明にも使う）
@@ -22,7 +24,45 @@
 //   upload_date: "2026-12-01",
 //   duration: "3:20"
 // }
-const VIDEOS = [];
+const VIDEOS = [
+  {
+    src: "/videos/english-kodan/nobunaga-1582.mp4",
+    poster: "/videos/english-kodan/nobunaga-1582.webp",
+    vertical: true,
+    category: "english",
+    title_ja: "信長と「いちごパンツ」",
+    title_en: "Nobunaga’s strawberry pants",
+    description_ja: "本能寺の変は1582年。「いち・ご・パン・ツ」の語呂合わせも、英語字幕で海外のお客様に伝わります。",
+    description_en: "How do Japanese students remember 1582, the year warlord Oda Nobunaga fell at Honnō-ji? With a pun: i-chi-go pan-tsu (1-5-8-2) sounds like “strawberry pants.”",
+    upload_date: "2026-11-30",
+    duration: "0:26"
+  },
+  {
+    src: "/videos/english-kodan/why-subtitles.mp4",
+    poster: "/videos/english-kodan/why-subtitles.webp",
+    vertical: true,
+    category: "english",
+    home: false,
+    title_ja: "字幕は手づくり",
+    title_en: "He built the subtitles himself",
+    description_ja: "海外の方にも講談を届けたい。高座で、英語字幕のしくみを自分でつくった理由を語ります。",
+    description_en: "Why go to the trouble? On stage, Minamifuji explains that he made the subtitle system himself — so visitors from abroad can enjoy kōdan too.",
+    upload_date: "2026-11-30",
+    duration: "0:18"
+  },
+  {
+    src: "/videos/english-kodan/on-stage.mp4",
+    poster: "/videos/english-kodan/on-stage.webp",
+    vertical: true,
+    category: "english",
+    title_ja: "語りと英語字幕",
+    title_en: "Japanese on stage, English on screen",
+    description_ja: "日本語の語りに合わせて、英語字幕がスクリーンに映ります。",
+    description_en: "The story is told in Japanese; English subtitles appear on the screen as he speaks.",
+    upload_date: "2026-11-30",
+    duration: "0:13"
+  }
+];
 
 export default VIDEOS;
 
@@ -44,28 +84,54 @@ function esc(value = "") {
 
 const VALID_ID = /^[A-Za-z0-9_-]{11}$/;
 
+const VALID_SRC = /^\/videos\/[a-z0-9\/_-]+\.mp4$/;
+const VALID_POSTER = /^\/videos\/[a-z0-9\/_-]+\.(webp|jpe?g|png)$/;
+
+function isSelfHosted(v) {
+  return VALID_SRC.test(v.src || "") && VALID_POSTER.test(v.poster || "");
+}
+
 export function approvedVideos(filter = () => true) {
-  return VIDEOS.filter(v => v && VALID_ID.test(v.youtube_id || "") && filter(v));
+  return VIDEOS.filter(v => v && (VALID_ID.test(v.youtube_id || "") || isSelfHosted(v)) && filter(v));
 }
 
 // 1本ぶんのカード。押すまで YouTube を読み込まない（表示速度・プライバシーのため）。
 export function videoCard(v, lang) {
   const en = lang === "en";
   const title = (en && v.title_en) || v.title_ja || v.title_en || "";
+  const desc = (en && v.description_en) || v.description_ja || "";
   const cat = VIDEO_CATEGORY[v.category] || null;
   const label = en ? `Play video: ${title}` : `動画を再生：${title}`;
-  return `<figure class="mfv-card">
-      <button type="button" class="mfv-play" data-mfv-id="${esc(v.youtube_id)}" data-mfv-title="${esc(title)}" aria-label="${esc(label)}">
-        <img src="https://i.ytimg.com/vi/${esc(v.youtube_id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+  const self = isSelfHosted(v);
+  const source = self ? `data-mfv-src="${esc(v.src)}"` : `data-mfv-id="${esc(v.youtube_id)}"`;
+  const thumb = self
+    ? `<img src="${esc(v.poster)}" alt="" width="${v.vertical ? 720 : 1280}" height="${v.vertical ? 1280 : 720}" loading="lazy" decoding="async">`
+    : `<img src="https://i.ytimg.com/vi/${esc(v.youtube_id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">`;
+  return `<figure class="mfv-card${v.vertical ? " mfv-vertical" : ""}">
+      <button type="button" class="mfv-play" ${source} data-mfv-title="${esc(title)}" aria-label="${esc(label)}">
+        ${thumb}
         <span class="mfv-icon" aria-hidden="true"></span>
         ${v.duration ? `<span class="mfv-time">${esc(v.duration)}</span>` : ""}
       </button>
-      <figcaption>${cat ? `<small>${esc(en ? cat.en : cat.ja)}</small>` : ""}<b>${esc(title)}</b></figcaption>
+      <figcaption>${cat ? `<small>${esc(en ? cat.en : cat.ja)}</small>` : ""}<b>${esc(title)}</b>${desc ? `<span>${esc(desc)}</span>` : ""}</figcaption>
     </figure>`;
 }
 
 export function videoJsonLd(v, lang) {
   const en = lang === "en";
+  if (isSelfHosted(v)) {
+    const origin = "https://kyokudominamifuji.com";
+    return {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: (en && v.title_en) || v.title_ja,
+      description: (en && v.description_en) || v.description_ja || (en && v.title_en) || v.title_ja,
+      thumbnailUrl: origin + v.poster,
+      uploadDate: v.upload_date,
+      contentUrl: origin + v.src,
+      ...(v.duration ? { duration: "PT" + v.duration.replace(/^(\d+):(\d+)$/, (m, a, b) => (Number(a) ? a + "M" : "") + Number(b) + "S") } : {})
+    };
+  }
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
@@ -87,11 +153,14 @@ export const VIDEO_STYLE = `
 .mfv-icon:after{content:"";position:absolute;left:24px;top:19px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
 .mfv-time{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:.75rem;padding:1px 6px}
 .mfv-play:focus-visible{outline:3px solid #b1884f;outline-offset:3px}
-.mfv-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.mfv-card iframe,.mfv-card video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#11100d}
+.mfv-vertical .mfv-play,.mfv-vertical video{aspect-ratio:9/16}
+.mfv-row:has(.mfv-vertical){grid-auto-columns:min(56vw,240px)}
 .mfv-card figcaption{padding-top:10px;line-height:1.6}
 .mfv-card figcaption small{display:block;color:#b1884f;font-size:.72rem;letter-spacing:.14em;font-weight:800}
-.mfv-card figcaption b{font-weight:700;font-size:.95rem}
-@media (min-width:900px){.mfv-row{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}}
+.mfv-card figcaption b{display:block;font-weight:700;font-size:.95rem}
+.mfv-card figcaption span{display:block;margin-top:4px;color:#756d62;font-size:.82rem;line-height:1.65}
+@media (min-width:900px){.mfv-row{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.mfv-row:has(.mfv-vertical){grid-template-columns:repeat(auto-fill,minmax(200px,240px))}}
 `;
 
 // 押したときだけ iframe に差し替える。Google アナリティクスがあれば再生を記録する（個人を特定する情報は送らない）。
@@ -100,6 +169,15 @@ export const VIDEO_SCRIPT = `<script id="mfv-script">
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.mfv-play');
     if(!b)return;
+    var src=b.getAttribute('data-mfv-src');
+    if(src&&/^\\/videos\\/[a-z0-9\\/_-]+\\.mp4$/.test(src)){
+      var v=document.createElement('video');
+      v.src=src;v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
+      v.setAttribute('aria-label',b.getAttribute('data-mfv-title')||'');
+      b.replaceWith(v);
+      if(typeof window.gtag==='function')window.gtag('event','video_play',{video_id:src,page_path:location.pathname});
+      return;
+    }
     var id=b.getAttribute('data-mfv-id');
     if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
     var f=document.createElement('iframe');
