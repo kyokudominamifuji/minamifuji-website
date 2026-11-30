@@ -27,6 +27,22 @@
 // }
 const VIDEOS = [
   {
+    // 2026-12-01 いろいろな高座を編集した15秒の1本（音なし。三味線の音は本人の録音が届いたら入れる）
+    src: "/videos/scenes/minamifuji-scenes.mp4",
+    poster: "/videos/scenes/minamifuji-scenes.webp",
+    vertical: true,
+    category: "intro",
+    title_ja: "高座めぐり 15秒",
+    title_en: "Fifteen seconds, many stages",
+    description_ja: "大須演芸場、畳の座敷、三味線講談、そして英語字幕の講談まで。",
+    description_en: "A variety theater in Nagoya, a tatami room, kōdan with shamisen — and kōdan with live English subtitles.",
+    upload_date: "2026-12-01",
+    duration: "0:15",
+    // 1本だけのとき、トップページで動画の横に並べる場面の一覧
+    scenes_ja: ["大須演芸場（名古屋）", "畳の座敷での講談会", "三味線講談", "英語字幕つきの講談"],
+    scenes_en: ["A variety theater in Nagoya", "A kōdan gathering on tatami", "Kōdan with shamisen", "Kōdan with live English subtitles"]
+  },
+  {
     src: "/videos/english-kodan/nobunaga-1582.mp4",
     poster: "/videos/english-kodan/nobunaga-1582.webp",
     vertical: true,

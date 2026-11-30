@@ -6,7 +6,7 @@
 - `flyers/` : 公演チラシ
 - `logos/` : ロゴ
 - `og/` : SNSでシェアされたときの画像（1200×630）
-- 今後、必要に応じて `stage/`（高座写真）を追加
+- `stage/` : 高座・道具の写真（トップページ「高座の風景」。一覧と説明文は `src/gallery.js`）
 
 ## ファイル名ルール
 
@@ -35,3 +35,4 @@
 - `flyers/2026-11-21-fuji-to-ao-kodanseki.jpeg` — 第10回・第11回 富士と碧講談席
 - `flyers/2026-12-05-gannoji-kodankai.jpeg` — 第41回 願王寺講談会
 - `flyers/2027-01-09-nagoya-kodankai.jpeg` — 新春 第53回 名古屋講談会
+- `stage/*.webp` — 高座の風景（2026-12-01 追加。元は本人の Instagram / Facebook。SNSの文字入れは切り取り済み）
