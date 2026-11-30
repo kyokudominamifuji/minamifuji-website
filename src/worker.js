@@ -55,6 +55,7 @@ function renderEvent(e) {
         <div class="date"><div class="year">${esc(year)}</div><div class="day">${esc(`${month}.${day}`)}</div><div class="dow">${esc(weekday(e.date))}</div></div>
         <div>
           <div class="eyebrow" data-ja="${esc(e.category_ja)}" data-en="${esc(e.category_en)}">${esc(e.category_ja)}</div>
+          ${e.subtitles_en ? `<a class="event-subtitles" href="/english-kodan" data-ja="英語字幕あり" data-en="English subtitles">英語字幕あり</a>` : ""}
           <h3 data-ja="${esc(e.title_ja)}" data-en="${esc(e.title_en || e.title_ja)}">${esc(e.title_ja)}</h3>
           <p class="tagline" data-ja="${esc(e.tagline_ja)}" data-en="${esc(e.tagline_en || e.tagline_ja)}">${esc(e.tagline_ja)}</p>
           <div class="facts">
@@ -111,12 +112,12 @@ const INVITE = [
   ["学校・大学", "Schools & universities", "講談の授業・ワークショップ。英語字幕付きなら留学生や国際交流の場にも。", "Kōdan classes and workshops — with English subtitles for international students and exchange events."],
   ["企業・団体", "Companies & organizations", "「物語で伝える」話し方の研修、記念行事や懇親会での一席。", "Storytelling and speaking workshops, or a performance for anniversaries and gatherings."],
   ["自治体・観光・博物館", "Local government, tourism & museums", "地域の歴史や人物を題材にした創作講談。オーダーメイドもご相談ください。", "Original kōdan based on local history and people — custom pieces available."],
-  ["インバウンド・国際交流", "Inbound tourism & international exchange", "英語字幕付きで、日本語がわからなくても楽しめる講談体験。", "An English-subtitled kōdan experience anyone can enjoy, no Japanese required."],
+  ["インバウンド・国際交流", "Inbound tourism & international exchange", "英語字幕付きで、日本語がわからなくても楽しめる講談体験。", "An English-subtitled kōdan experience anyone can enjoy, no Japanese required.", "/english-kodan"],
   ["地域のイベント・お祭り", "Community events & festivals", "三味線・音楽・マジックなど、ほかの芸との共演企画も。", "Collaborations with shamisen, music, magic and other performing arts."]
 ];
 
 export function inviteSectionMarkup() {
-  const items = INVITE.map(([tja, ten, dja, den]) => `<li><b data-ja="${esc(tja)}" data-en="${esc(ten)}">${esc(tja)}</b><p data-ja="${esc(dja)}" data-en="${esc(den)}">${esc(dja)}</p></li>`).join("\n        ");
+  const items = INVITE.map(([tja, ten, dja, den, href]) => `<li><b data-ja="${esc(tja)}" data-en="${esc(ten)}">${esc(tja)}</b><p data-ja="${esc(dja)}" data-en="${esc(den)}">${esc(dja)}</p>${href ? `<a class="mf-invite-more" href="${esc(href)}" data-ja="英語字幕講談について →" data-en="About English-subtitled kōdan →">英語字幕講談について →</a>` : ""}</li>`).join("\n        ");
   return `<section class="mf-invite" id="invite">
     <div class="wrap">
       <div class="eyebrow">INVITE</div>
