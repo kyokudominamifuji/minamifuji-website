@@ -15,13 +15,6 @@ const PHOTOS = [
     alt_en: "Minamifuji playing the shamisen as he tells a story, in front of a gold folding screen"
   },
   {
-    src: "/images/stage/2025-09-osu-engeijo.webp", w: 701, h: 909,
-    title: "大須演芸場", note: "第十二回 いちの会・特別講談会（2025年9月）",
-    title_en: "Ōsu Engeijō theater, Nagoya", note_en: "A special kōdan program, September 2025",
-    alt: "大須演芸場の舞台に並ぶ演者と客席",
-    alt_en: "Performers lined up on the stage of the Ōsu Engeijō variety theater, with the audience in front"
-  },
-  {
     src: "/images/stage/2026-08-fuji-hs-alumni-ukiyoe.webp", w: 1110, h: 582,
     title: "浮世絵を映して", note: "富士高校OB会での講談（2026年8月）",
     title_en: "With ukiyo-e on the screen", note_en: "At the Fuji High School alumni gathering, August 2026",
@@ -64,6 +57,13 @@ const PHOTOS = [
     alt_en: "Minamifuji smiling at the storyteller’s desk, with a golden temple altar behind him"
   },
   {
+    src: "/images/stage/2025-09-osu-engeijo.webp", w: 701, h: 909,
+    title: "大須演芸場", note: "第十二回 いちの会・特別講談会（2025年9月）",
+    title_en: "Ōsu Engeijō theater, Nagoya", note_en: "A special kōdan program, September 2025",
+    alt: "大須演芸場の舞台に並ぶ演者と客席",
+    alt_en: "Performers lined up on the stage of the Ōsu Engeijō variety theater, with the audience in front"
+  },
+  {
     src: "/images/stage/shakudai-harisen.webp", w: 720, h: 748,
     title: "釈台と張り扇", note: "講談師の道具",
     title_en: "Desk and paper fan", note_en: "A storyteller’s tools: the shakudai and harisen",
@@ -81,6 +81,14 @@ const PHOTOS = [
 
 export default PHOTOS;
 
+// 写真の先頭に置く短い動画（押すまで読み込まない。再生のしくみは videos.js の VIDEO_SCRIPT）
+export const SCENE_VIDEO = {
+  src: "/videos/scenes/minamifuji-scenes.mp4",
+  poster: "/videos/scenes/minamifuji-scenes.webp",
+  label: "動画を再生：これまでの高座（15秒）",
+  label_en: "Play video: scenes from the stage (15 seconds)"
+};
+
 function esc(value = "") {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -93,7 +101,14 @@ export function gallerySectionMarkup(en) {
   if (!PHOTOS.length) return "";
   // data-ja / data-en は、ページ上の言語切り替え（JS）と en-final-pass.js 用
   const t = (ja, eng, tag, attrs = "") => `<${tag}${attrs} data-ja="${esc(ja)}" data-en="${esc(eng)}">${esc(en ? eng : ja)}</${tag}>`;
-  const items = PHOTOS.map(p => `<figure class="mf-scene">
+  const v = SCENE_VIDEO;
+  const video = v ? `<figure class="mf-scene mf-scene-video">
+        <button type="button" class="mfv-play" data-mfv-src="${esc(v.src)}" data-mfv-title="${esc(en ? v.label_en : v.label)}" aria-label="${esc(en ? v.label_en : v.label)}" data-en-aria-label="${esc(v.label_en)}">
+          <img src="${esc(v.poster)}" width="720" height="1280" alt="" loading="lazy" decoding="async">
+          <span class="mf-scene-play" aria-hidden="true"></span>
+        </button>
+      </figure>\n      ` : "";
+  const items = video + PHOTOS.map(p => `<figure class="mf-scene">
         <img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="${esc(en ? p.alt_en : p.alt)}" data-en-alt="${esc(p.alt_en)}" loading="lazy" decoding="async">
         <figcaption>${t(p.title, p.title_en, "b")}${t(p.note, p.note_en, "span")}</figcaption>
       </figure>`).join("\n      ");
@@ -125,6 +140,13 @@ export const GALLERY_STYLE = `<style id="mf-scenes-style">
 .mf-scene figcaption{display:flex;flex-direction:column;gap:2px;padding:11px 2px 0 12px;margin-left:1px;border-left:2px solid #b1884f;line-height:1.55}
 .mf-scene figcaption b{font:600 .98rem/1.5 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;letter-spacing:.02em}
 .mf-scene figcaption span{color:#756d62;font-size:.78rem;line-height:1.6}
+.mf-scene-video .mfv-play{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;background:#15130f;cursor:pointer;overflow:hidden}
+.mf-scene-video .mfv-play img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.9)}
+.mf-scene-video video{display:block;width:100%;aspect-ratio:9/16;background:#15130f}
+.mf-scene-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(21,19,15,.28);backdrop-filter:blur(2px);transition:background .3s ease,transform .3s ease}
+.mf-scene-play:after{content:"";position:absolute;left:22px;top:18px;border-style:solid;border-width:10px 0 10px 15px;border-color:transparent transparent transparent #fff}
+.mf-scene-video .mfv-play:hover .mf-scene-play{background:rgba(21,19,15,.5);transform:scale(1.05)}
+.mf-scene-video .mfv-play:focus-visible{outline:2px solid #b1884f;outline-offset:3px}
 @media(max-width:899px){.mf-scenes-grid{column-count:2;column-gap:14px}.mf-scene{margin-bottom:20px}}
 @media(max-width:700px){
   .mf-scenes{padding:60px 0 64px}

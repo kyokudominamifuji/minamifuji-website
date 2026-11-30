@@ -31,6 +31,7 @@ const VIDEOS = [
     src: "/videos/scenes/minamifuji-scenes.mp4",
     poster: "/videos/scenes/minamifuji-scenes.webp",
     vertical: true,
+    home: false, // 2026-12-01 オーナー指示：トップ上部には出さず、「高座の風景」の写真の中に置く（src/gallery.js の SCENE_VIDEO）
     category: "intro",
     title_ja: "高座めぐり 15秒",
     title_en: "Fifteen seconds, many stages",

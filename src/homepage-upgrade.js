@@ -114,7 +114,11 @@ export default function upgradeHomepage(html,path) {
   const enPath = path !== "/";
   if (!html.includes('id="scenes"')) {
     const gallery = gallerySectionMarkup(enPath);
-    if (gallery) html = html.replace('<section class="mf-invite" id="invite">', () => gallery + '\n  <section class="mf-invite" id="invite">').replace("</head>", () => GALLERY_STYLE + "\n</head>");
+    if (gallery) {
+      html = html.replace('<section class="mf-invite" id="invite">', () => gallery + '\n  <section class="mf-invite" id="invite">').replace("</head>", () => GALLERY_STYLE + "\n</head>");
+      // 写真の中の動画を、押したときに再生する（動画欄がないときだけ追加）
+      if (gallery.includes("data-mfv-src") && !html.includes('id="mfv-script"')) html = html.replace("</body>", () => VIDEO_SCRIPT + "\n</body>");
+    }
   }
   // 上部メニューの「出演依頼」は「こんな場にお呼びください」欄へ（欄の中のボタンからお問い合わせへ進む）
   html = html.replace(/<a href="#contact"( data-ja="出演依頼")/g, '<a href="#invite"$1');
