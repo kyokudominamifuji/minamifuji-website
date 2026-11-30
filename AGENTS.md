@@ -30,7 +30,8 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 | URL | 担当ファイル | 備考 |
 |---|---|---|
 | `/` `/en/` | Worker の重ね構成 | トップページ |
-| `/events/2026-11-01` | brand-worker.js | 11/1 特別公演 |
+| `/events/2026-11-01` | seo-title-worker.js（`novemberArchivePage`） | 11/1 特別公演の記録（終了）。印刷済みQRの遷移先なのでURLは変えない。brand-worker.js / type-worker.js に残る旧ページ・旧チラシのコードは使われていない |
+| `/english-kodan` `/en/english-kodan` | english-kodan-page.js | 英語字幕講談の特設ページ（日英）。seo-title-worker から直接返す。字幕ツールへのリンクは載せない。料金・所要時間は本人確認まで載せない。写真は `PHOTOS` に追加 |
 | `/robots.txt` `/sitemap.xml` | seo-worker.js | |
 | `/games/tono` | tono-game.js | 殿のお気持ち（大喜利）。**1.9MBあるので丸ごと読まない** |
 | `/games/tono-paper` | tono-paper-game.js | 紙で回答版（試作） |
@@ -56,8 +57,16 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - チラシ画像は `assets/images/flyers/YYYY-MM-DD-公演名.jpeg` に置き、`flyer_url` は `/images/flyers/...` と書く
 - 終わった公演は自動で「これまでの公演」（`#archive`、年ごと・新しい順）に移る。載せたくない公演は `"archive": false`
 - これからの公演は Google 検索向けの公演データ（schema.org Event）を自動で出す。日時は `time_ja` の「○○:○○開演」、料金は `price_ja` の最初の「○円」から読む
-- 任意の項目: `detail_url`（詳細ページへのリンク）、`featured: true`（目立つ枠で表示）
+- 任意の項目: `detail_url`（詳細ページへのリンク）、`featured: true`（目立つ枠で表示）、
+  `subtitles_en: true`（英語字幕あり。公演カードにバッジが付き、/english-kodan に表示される）
 - 特定の公演IDをコードに直接書かない。必要な違いは events.json の項目で表す
+
+## 動画
+
+- `src/videos.js` に YouTube の動画を追加する。**本人が承認した実在の動画だけ**。項目の説明はファイル冒頭
+- 動画があるときだけ、トップのヒーロー直後に「まずは講談を観てみる」が出る（最大4本。`home: false` で除外）。
+  `category: "english"` の動画は /english-kodan にも出る
+- 押すまで YouTube を読み込まない（自動再生なし）。再生は GA の `video_play` イベントで数える
 
 ## 画像
 
