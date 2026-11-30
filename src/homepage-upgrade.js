@@ -11,7 +11,7 @@ function addWatchFirst(html, en) {
     <div class="wrap">
       <div class="eyebrow">WATCH</div>
       <h2 id="mf-watch-title">${en ? "Watch kōdan first" : "まずは講談を観てみる"}</h2>
-      <p class="mf-watch-lead">${en ? "A taste of the stage — tap to play." : "高座の空気を、まずは映像で。"}</p>
+      <p class="mf-watch-lead">${en ? "Short clips from the stage — told in Japanese, with live English subtitles. Tap to play." : "高座の空気を、まずは映像で。"}</p>
       <div class="mfv-row">${videos.map(v => videoCard(v, lang)).join("")}</div>
       ${videos.some(v => v.category === "english") ? `<a class="mf-watch-more" href="${en ? "/en/english-kodan" : "/english-kodan"}">${en ? "About English-subtitled kōdan →" : "英語字幕講談について →"}</a>` : ""}
     </div>

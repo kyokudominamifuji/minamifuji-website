@@ -30,10 +30,10 @@ const VIDEOS = [
     poster: "/videos/english-kodan/nobunaga-1582.webp",
     vertical: true,
     category: "english",
-    title_ja: "1582年の覚え方",
-    title_en: "How to remember 1582",
-    description_ja: "本能寺の変の年「1582」の覚え方を語る場面。語りに合わせて、英語字幕がスクリーンに映ります。",
-    description_en: "A scene about remembering 1582, the year of the Honnōji Incident. English subtitles follow the Japanese storytelling on screen.",
+    title_ja: "信長と「いちごパンツ」",
+    title_en: "Nobunaga’s strawberry pants",
+    description_ja: "本能寺の変は1582年。「いち・ご・パン・ツ」の語呂合わせも、英語字幕で海外のお客様に伝わります。",
+    description_en: "How do Japanese students remember 1582, the year warlord Oda Nobunaga fell at Honnō-ji? With a pun: i-chi-go pan-tsu (1-5-8-2) sounds like “strawberry pants.”",
     upload_date: "2026-11-30",
     duration: "0:26"
   },
@@ -43,22 +43,22 @@ const VIDEOS = [
     vertical: true,
     category: "english",
     home: false,
-    title_ja: "なぜ英語字幕をつけるのか",
-    title_en: "Why English subtitles?",
-    description_ja: "高座で、英語字幕講談に取り組む理由を語る場面。",
-    description_en: "On stage, Minamifuji explains why he performs kōdan with English subtitles.",
+    title_ja: "字幕は手づくり",
+    title_en: "He built the subtitles himself",
+    description_ja: "海外の方にも講談を届けたい。高座で、英語字幕のしくみを自分でつくった理由を語ります。",
+    description_en: "Why go to the trouble? On stage, Minamifuji explains that he made the subtitle system himself — so visitors from abroad can enjoy kōdan too.",
     upload_date: "2026-11-30",
-    duration: "0:25"
+    duration: "0:18"
   },
   {
     src: "/videos/english-kodan/on-stage.mp4",
     poster: "/videos/english-kodan/on-stage.webp",
     vertical: true,
     category: "english",
-    title_ja: "高座の様子",
-    title_en: "On stage",
-    description_ja: "語りに合わせて、英語字幕がスクリーンに映る様子。",
-    description_en: "English subtitles appear on screen as the story is told.",
+    title_ja: "語りと英語字幕",
+    title_en: "Japanese on stage, English on screen",
+    description_ja: "日本語の語りに合わせて、英語字幕がスクリーンに映ります。",
+    description_en: "The story is told in Japanese; English subtitles appear on the screen as he speaks.",
     upload_date: "2026-11-30",
     duration: "0:13"
   }
@@ -99,6 +99,7 @@ export function approvedVideos(filter = () => true) {
 export function videoCard(v, lang) {
   const en = lang === "en";
   const title = (en && v.title_en) || v.title_ja || v.title_en || "";
+  const desc = (en && v.description_en) || v.description_ja || "";
   const cat = VIDEO_CATEGORY[v.category] || null;
   const label = en ? `Play video: ${title}` : `動画を再生：${title}`;
   const self = isSelfHosted(v);
@@ -112,7 +113,7 @@ export function videoCard(v, lang) {
         <span class="mfv-icon" aria-hidden="true"></span>
         ${v.duration ? `<span class="mfv-time">${esc(v.duration)}</span>` : ""}
       </button>
-      <figcaption>${cat ? `<small>${esc(en ? cat.en : cat.ja)}</small>` : ""}<b>${esc(title)}</b></figcaption>
+      <figcaption>${cat ? `<small>${esc(en ? cat.en : cat.ja)}</small>` : ""}<b>${esc(title)}</b>${desc ? `<span>${esc(desc)}</span>` : ""}</figcaption>
     </figure>`;
 }
 
@@ -157,7 +158,8 @@ export const VIDEO_STYLE = `
 .mfv-row:has(.mfv-vertical){grid-auto-columns:min(56vw,240px)}
 .mfv-card figcaption{padding-top:10px;line-height:1.6}
 .mfv-card figcaption small{display:block;color:#b1884f;font-size:.72rem;letter-spacing:.14em;font-weight:800}
-.mfv-card figcaption b{font-weight:700;font-size:.95rem}
+.mfv-card figcaption b{display:block;font-weight:700;font-size:.95rem}
+.mfv-card figcaption span{display:block;margin-top:4px;color:#756d62;font-size:.82rem;line-height:1.65}
 @media (min-width:900px){.mfv-row{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.mfv-row:has(.mfv-vertical){grid-template-columns:repeat(auto-fill,minmax(200px,240px))}}
 `;
 
