@@ -1,5 +1,28 @@
 import { mediaSectionMarkup, inviteSectionMarkup } from "./worker.js";
+import { approvedVideos, videoCard, videoJsonLd, VIDEO_STYLE, VIDEO_SCRIPT } from "./videos.js";
 /* Visual-only homepage uplift; event data and ticket links remain unchanged. */
+
+// 「まずは講談を観てみる」：src/videos.js に承認済みの動画があるときだけ、ヒーローの直後に出す。
+function addWatchFirst(html, en) {
+  const videos = approvedVideos(v => v.home !== false).slice(0, 4);
+  if (!videos.length || html.includes('id="watch"')) return html;
+  const lang = en ? "en" : "ja";
+  const section = `<section class="mf-watch" id="watch" aria-labelledby="mf-watch-title">
+    <div class="wrap">
+      <div class="eyebrow">WATCH</div>
+      <h2 id="mf-watch-title">${en ? "Watch kōdan first" : "まずは講談を観てみる"}</h2>
+      <p class="mf-watch-lead">${en ? "A taste of the stage — tap to play." : "高座の空気を、まずは映像で。"}</p>
+      <div class="mfv-row">${videos.map(v => videoCard(v, lang)).join("")}</div>
+      ${videos.some(v => v.category === "english") ? `<a class="mf-watch-more" href="${en ? "/en/english-kodan" : "/english-kodan"}">${en ? "About English-subtitled kōdan →" : "英語字幕講談について →"}</a>` : ""}
+    </div>
+  </section>`;
+  const ld = `<script type="application/ld+json" id="mf-videos-ld">${JSON.stringify(videos.map(v => videoJsonLd(v, lang))).replace(/</g, "\\u003c")}</script>`;
+  const style = `<style id="mf-watch-style">.mf-watch{padding:64px 0;background:#fffdf8}.mf-watch h2{margin:8px 0 6px;font:500 clamp(1.7rem,5vw,2.8rem)/1.35 "Yu Mincho","Hiragino Mincho ProN",serif}.mf-watch-lead{margin:0 0 22px;color:#756d62}.mf-watch-more{display:inline-block;margin-top:14px;font-weight:700;color:#9f2d26}${VIDEO_STYLE}</style>`;
+  return html
+    .replace(/(<section class="hero"[\s\S]*?<\/section>)/, m => m + "\n" + section)
+    .replace("</head>", ld + style + "\n</head>")
+    .replace("</body>", VIDEO_SCRIPT + "\n</body>");
+}
 
 function threePillarEnhancements(html, path) {
   const en = path === "/en" || path === "/en/";
@@ -235,6 +258,13 @@ header{background:rgba(19,18,16,.95)!important;backdrop-filter:blur(12px);-webki
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.navlinks a{transition:none}}
 </style>`;
   html = html.replace("</head>",style+"\n</head>");
+  html = addWatchFirst(html, en);
+  html = html.replace("</head>", `<style id="mf-subtitles-badge">
+.event .event-subtitles{display:inline-block;margin:2px 0 8px;padding:2px 10px;border:1px solid #9f2d26;color:#9f2d26;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-decoration:none}
+.event .event-subtitles:hover,.event .event-subtitles:focus-visible{background:#9f2d26;color:#fff}
+.mf-invite .mf-invite-more{display:inline-block;margin-top:6px;font-size:.85rem;font-weight:700;color:#9f2d26}
+</style>
+</head>`);
   html = threePillarEnhancements(html, path);
   return html.replace("</head>","\n<style id=\"mf-three-paths-style\">\n#mf-three-paths{padding:78px 0 90px;background:#1b1b1a;color:#f4eee5}\n#mf-three-paths .mf-path-intro{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:32px}\n#mf-three-paths .mf-path-eyebrow{display:block;font-size:.75rem;letter-spacing:.19em;color:#d6b67b;font-weight:800}\n#mf-three-paths h2{margin:12px 0 0;font:500 clamp(2rem,4.8vw,3.5rem)/1.35 \"Yu Mincho\",\"Hiragino Mincho ProN\",serif;letter-spacing:.01em}\n#mf-three-paths .mf-path-intro>p{max-width:430px;color:#d7cfc2;line-height:1.9;margin:0}\n#mf-three-paths .mf-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}\n#mf-three-paths .mf-path-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:28px 25px 30px;border:1px solid rgba(217,189,137,.34);background:rgba(255,255,255,.025)}\n#mf-three-paths .mf-path-number{font:800 .71rem/1.6 system-ui,sans-serif;letter-spacing:.17em;color:#d6b67b}\n#mf-three-paths .mf-path-card h3{font:600 clamp(1.25rem,2vw,1.55rem)/1.55 \"Yu Mincho\",\"Hiragino Mincho ProN\",serif;margin:19px 0 10px}\n#mf-three-paths .mf-path-card p{color:#d4cec3;font-size:.9rem;line-height:1.85;margin:0 0 28px;flex:1}\n#mf-three-paths .mf-path-card a{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid #cfab75;color:#f5e5ce;text-decoration:none;font-weight:700;font-size:.86rem}\n#mf-three-paths .mf-path-card a:hover,#mf-three-paths .mf-path-card a:focus-visible{color:#fff;border-bottom-color:#fff}\n.contact .mf-inquiry-helpers{margin-top:22px;padding:20px 22px;max-width:570px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.075)}\n.contact .mf-inquiry-helpers p{margin:0 0 14px;color:#f8e5de;font-size:.88rem;line-height:1.8}\n.contact .mf-inquiry-helpers a{display:inline-flex;align-items:center;gap:9px;font-weight:800;color:#fff;border-bottom:1px solid rgba(255,255,255,.8);text-decoration:none;padding-bottom:4px}\n@media(max-width:850px){\n  .mf-dock.mf-dock-three{grid-template-columns:1fr 1fr 1fr;gap:6px}\n  .mf-dock.mf-dock-three a{font-size:.8rem;white-space:nowrap;padding:8px 3px}\n  #mf-three-paths{padding:60px 0 66px}\n  #mf-three-paths .mf-path-intro{grid-template-columns:1fr;gap:12px}\n  #mf-three-paths .mf-path-grid{grid-template-columns:1fr;gap:12px}\n  #mf-three-paths .mf-path-card{padding:22px}\n  #mf-three-paths .mf-path-card h3{margin:11px 0 6px}\n  #mf-three-paths .mf-path-card p{margin-bottom:14px}\n}\n@media(max-width:360px){.mf-dock.mf-dock-three a{font-size:.74rem}}\n</style>"+"\n</head>");
 };

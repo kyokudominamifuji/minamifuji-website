@@ -1,3 +1,4 @@
+import { englishKodanResponse, ENGLISH_KODAN_PATHS } from "./english-kodan-page.js";
 import igaSubtitlesHtml from "./iga-subtitles.js";
 import classSubtitlesHtml from "./class-subtitles.js";
 import classSubtitlesMobileHtml from "./class-subtitles-mobile.js";
@@ -220,6 +221,10 @@ export default {
         }
       });
     }
+    // 英語字幕講談の特設ページ（日英）。重ね構成を通さず、このページだけで完結させる。
+    if ([...ENGLISH_KODAN_PATHS.ja, ...ENGLISH_KODAN_PATHS.en].includes(path)) {
+      return englishKodanResponse(path);
+    }
     // 旧URL /index.html はトップページへ転送。
     if (path === "/index.html") return Response.redirect(new URL("/", request.url).toString(), 301);
     if (path === "/en/index.html") return Response.redirect(new URL("/en/", request.url).toString(), 301);
@@ -252,6 +257,7 @@ export default {
 
     const url = new URL(request.url);
     if (url.pathname === "/en" || url.pathname.startsWith("/en/")) {
+      html = html.replaceAll('href="/english-kodan"', 'href="/en/english-kodan"');
       html = html.replace(
         '>鍵盤に命を吹き込んだ男たち</h4>',
         '>The Men Who Breathed Life into the Keys</h4>'

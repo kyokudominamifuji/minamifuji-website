@@ -1,0 +1,114 @@
+// 講談動画の一覧。トップページ「まずは講談を観てみる」と /english-kodan に表示する。
+//
+// ★ 本人が承認した実在の動画だけを追加すること。空のあいだは、どちらのページにも動画の欄は出ない。
+//
+// 項目:
+//   youtube_id   YouTube の動画ID（https://www.youtube.com/watch?v=XXXX の XXXX）
+//   category     "intro"（紹介） / "classic"（古典講談） / "english"（英語字幕講談） / "original"（創作講談）
+//   title_ja, title_en           動画の題
+//   description_ja, description_en  ひとこと紹介（検索エンジン向けの説明にも使う）
+//   upload_date  公開日 "YYYY-MM-DD"（検索エンジン向けの動画データに必要）
+//   duration     長さ "M:SS"（表示用。わからなければ空でよい）
+//   home: false  トップページに出さない（/english-kodan だけに出す）
+//
+// 例:
+// {
+//   youtube_id: "XXXXXXXXXXX",
+//   category: "english",
+//   title_ja: "英語字幕講談『○○』（抜粋）",
+//   title_en: "English-subtitled kōdan: ○○ (excerpt)",
+//   description_ja: "富士と碧講談席での高座より。",
+//   description_en: "From a performance at Guesthouse Fuji to Ao.",
+//   upload_date: "2026-12-01",
+//   duration: "3:20"
+// }
+const VIDEOS = [];
+
+export default VIDEOS;
+
+export const VIDEO_CATEGORY = {
+  intro: { ja: "紹介", en: "Introduction" },
+  classic: { ja: "古典講談", en: "Classic kōdan" },
+  english: { ja: "英語字幕講談", en: "With English subtitles" },
+  original: { ja: "創作講談", en: "Original kōdan" }
+};
+
+function esc(value = "") {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+const VALID_ID = /^[A-Za-z0-9_-]{11}$/;
+
+export function approvedVideos(filter = () => true) {
+  return VIDEOS.filter(v => v && VALID_ID.test(v.youtube_id || "") && filter(v));
+}
+
+// 1本ぶんのカード。押すまで YouTube を読み込まない（表示速度・プライバシーのため）。
+export function videoCard(v, lang) {
+  const en = lang === "en";
+  const title = (en && v.title_en) || v.title_ja || v.title_en || "";
+  const cat = VIDEO_CATEGORY[v.category] || null;
+  const label = en ? `Play video: ${title}` : `動画を再生：${title}`;
+  return `<figure class="mfv-card">
+      <button type="button" class="mfv-play" data-mfv-id="${esc(v.youtube_id)}" data-mfv-title="${esc(title)}" aria-label="${esc(label)}">
+        <img src="https://i.ytimg.com/vi/${esc(v.youtube_id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+        <span class="mfv-icon" aria-hidden="true"></span>
+        ${v.duration ? `<span class="mfv-time">${esc(v.duration)}</span>` : ""}
+      </button>
+      <figcaption>${cat ? `<small>${esc(en ? cat.en : cat.ja)}</small>` : ""}<b>${esc(title)}</b></figcaption>
+    </figure>`;
+}
+
+export function videoJsonLd(v, lang) {
+  const en = lang === "en";
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: (en && v.title_en) || v.title_ja,
+    description: (en && v.description_en) || v.description_ja || (en && v.title_en) || v.title_ja,
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg`,
+    uploadDate: v.upload_date,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube_id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${v.youtube_id}`
+  };
+}
+
+export const VIDEO_STYLE = `
+.mfv-row{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,340px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.mfv-card{margin:0;scroll-snap-align:start}
+.mfv-play{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#11100d;cursor:pointer;overflow:hidden}
+.mfv-play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
+.mfv-icon{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(159,45,38,.92)}
+.mfv-icon:after{content:"";position:absolute;left:24px;top:19px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.mfv-time{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:.75rem;padding:1px 6px}
+.mfv-play:focus-visible{outline:3px solid #b1884f;outline-offset:3px}
+.mfv-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.mfv-card figcaption{padding-top:10px;line-height:1.6}
+.mfv-card figcaption small{display:block;color:#b1884f;font-size:.72rem;letter-spacing:.14em;font-weight:800}
+.mfv-card figcaption b{font-weight:700;font-size:.95rem}
+@media (min-width:900px){.mfv-row{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}}
+`;
+
+// 押したときだけ iframe に差し替える。Google アナリティクスがあれば再生を記録する（個人を特定する情報は送らない）。
+export const VIDEO_SCRIPT = `<script id="mfv-script">
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.mfv-play');
+    if(!b)return;
+    var id=b.getAttribute('data-mfv-id');
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+    f.title=b.getAttribute('data-mfv-title')||'';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;
+    b.replaceWith(f);
+    if(typeof window.gtag==='function')window.gtag('event','video_play',{video_id:id,page_path:location.pathname});
+  });
+})();
+</script>`;
