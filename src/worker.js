@@ -27,6 +27,50 @@ function weekday(dateString) {
   return labels[new Date(`${dateString}T12:00:00+09:00`).getDay()] || "";
 }
 
+// 公演ごとの「地図」「カレンダーに追加」。events.json の会場・時間から作る（外部APIは使わない）。
+function venueQuery(e) {
+  const [name, ...rest] = String(e.venue_ja || "").split(/\s*·\s*/);
+  const address = rest.join(" ").replace(/（[^）]*）/g, "").trim();
+  return [name, address].filter(Boolean).join(" ");
+}
+
+function calendarDates(e) {
+  const ymd = String(e.date || "").replace(/-/g, "");
+  if (!/^\d{8}$/.test(ymd)) return "";
+  const start = String(e.time_ja || "").match(/(\d{1,2}):(\d{2})\s*開演/);
+  if (!start) {
+    const next = new Date(`${e.date}T12:00:00+09:00`);
+    next.setUTCDate(next.getUTCDate() + 1);
+    return `${ymd}/${next.toISOString().slice(0, 10).replace(/-/g, "")}`;
+  }
+  const end = String(e.time_ja || "").match(/(\d{1,2}):(\d{2})\s*(?:頃)?終演/);
+  const sh = Number(start[1]), sm = Number(start[2]);
+  const [eh, em] = end ? [Number(end[1]), Number(end[2])] : [sh + 2, sm];
+  const t = (h, m) => `${String(h).padStart(2, "0")}${String(m).padStart(2, "0")}00`;
+  return `${ymd}T${t(sh, sm)}/${ymd}T${t(eh, em)}`;
+}
+
+function eventTools(e) {
+  const q = venueQuery(e);
+  const dates = calendarDates(e);
+  const links = [];
+  if (q) {
+    links.push(`<a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer" data-ja="地図を見る ↗" data-en="Map ↗">地図を見る ↗</a>`);
+  }
+  if (dates) {
+    const url = en => "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+      action: "TEMPLATE",
+      text: en ? `${e.title_en || e.title_ja || ""} (Kyokudo Minamifuji)` : `${e.title_ja || ""}（旭堂南不二）`,
+      dates,
+      ctz: "Asia/Tokyo",
+      location: String((en && e.venue_en) || e.venue_ja || "").replace(/\s*·\s*/, " "),
+      details: (en ? [e.time_en, e.price_en, "https://kyokudominamifuji.com/en/#stage"] : [e.time_ja, e.price_ja, "https://kyokudominamifuji.com/#stage"]).filter(Boolean).join("\n")
+    }).toString();
+    links.push(`<a href="${esc(url(false))}" data-en-href="${esc(url(true))}" target="_blank" rel="noopener noreferrer" data-ja="カレンダーに追加 ↗" data-en="Add to calendar ↗">カレンダーに追加 ↗</a>`);
+  }
+  return links.length ? `<div class="event-tools">${links.join("")}</div>` : "";
+}
+
 function renderEvent(e) {
   const [year, month, day] = String(e.date || "").split("-");
   const hasCapacity = Boolean(e.capacity_ja || e.capacity_en);
@@ -48,7 +92,7 @@ function renderEvent(e) {
     ? `<div class="fact"><small data-ja="定員" data-en="CAPACITY">定員</small><b data-ja="${esc(capacityJa)}" data-en="${esc(capacityEn || capacityJa)}">${esc(capacityJa)}</b></div>`
     : "";
   const program = e.program_ja
-    ? `<div class="event-program"><small data-ja="演目" data-en="PROGRAM">演目</small><p data-ja="${esc(e.program_ja)}" data-en="${esc(e.program_en || e.program_ja)}">${esc(e.program_ja)}</p></div>`
+    ? `<details class="event-program"><summary><small data-ja="演目・出演者を見る" data-en="SEE THE PROGRAM">演目・出演者を見る</small></summary><p data-ja="${esc(e.program_ja)}" data-en="${esc(e.program_en || e.program_ja)}">${esc(e.program_ja)}</p></details>`
     : "";
 
   return `<article class="event" data-event-id="${esc(e.id || e.date)}"${e.featured ? ' data-featured="true"' : ""}>
@@ -67,6 +111,7 @@ function renderEvent(e) {
           ${program}
           ${flyer}
           <div class="event-actions">${reservation}${detailLink}</div>
+          ${eventTools(e)}
         </div>
       </article>`;
 }
@@ -109,24 +154,67 @@ export function mediaSectionMarkup() {
 }
 
 // 出演・講演のご依頼先の例（「こんな場にお呼びください」）
+// 出演依頼のプラン（「こんな場にお呼びください」）。料金・所要時間は本人が確定するまで載せない。
 const INVITE = [
-  ["学校・大学", "Schools & universities", "講談の授業・ワークショップ。英語字幕付きなら留学生や国際交流の場にも。", "Kōdan classes and workshops — with English subtitles for international students and exchange events."],
-  ["企業・団体", "Companies & organizations", "「物語で伝える」話し方の研修、記念行事や懇親会での一席。", "Storytelling and speaking workshops, or a performance for anniversaries and gatherings."],
-  ["自治体・観光・博物館", "Local government, tourism & museums", "地域の歴史や人物を題材にした創作講談。オーダーメイドもご相談ください。", "Original kōdan based on local history and people — custom pieces available."],
-  ["インバウンド・国際交流", "Inbound tourism & international exchange", "英語字幕付きで、日本語がわからなくても楽しめる講談体験。", "An English-subtitled kōdan experience anyone can enjoy, no Japanese required.", "/english-kodan"],
-  ["地域のイベント・お祭り", "Community events & festivals", "三味線・音楽・マジックなど、ほかの芸との共演企画も。", "Collaborations with shamisen, music, magic and other performing arts."]
+  {
+    ja: "古典講談", en: "Classic kōdan",
+    for_ja: "講談会・地域の催し・文化施設・お祭り", for_en: "Kōdan nights, community events, cultural venues, festivals",
+    body_ja: "太閤記・難波戦記・赤穂義士伝など、語り継がれてきた名作から、場とお客様に合わせて一席を。三味線・音楽・マジックなどとの共演企画も。",
+    body_en: "Time-honoured tales of Hideyoshi, the Siege of Osaka, the 47 Rōnin and more — chosen for your audience. Collaborations with shamisen, music or magic are also possible."
+  },
+  {
+    ja: "英語字幕講談", en: "Kōdan with English subtitles",
+    for_ja: "宿泊施設・観光施設・国際交流・インバウンド", for_en: "Hotels, tourist sites, international exchange, inbound tourism",
+    body_ja: "語りは日本語のまま、英語字幕をスクリーンに。日本語がわからない方も、日本の方も一緒に楽しめます。",
+    body_en: "Told in Japanese, with English subtitles on screen — so visitors from abroad and Japanese guests can enjoy it together.",
+    note_ja: "字幕を映すモニターまたはスクリーンを使います", note_en: "A monitor or screen is used for the subtitles",
+    href: "/english-kodan", more_ja: "英語字幕講談について →", more_en: "About English-subtitled kōdan →"
+  },
+  {
+    ja: "学校・大学向け講談", en: "Schools & universities",
+    for_ja: "小・中・高校、大学、留学生の授業や交流会", for_en: "Schools, universities, classes with international students",
+    body_ja: "講談の鑑賞に、授業やワークショップを組み合わせて。英語字幕付きなら、留学生も一緒に楽しめます。",
+    body_en: "A live performance combined with kōdan classes or workshops. With English subtitles, international students can join in too."
+  },
+  {
+    ja: "企業研修・講演", en: "Corporate training & talks",
+    for_ja: "企業・団体の研修、記念行事、懇親会", for_en: "Company training, anniversaries, receptions",
+    body_ja: "漫才・教壇・経営を経た講談師が、「物語で伝える」話し方を研修や講演で。記念行事や懇親会での一席も。",
+    body_en: "A storyteller with a background in comedy, teaching and business shares how to communicate through stories — as training, a talk, or a performance at your event."
+  },
+  {
+    ja: "オーダーメイド創作講談", en: "Custom-made kōdan",
+    for_ja: "自治体・観光・博物館・地域の催し", for_en: "Local governments, tourism, museums, community events",
+    body_ja: "地域の歴史や人物など、ご希望の題材を調べて、新しい講談に仕立てます。",
+    body_en: "Local history, a remarkable person, or a theme of your choice — researched and crafted into a brand-new kōdan."
+  }
 ];
 
+function inviteMailto(subject, lang) {
+  const body = lang === "en"
+    ? "Date:\nVenue / area:\nEvent type and audience:\nPreferred length:\nBudget (optional):\nYour name and contact:\n"
+    : "【開催希望日】\n【会場・地域】\n【催しの内容・お客様】\n【ご希望の時間】\n【ご予算（任意）】\n【お名前・ご連絡先】\n";
+  return `mailto:373fuji@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function inviteSectionMarkup() {
-  const items = INVITE.map(([tja, ten, dja, den, href]) => `<li><b data-ja="${esc(tja)}" data-en="${esc(ten)}">${esc(tja)}</b><p data-ja="${esc(dja)}" data-en="${esc(den)}">${esc(dja)}</p>${href ? `<a class="mf-invite-more" href="${esc(href)}" data-ja="英語字幕講談について →" data-en="About English-subtitled kōdan →">英語字幕講談について →</a>` : ""}</li>`).join("\n        ");
+  const items = INVITE.map(p => `<li class="mf-plan">
+          <h3 data-ja="${esc(p.ja)}" data-en="${esc(p.en)}">${esc(p.ja)}</h3>
+          <p class="mf-plan-for"><span data-ja="こんな場に" data-en="For">こんな場に</span><b data-ja="${esc(p.for_ja)}" data-en="${esc(p.for_en)}">${esc(p.for_ja)}</b></p>
+          <p class="mf-plan-body" data-ja="${esc(p.body_ja)}" data-en="${esc(p.body_en)}">${esc(p.body_ja)}</p>
+          ${p.note_ja ? `<p class="mf-plan-note" data-ja="※${esc(p.note_ja)}" data-en="${esc(p.note_en)}">※${esc(p.note_ja)}</p>` : ""}
+          ${p.href ? `<a class="mf-invite-more" href="${esc(p.href)}" data-ja="${esc(p.more_ja)}" data-en="${esc(p.more_en)}">${esc(p.more_ja)}</a>` : ""}
+          <a class="mf-plan-mail" href="${esc(inviteMailto(`【出演相談】${p.ja}`, "ja"))}" data-en-href="${esc(inviteMailto(`Booking inquiry: ${p.en}`, "en"))}" data-ja="このプランで相談する ↗" data-en="Ask about this ↗">このプランで相談する ↗</a>
+        </li>`).join("\n        ");
   return `<section class="mf-invite" id="invite">
     <div class="wrap">
       <div class="eyebrow">INVITE</div>
       <h2 data-ja="こんな場にお呼びください" data-en="Invite Minamifuji">こんな場にお呼びください</h2>
       <p class="mf-invite-lead" data-ja="お笑いの舞台、教壇、そして自ら起業したビジネスの現場。さまざまな経験を重ねてきた講談師だから、初めての方にも届く一席をお届けします。" data-en="Shaped by the comedy stage, the classroom and his experience as an entrepreneur, Minamifuji delivers kōdan that reaches first-time audiences.">お笑いの舞台、教壇、そして自ら起業したビジネスの現場。さまざまな経験を重ねてきた講談師だから、初めての方にも届く一席をお届けします。</p>
-      <ul class="mf-invite-list">
+      <ul class="mf-invite-list mf-plans">
         ${items}
       </ul>
+      <p class="mf-plan-fee" data-ja="料金・時間は、内容や会場に合わせてご相談ください。" data-en="Fees and length are tailored to your event — please get in touch.">料金・時間は、内容や会場に合わせてご相談ください。</p>
       <a class="mf-invite-cta" href="#contact" data-ja="出演・講演のご相談はこちら →" data-en="Contact for bookings →">出演・講演のご相談はこちら →</a>
     </div>
   </section>`;
