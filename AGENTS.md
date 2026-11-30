@@ -67,7 +67,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 
 - `src/videos.js` に YouTube の動画を追加する。**本人が承認した実在の動画だけ**。項目の説明はファイル冒頭
 - 短い動画はサイトから直接配信してよい：`assets/videos/` に置き（1本25MB未満。H.264・faststart で軽くする）、`src` と表紙画像 `poster` を書く
-- 動画があるときだけ、トップのヒーロー直後に動画欄「History」が出る（最大4本。`home: false` で除外）。
+- 動画があるときだけ、トップのヒーロー直後に動画欄「History」が出る（最大4本。`home: false` で除外）。2026-12-01 から15秒の動画は `home: false` にして、「高座の風景」の写真の先頭に置いている（src/gallery.js の SCENE_VIDEO）
   `category: "english"` の動画は /english-kodan にも出る
 - 押すまで YouTube を読み込まない（自動再生なし）。再生は GA の `video_play` イベントで数える
 
@@ -98,6 +98,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - 2026-12-01 共演者の先生（三味線の先生など）が写る写真は、本人の確認なしに載せない
 - 2026-12-01 SNSの文字入れ（テロップ）が入った画像・動画は、文字を切り取ってから使う。可能なら文字なしの元動画を使う
 - 2026-12-01 動画の音に Instagram で付けたBGMは使わない（権利のため）。本人の演奏・録音か、利用条件を確認した素材だけ
+- 2026-12-01 デザインはシンプルで洗練されたものに。説明やリンクを足しすぎない。動画はトップ上部に置かない
 - 2026-12-01 写真の説明に「富友会」などの内輪の名前は使わず、だれにでもわかる言い方にする（例：富士高校OB会）
 
 ## 作業ルール
