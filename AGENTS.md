@@ -31,7 +31,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 
 | URL | 担当ファイル | 備考 |
 |---|---|---|
-| `/` `/en/` | Worker の重ね構成 | トップページ |
+| `/` `/en/` | Worker の重ね構成 | トップページ。写真の「高座の風景」（#scenes）は src/gallery.js |
 | `/events/2026-11-01` | seo-title-worker.js（`novemberArchivePage`） | 11/1 特別公演の記録（終了）。印刷済みQRの遷移先なのでURLは変えない。brand-worker.js / type-worker.js に残る旧ページ・旧チラシのコードは使われていない |
 | `/english-kodan` `/en/english-kodan` | english-kodan-page.js | 英語字幕講談の特設ページ（日英）。seo-title-worker から直接返す。字幕ツールへのリンクは載せない。料金・所要時間は本人確認まで載せない。写真は `PHOTOS` に追加 |
 | `/robots.txt` `/sitemap.xml` | seo-worker.js | |
@@ -94,6 +94,11 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - 2026-11-30 1/23 第11回 富士と碧のチラシが第10回と同じ画像なのは問題なし
 - 2026-11-30 出演依頼の5プラン（古典講談／英語字幕講談／学校・大学向け／企業研修・講演／オーダーメイド創作講談）の紹介文は内容確認済み
 - 2026-11-30 創作講談の題名は「鍵盤に命を吹き込んだ男たち」（英語：The Men Who Breathed Life into the Keys）
+- 2026-12-01 落語時代の写真・動画は載せない（上半身だけの切り抜きでも不可）。講談の高座・道具の写真だけを使う
+- 2026-12-01 共演者の先生（三味線の先生など）が写る写真は、本人の確認なしに載せない
+- 2026-12-01 SNSの文字入れ（テロップ）が入った画像・動画は、文字を切り取ってから使う。可能なら文字なしの元動画を使う
+- 2026-12-01 動画の音に Instagram で付けたBGMは使わない（権利のため）。本人の演奏・録音か、利用条件を確認した素材だけ
+- 2026-12-01 写真の説明に「富友会」などの内輪の名前は使わず、だれにでもわかる言い方にする（例：富士高校OB会）
 
 ## 作業ルール
 
