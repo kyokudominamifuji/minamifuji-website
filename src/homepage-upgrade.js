@@ -3,7 +3,7 @@ import { approvedVideos, videoCard, videoJsonLd, VIDEO_STYLE, VIDEO_SCRIPT } fro
 import { gallerySectionMarkup, GALLERY_STYLE } from "./gallery.js";
 /* Visual-only homepage uplift; event data and ticket links remain unchanged. */
 
-// 「まずは講談を観てみる」：src/videos.js に承認済みの動画があるときだけ、ヒーローの直後に出す。
+// 動画欄（見出し「History」）：src/videos.js に承認済みの動画があるときだけ、ヒーローの直後に出す。
 function addWatchFirst(html, en) {
   const videos = approvedVideos(v => v.home !== false).slice(0, 4);
   if (!videos.length || html.includes('id="watch"')) return html;
@@ -12,10 +12,10 @@ function addWatchFirst(html, en) {
   const section = `<section class="mf-watch${solo ? " mf-watch-solo" : ""}" id="watch" aria-labelledby="mf-watch-title">
     <div class="wrap">
       <div class="mf-watch-text">
-        <div class="eyebrow">WATCH</div>
-        <h2 id="mf-watch-title">${en ? "Watch kōdan first" : "まずは講談を観てみる"}</h2>
+        <div class="eyebrow">${en ? "WATCH" : "WATCH ― これまでの高座"}</div>
+        <h2 id="mf-watch-title" class="mf-watch-title">History</h2>
         <p class="mf-watch-lead">${solo
-          ? (en ? "A taste of the stage in fifteen seconds. Tap to play." : "高座の空気を、まずは15秒の映像で。")
+          ? (en ? "Stages so far, in fifteen seconds. Tap to play." : "これまでの高座を、15秒で。")
           : (en ? "Short clips from the stage — told in Japanese, with live English subtitles. Tap to play." : "高座の空気を、まずは映像で。")}</p>
         ${solo && (videos[0].scenes_ja || []).length ? `<ol class="mf-watch-scenes">${(en ? videos[0].scenes_en : videos[0].scenes_ja).map(x => `<li>${x}</li>`).join("")}</ol>` : ""}
         ${solo || videos.some(v => v.category === "english") ? `<a class="mf-watch-more" href="${en ? "/en/english-kodan" : "/english-kodan"}">${en ? "About English-subtitled kōdan →" : "英語字幕講談について →"}</a>` : ""}
@@ -24,7 +24,7 @@ function addWatchFirst(html, en) {
     </div>
   </section>`;
   const ld = `<script type="application/ld+json" id="mf-videos-ld">${JSON.stringify(videos.map(v => videoJsonLd(v, lang))).replace(/</g, "\\u003c")}</script>`;
-  const style = `<style id="mf-watch-style">.mf-watch{padding:64px 0;background:#fffdf8}.mf-watch h2{margin:8px 0 6px;font:500 clamp(1.7rem,5vw,2.8rem)/1.35 "Yu Mincho","Hiragino Mincho ProN",serif}.mf-watch-lead{margin:0 0 22px;color:#756d62}.mf-watch-more{display:inline-block;margin-top:14px;font-weight:700;color:#9f2d26}${VIDEO_STYLE}.mf-watch-solo .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:56px;align-items:center}.mf-watch-solo .mfv-row{display:block;overflow:visible;padding:0}.mf-watch-solo .mf-watch-more{margin-top:22px}.mf-watch-solo .mfv-card{box-shadow:0 18px 40px -22px rgba(21,19,15,.55)}.mf-watch-solo .mfv-card figcaption{padding:12px 2px 0}.mf-watch-solo h2{font-size:clamp(1.9rem,4vw,3rem)}.mf-watch-scenes{list-style:none;margin:26px 0 0;padding:0;counter-reset:sc;max-width:420px}.mf-watch-scenes li{counter-increment:sc;display:flex;gap:16px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(177,136,79,.35);font:500 1.02rem/1.5 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}.mf-watch-scenes li:last-child{border-bottom:1px solid rgba(177,136,79,.35)}.mf-watch-scenes li:before{content:counter(sc,decimal-leading-zero);font:800 .7rem/1 system-ui,sans-serif;letter-spacing:.14em;color:#b1884f}@media(max-width:760px){.mf-watch-scenes{display:none}.mf-watch-solo .wrap{display:flex;flex-direction:column;align-items:stretch;text-align:left}.mf-watch-solo h2{text-align:left;align-self:stretch}.mf-watch-solo .mf-watch-text{display:contents}.mf-watch-solo .mf-watch-more{order:3;margin-top:18px;align-self:center}.mf-watch-solo .mfv-row{order:2}.mf-watch-solo .mfv-row{grid-column:1;grid-row:auto;width:min(72vw,300px);margin:6px auto 0}}</style>`;
+  const style = `<style id="mf-watch-style">.mf-watch{padding:64px 0;background:#fffdf8}.mf-watch h2{margin:8px 0 6px;font:500 clamp(1.7rem,5vw,2.8rem)/1.35 "Yu Mincho","Hiragino Mincho ProN",serif}.mf-watch-lead{margin:0 0 22px;color:#756d62}.mf-watch-more{display:inline-block;margin-top:14px;font-weight:700;color:#9f2d26}${VIDEO_STYLE}.mf-watch-solo .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:56px;align-items:center}.mf-watch-solo .mfv-row{display:block;overflow:visible;padding:0}.mf-watch-solo .mf-watch-more{margin-top:22px}.mf-watch-solo .mfv-card{box-shadow:0 18px 40px -22px rgba(21,19,15,.55)}.mf-watch-solo .mfv-card figcaption{padding:12px 2px 0}.mf-watch-solo h2{font-size:clamp(1.9rem,4vw,3rem)}.mf-watch .mf-watch-title{font:500 clamp(2.6rem,7vw,4.4rem)/1.1 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;letter-spacing:.06em;margin:10px 0 14px}.mf-watch-scenes{list-style:none;margin:26px 0 0;padding:0;counter-reset:sc;max-width:420px}.mf-watch-scenes li{counter-increment:sc;display:flex;gap:16px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(177,136,79,.35);font:500 1.02rem/1.5 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}.mf-watch-scenes li:last-child{border-bottom:1px solid rgba(177,136,79,.35)}.mf-watch-scenes li:before{content:counter(sc,decimal-leading-zero);font:800 .7rem/1 system-ui,sans-serif;letter-spacing:.14em;color:#b1884f}@media(max-width:760px){.mf-watch-scenes{display:none}.mf-watch-solo .wrap{display:flex;flex-direction:column;align-items:stretch;text-align:left}.mf-watch-solo h2{text-align:left;align-self:stretch}.mf-watch-solo .mf-watch-text{display:contents}.mf-watch-solo .mf-watch-more{order:3;margin-top:18px;align-self:center}.mf-watch-solo .mfv-row{order:2}.mf-watch-solo .mfv-row{grid-column:1;grid-row:auto;width:min(72vw,300px);margin:6px auto 0}}</style>`;
   return html
     .replace(/(<section class="hero"[\s\S]*?<\/section>)/, m => m + "\n" + section)
     .replace("</head>", ld + style + "\n</head>")
