@@ -31,37 +31,48 @@ function ensureAssociationLink(html, path) {
 
 
 
-function applyNovemberNotice(html, path) {
-  const detail = ["/events/2026-11-01", "/events/2026-11-01/"].includes(path);
-  if (!detail) return html;
-  const en = path.startsWith("/en");
-  const title = "旭堂南不二とオレンジマジシャンニシオの特別公演";
-  const notice = '<aside class="mf-change-notice" aria-label="公演内容変更のお知らせ">' +
-    '<strong>' + (en ? 'November 1 — Program change and apology' : '11月1日 公演内容変更のお知らせとお詫び') + '</strong>' +
-    '<p>' + (en ? 'Sakurako Sato is unable to appear, so the duo performance is postponed. We sincerely apologize. November 1 will feature Kyokudo Minamifuji and Orange Magician Nishio at the same time, venue and prices.' : '佐藤さくら子先生のご都合により、二人会は延期となりました。楽しみにされていた皆様に、心よりお詫び申し上げます。11月1日は「' + title + '」を、同じ日時・会場・料金で開催します。') + '</p>' +
-    '<p>' + (en ? 'Existing bookings remain valid; no action is needed to attend. For a free cancellation, email ' : 'ご予約はそのまま有効です（再申し込み不要）。キャンセルは無料です。ご希望の方は ') +
-    '<a href="mailto:373fuji@gmail.com">373fuji@gmail.com</a>' +
-    (en ? '. A new date for the duo performance will be announced when decided.' : ' へご連絡ください。二人会の新日程は、決まり次第お知らせします。') + '</p></aside>';
-  // トップページの11/1カードは、公演データ（events.json）側を変更後の内容にしたので書き換え不要。
-  if (detail) {
-    html = html.replace(/<h1 class="fk-title"[\s\S]*?<\/h1>/, '<h1 class="fk-title" id="fk-event-heading">旭堂南不二<br><span class="mf-magic-name">オレンジマジシャンニシオ</span><small>特 別 公 演</small></h1>')
-      .replaceAll("第一回 旭堂南不二・佐藤さくら子 二人会", title)
-      .replaceAll("旭堂南不二・佐藤さくら子 二人会", title)
-      .replaceAll("FIRST PERFORMANCE ・ 講談 × 三味線", "SPECIAL PERFORMANCE ・ 講談 × マジック")
-      .replaceAll("張り扇と三本の糸が、物語を紡ぐ。", "講談とマジック、特別なひとときを。")
-      .replaceAll("語りの迫力と三味線の響きが出会う、富士の一日。<br>ゲストはオレンジマジシャンニシオ。", "旭堂南不二の講談と、本格ステージマジックをお楽しみください。")
-      .replaceAll("旭堂南不二 ／ 佐藤さくら子<br><small>ゲスト：オレンジマジシャンニシオ</small>", "旭堂南不二 ／ オレンジマジシャンニシオ")
-      .replaceAll("語りと糸、そして驚き。", "講談とマジック。")
-      .replaceAll("講談師・旭堂南不二と三味線奏者・佐藤さくら子が、伝統の話芸と音色を届けます。さらに、オレンジマジシャンニシオがゲスト出演。", "旭堂南不二の講談と、プロ歴10年のオレンジマジシャンニシオによる本格ステージマジックをお届けします。")
-      .replace(/<figure class="fk-(?:poster|reverse)">[\s\S]*?<\/figure>/g, "")
-      .replace(/<p class="fk-guest">[\s\S]*?<\/p>/, "")
-      .replace(/<meta property="og:image"[^>]*>/, "")
-      .replace('<div class="fk-hero-actions">', notice + '<div class="fk-hero-actions">')
-      .replace('<div class="fk-booking">', notice + '<div class="fk-booking">')
-      .replaceAll("申込先は従来と同じGoogleフォームです。チラシのQRコードも引き続き利用できます。", "変更後の特別公演へのお申し込みはこちら。")
-      .replace("※ 全席自由。未就学児は入場できません。", "※ 全席自由・1ドリンク付き（アルコール可）。未就学児入場不可。店内は電子タバコのみ喫煙可能です。<br>企画：一般社団法人F-PRIDE");
-  }
-  return html.replace("</head>", '<style id="mf-november-change">.mf-change-notice{margin:22px 0;padding:18px 20px;border:1px solid #b86542;border-left:4px solid #a13d28;background:#fff7e9;color:#30251e;font:400 .9rem/1.85 system-ui,sans-serif;overflow-wrap:anywhere;letter-spacing:normal}.mf-change-notice strong{display:block;color:#922e22;font-size:1rem}.mf-change-notice p{margin:9px 0 0}.mf-change-notice a{text-decoration:underline;color:#822b21}.fk-hero-grid,.fk-people-grid{grid-template-columns:minmax(0,1fr)}.fk-hero-grid>div{max-width:850px}.fk-title .mf-magic-name{font-size:.62em}.event[data-event-id="2026-11-01-minamifuji-sakurako"]>div:nth-child(2){grid-template-columns:minmax(0,1fr)!important}</style></head>');
+// Keep the printed QR destination available as an accurate record of the completed show.
+function novemberArchivePage() {
+  return `<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026年11月1日 特別公演（終了）｜旭堂南不二</title>
+<meta name="description" content="2026年11月1日、富士市の居酒屋ポチで開催された旭堂南不二とオレンジマジシャンニシオの特別公演の記録。">
+<link rel="canonical" href="https://kyokudominamifuji.com/events/2026-11-01">
+<meta property="og:type" content="website">
+<meta property="og:title" content="旭堂南不二とオレンジマジシャンニシオの特別公演（終了）">
+<meta property="og:description" content="2026年11月1日、静岡県富士市で開催された公演の記録。">
+<meta property="og:url" content="https://kyokudominamifuji.com/events/2026-11-01">
+<meta property="og:image" content="https://kyokudominamifuji.com/images/og/minamifuji-og.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#25221e;font-family:system-ui,sans-serif;line-height:1.8}
+header{background:#201e1a;color:#fff;padding:18px 24px}header a{color:inherit;text-decoration:none}main{max-width:760px;margin:auto;padding:56px 24px}
+.kicker{color:#866630;letter-spacing:.15em;font-size:.85rem;font-weight:600}h1{font:500 clamp(1.7rem,5vw,2.7rem)/1.55 "Yu Mincho","Hiragino Mincho ProN",serif;margin:12px 0 24px}
+.status{color:#953d2c;font-weight:700}dl{margin:28px 0}dt{font-weight:700}dd{margin:0 0 12px}a:focus-visible{outline:3px solid #b06a3f;outline-offset:4px}
+.cta{display:inline-block;padding:12px 20px;background:#9f472b;color:white;text-decoration:none;font-weight:600;margin:12px 0}footer{border-top:1px solid #d8cebd;padding:22px 24px;color:#625a4b;text-align:center;font-size:.85rem}
+</style>
+</head>
+<body>
+<header><a href="/">旭堂南不二 公式サイト</a></header>
+<main>
+<p class="kicker">ARCHIVE / 2026.11.01</p>
+<h1>旭堂南不二と<br>オレンジマジシャンニシオの特別公演</h1>
+<p class="status">この公演は終了しました。</p>
+<p>ご来場いただき、ありがとうございました。</p>
+<dl><dt>開催日</dt><dd>2026年11月1日（日）</dd><dt>会場</dt><dd>居酒屋ポチ（静岡県富士市吉原）</dd><dt>出演</dt><dd>旭堂南不二 ／ オレンジマジシャンニシオ</dd></dl>
+<p>講談とステージマジックの特別公演。</p>
+<a class="cta" href="/#stage">これからの公演を見る</a>
+<section lang="en" aria-label="English summary">
+<h2>Past performance</h2>
+<p>Kyokudo Minamifuji &amp; Orange Magician Nishio — November 1, 2026, Izakaya Pochi, Fuji, Shizuoka. This performance has ended.</p>
+<a href="/en/">Official website in English</a>
+</section>
+</main>
+<footer>一席一会。二つとない講談を。／ 旭堂南不二</footer>
+</body>
+</html>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -214,6 +225,11 @@ export default {
     if (path === "/en/index.html") return Response.redirect(new URL("/en/", request.url).toString(), 301);
     // 存在しないURLにトップページを返さず、404を返す（検索エンジンの重複判定対策）。
     if (!KNOWN_PAGES.has(path)) return notFoundResponse(path);
+    if (path === "/events/2026-11-01" || path === "/events/2026-11-01/") {
+      return new Response(novemberArchivePage(), {
+        headers: {"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}
+      });
+    }
 
     const response = await site.fetch(request, env, ctx);
     const contentType = response.headers.get("content-type") || "";
@@ -223,7 +239,6 @@ export default {
     // Final-pass enhancements are scoped to the homepage; events and Tono game remain untouched.
     html = upgradeHomepage(html, path);
     html = ensureAssociationLink(html, path);
-    html = applyNovemberNotice(html, path);
 
     html = html.replace(
       /<h4 data-ja="鍵盤に命をかけた男たち" data-en="Men Who Gave Their Lives to the Keys">[\s\S]*?<\/h4>/,
