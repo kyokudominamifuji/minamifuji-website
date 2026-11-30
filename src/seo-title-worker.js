@@ -1,4 +1,5 @@
 import { englishKodanResponse, ENGLISH_KODAN_PATHS } from "./english-kodan-page.js";
+import polishHomepage from "./homepage-polish.js";
 import igaSubtitlesHtml from "./iga-subtitles.js";
 import classSubtitlesHtml from "./class-subtitles.js";
 import classSubtitlesMobileHtml from "./class-subtitles-mobile.js";
@@ -245,6 +246,7 @@ export default {
     // Final-pass enhancements are scoped to the homepage; events and Tono game remain untouched.
     html = upgradeHomepage(html, path);
     html = ensureAssociationLink(html, path);
+    html = polishHomepage(html, path);
 
     html = html.replace(
       /<h4 data-ja="鍵盤に命をかけた男たち" data-en="Men Who Gave Their Lives to the Keys">[\s\S]*?<\/h4>/,

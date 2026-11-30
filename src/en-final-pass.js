@@ -5,7 +5,7 @@
 // ここで data-en の英語をサーバー側でHTMLに入れておく。結果はブラウザのJSと同じになる。
 //
 // - data-en="..." を持つ要素の中身を英語に置き換える（改行は <br>）
-// - data-en-alt / data-en-aria-label を持つ要素は alt / aria-label を英語に置き換える
+// - data-en-alt / data-en-aria-label / data-en-href を持つ要素は alt / aria-label / href を英語版に置き換える
 // - 決まった画像説明・ラベル（下の ATTRIBUTE_EN）を英語に置き換える
 // - <script> と <style> の中は触らない
 
@@ -62,7 +62,7 @@ function translateSegment(html) {
 }
 
 function translateAttributes(html) {
-  html = html.replace(/<[a-zA-Z][\w-]*\b[^>]*\sdata-en-(alt|aria-label)="([^"]*)"[^>]*>/g, (tag, attr, en) =>
+  html = html.replace(/<[a-zA-Z][\w-]*\b[^>]*\sdata-en-(alt|aria-label|href)="([^"]*)"[^>]*>/g, (tag, attr, en) =>
     tag.replace(new RegExp(`\\s${attr}="[^"]*"`), ` ${attr}="${en}"`)
   );
   return html.replace(/\s(alt|aria-label|title)="([^"]*)"/g, (all, attr, value) =>
