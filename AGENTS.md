@@ -66,6 +66,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 ## 動画
 
 - `src/videos.js` に YouTube の動画を追加する。**本人が承認した実在の動画だけ**。項目の説明はファイル冒頭
+- 短い動画はサイトから直接配信してよい：`assets/videos/` に置き（1本25MB未満。H.264・faststart で軽くする）、`src` と表紙画像 `poster` を書く
 - 動画があるときだけ、トップのヒーロー直後に「まずは講談を観てみる」が出る（最大4本。`home: false` で除外）。
   `category: "english"` の動画は /english-kodan にも出る
 - 押すまで YouTube を読み込まない（自動再生なし）。再生は GA の `video_play` イベントで数える
