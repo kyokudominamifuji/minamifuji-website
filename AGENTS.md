@@ -25,6 +25,8 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - `homepage-upgrade.js` は seo-title-worker から呼ばれるトップページの最終仕上げ
 - `/en/` は最後に `en-final-pass.js` で `data-en` の英語をHTMLに入れる（JSなしでも英語）。
   英語ページの画像説明・aria-label は `data-en-alt` / `data-en-aria-label` か、同ファイルの `ATTRIBUTE_EN` で英語にする
+- 英語ページ（`/en/` と `/en/english-kodan`）では、`src/name-notranslate.js` が名前「Kyokudo Minamifuji / Minamifuji」を
+  `translate="no"` で包み、ブラウザの自動翻訳で「南富士」「南藤」などに誤訳されないようにしている
 - 将来、この重ね構成は1本に整理したい（未着手。始める前にオーナーに確認）
 
 ## ページ一覧

@@ -6,6 +6,7 @@
 // 写真は下の PHOTOS に追加する（本人の実際の公演写真のみ。客席の顔が写るものは掲載許可を取る）。
 // 料金・所要時間は本人確認まで載せない。
 import { approvedVideos, videoCard, videoJsonLd, VIDEO_STYLE, VIDEO_SCRIPT } from "./videos.js";
+import { NAME_NOTRANSLATE_SCRIPT } from "./name-notranslate.js";
 
 const ORIGIN = "https://kyokudominamifuji.com";
 const EVENTS_URL = "https://raw.githubusercontent.com/kyokudominamifuji/minamifuji-website/main/src/events.json";
@@ -471,6 +472,7 @@ ${photoSection}
   <a class="primary" href="#invite">${esc(t.dockInvite)}</a>
 </nav>
 ${videos.length ? VIDEO_SCRIPT : ""}
+${en ? NAME_NOTRANSLATE_SCRIPT : ""}
 <script>
 document.getElementById('ek-mail').addEventListener('click',function(){if(typeof gtag==='function')gtag('event','booking_inquiry',{page_path:location.pathname});});
 </script>
