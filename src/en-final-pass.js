@@ -9,6 +9,8 @@
 // - 決まった画像説明・ラベル（下の ATTRIBUTE_EN）を英語に置き換える
 // - <script> と <style> の中は触らない
 
+import { NAME_NOTRANSLATE_SCRIPT } from "./name-notranslate.js";
+
 // 日本語の alt / aria-label → 英語。日本語の文言を変えたらここも直す。
 const ATTRIBUTE_EN = {
   "旭堂南不二 ホーム": "Kyokudo Minamifuji — home",
@@ -78,5 +80,7 @@ export default function applyEnglishFinalPass(html) {
     .split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/i)
     .map((part, i) => (i % 2 ? part : translateAttributes(translateSegment(part))))
     .join("");
-  return head + body.replace(/(<button class="lang" id="langBtn"[^>]*>)[^<]*(<\/button>)/, "$1日本語$2");
+  // 自動翻訳で名前が「南富士」などに誤訳されないよう、名前だけ翻訳対象から外す（src/name-notranslate.js）。
+  const withName = body.replace(/<\/body>/i, `${NAME_NOTRANSLATE_SCRIPT}\n</body>`);
+  return head + withName.replace(/(<button class="lang" id="langBtn"[^>]*>)[^<]*(<\/button>)/, "$1日本語$2");
 }
