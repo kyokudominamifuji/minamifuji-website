@@ -226,6 +226,10 @@ function eventJsonLd(e, lang) {
       name: venueName,
       address: { "@type": "PostalAddress", streetAddress: rest.join(" ").trim() || venueName, addressCountry: "JP" }
     },
+    description: en
+      ? [e.category_en, e.tagline_en, "Japanese Kōdan with English subtitles", e.time_en, e.price_en].filter(Boolean).join(" / ")
+      : [e.category_ja, e.tagline_ja, "英語字幕つき講談", e.time_ja, e.price_ja].filter(Boolean).join(" ／ "),
+    image: [new URL(e.flyer_url || "/images/og/minamifuji-og.jpg", ORIGIN).href],
     performer: { "@type": "Person", name: en ? "Kyokudo Minamifuji" : "旭堂南不二", url: `${ORIGIN}/` },
     url: T[lang].url,
     inLanguage: "ja"
@@ -235,7 +239,8 @@ function eventJsonLd(e, lang) {
       "@type": "Offer",
       price: price.replace(/,/g, ""),
       priceCurrency: "JPY",
-      url: /^https?:/.test(e.reservation_url || "") ? e.reservation_url : T[lang].url
+      url: /^https?:/.test(e.reservation_url || "") ? e.reservation_url : T[lang].url,
+      validFrom: "2026-01-01T00:00:00+09:00"
     };
   }
   return data;

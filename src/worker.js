@@ -340,7 +340,7 @@ function eventJsonLd(e, lang = "ja") {
     url: `${SITE_ORIGIN}${en ? "/en/" : "/"}#stage`,
     inLanguage: lang
   };
-  if (e.flyer_url) data.image = [new URL(e.flyer_url, SITE_ORIGIN).href];
+  data.image = [new URL(e.flyer_url || "/images/og/minamifuji-og.jpg", SITE_ORIGIN).href];
   if (price) {
     data.offers = {
       "@type": "Offer",
