@@ -1,7 +1,7 @@
 // トップページ（/ と /en/）の最後の仕上げ。seo-title-worker.js から、homepage-upgrade.js のあとに呼ぶ。
 //
 // - 演目一覧：作品群（太閤記など）ごとに折りたたむ（見出しと紹介文だけ見せ、タップで開く）
-// - プロフィール：本文の3段落目以降を「続きを読む」で折りたたむ
+// - プロフィール：経歴の物語は見せ、「古典講談では…」以降の活動紹介を「続きを読む」で折りたたむ
 // - 「南不二の挑戦」を、お問い合わせ（最後の呼びかけ）の前へ移す
 // - 見出しの改行位置（日本語の文節で折り返す）・余白・公演カード・出演依頼プランの見た目
 // 文言は増やさない。新しく出す言葉には data-ja / data-en を付ける（英語ページは en-final-pass.js が英語にする）。
@@ -21,10 +21,12 @@ function collapseRepertoire(html) {
 function collapseProfile(html) {
   return html.replace(/(<div class="profile-copy">[\s\S]*?)(<p class="profile-signature")/, (all, copy, sig) => {
     const paras = copy.match(/<p(?:\s[^>]*)?>[\s\S]*?<\/p>/g) || [];
-    // 1つ目は「静岡県富士市出身の講談師。…」、2つ目は原点の段落。3つ目以降を折りたたむ。
-    if (paras.length < 4) return all;
-    const keep = paras.slice(0, 2);
-    const fold = paras.slice(2);
+    // 経歴の物語（原点〜南不二の名〜言葉の壁を越える）は畳まずに見せ、「古典講談では…」以降の活動紹介を折りたたむ。
+    let cut = paras.findIndex(p => p.includes("古典講談では"));
+    if (cut < 2) cut = 2;
+    if (paras.length - cut < 2) return all;
+    const keep = paras.slice(0, cut);
+    const fold = paras.slice(cut);
     let out = copy;
     for (const p of fold) out = out.replace(p, "");
     const more = `<details class="mf-more"><summary><span data-ja="続きを読む" data-en="Read more">続きを読む</span></summary>${fold.join("")}</details>`;
