@@ -126,13 +126,13 @@ export default {
           <article class="original-card">
             <span class="original-no">01</span>
             <h4 data-ja="ディアナ号の錨" data-en="The Anchor of the Diana">ディアナ号の錨</h4>
-            <p data-ja="静岡県富士市に残るディアナ号ゆかりの史跡を題材にした創作講談。ロシアのプチャーチン提督と、遭難したロシア人を救った田子の漁民たちとの交流を描きます。国や言葉を越えて結ばれた人々の絆を、富士の地に残る記憶とともによみがえらせる一席です。" data-en="An original Kōdan inspired by a historic site in Fuji City connected to the Russian frigate Diana. It tells of Admiral Putyatin and the local fishermen of Tago who helped rescue Russian sailors, reviving a story of human bonds that crossed borders and language.">静岡県富士市に残るディアナ号ゆかりの史跡を題材にした創作講談。ロシアのプチャーチン提督と、遭難したロシア人を救った田子の漁民たちとの交流を描きます。国や言葉を越えて結ばれた人々の絆を、富士の地に残る記憶とともによみがえらせる一席です。</p>
+            <p data-ja="静岡県富士市に残るディアナ号ゆかりの史跡を題材にした創作講談。ロシアのプチャーチン提督と、遭難したロシア人を救った田子の漁民たちとの交流を描きます。国や言葉を越えて結ばれた人々の絆を、富士の地に残る記憶とともによみがえらせる一席です。" data-en="An original Kōdan inspired by a historic site in Fuji City, Shizuoka, connected to the Russian frigate Diana. It tells of Admiral Putyatin and the local fishermen of Tago who helped rescue Russian sailors, reviving a story of human bonds that crossed borders and language.">静岡県富士市に残るディアナ号ゆかりの史跡を題材にした創作講談。ロシアのプチャーチン提督と、遭難したロシア人を救った田子の漁民たちとの交流を描きます。国や言葉を越えて結ばれた人々の絆を、富士の地に残る記憶とともによみがえらせる一席です。</p>
           </article>
 
           <article class="original-card">
             <span class="original-no">02</span>
             <h4 data-ja="長さん小路の由来" data-en="The Story Behind Chō-san Alley">長さん小路の由来</h4>
-            <p data-ja="ザ・ドリフターズのリーダー・いかりや長介が、若き日に静岡県富士市へ疎開していた頃の物語。のちの「長さん」へとつながる青春の日々を、富士のまちの記憶とともに描く創作講談です。" data-en="An original Kōdan about Chōsuke Ikariya, leader of The Drifters, and the years he spent evacuated to Fuji City in his youth. It traces the days that would eventually lead to the beloved ‘Chō-san,’ alongside the memories of the city.">ザ・ドリフターズのリーダー・いかりや長介が、若き日に静岡県富士市へ疎開していた頃の物語。のちの「長さん」へとつながる青春の日々を、富士のまちの記憶とともに描く創作講談です。</p>
+            <p data-ja="ザ・ドリフターズのリーダー・いかりや長介が、若き日に静岡県富士市へ疎開していた頃の物語。のちの「長さん」へとつながる青春の日々を、富士のまちの記憶とともに描く創作講談です。" data-en="An original Kōdan about Chōsuke Ikariya, leader of The Drifters, and the years he spent evacuated to Fuji City, Shizuoka, in his youth. It traces the days that would eventually lead to the beloved ‘Chō-san,’ alongside the memories of the city.">ザ・ドリフターズのリーダー・いかりや長介が、若き日に静岡県富士市へ疎開していた頃の物語。のちの「長さん」へとつながる青春の日々を、富士のまちの記憶とともに描く創作講談です。</p>
           </article>
 
           <article class="original-card">
