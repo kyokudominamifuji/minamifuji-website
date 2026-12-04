@@ -85,6 +85,8 @@ h1,h2,h3,h4,.hero-lead,.closing,.repertoire-closing,.audience-quote,.mf-lead-3{w
 .mf-more>summary::-webkit-details-marker{display:none}
 .mf-more>summary::after{content:"＋"}
 .mf-more[open]>summary{display:none}
+/* プロフィール本文：行末に1〜2文字だけ落ちる改行を防ぐ */
+.profile-copy p{text-wrap:pretty}
 
 /* 出演依頼プラン */
 .mf-plans{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important;gap:14px!important}
