@@ -42,7 +42,7 @@ function novemberArchivePage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026年11月1日 特別公演（終了）｜旭堂南不二</title>
-<meta name="description" content="2026年11月1日、富士市の居酒屋ポチで開催された旭堂南不二とオレンジマジシャンニシオの特別公演の記録。">
+<meta name="description" content="2026年11月1日、静岡県富士市の居酒屋ポチで開催された旭堂南不二とオレンジマジシャンニシオの特別公演の記録。">
 <link rel="canonical" href="https://kyokudominamifuji.com/events/2026-11-01">
 <meta property="og:type" content="website">
 <meta property="og:title" content="旭堂南不二とオレンジマジシャンニシオの特別公演（終了）">

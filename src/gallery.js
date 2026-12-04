@@ -23,8 +23,8 @@ const PHOTOS = [
   },
   {
     src: "/images/stage/2026-03-kobayashien.webp", w: 720, h: 540,
-    title: "畳の座敷で", note: "第一回 小林園講談会（富士市・2026年3月）",
-    title_en: "In a tatami room", note_en: "Kobayashien Kōdan-kai, Fuji City, March 2026",
+    title: "畳の座敷で", note: "第一回 小林園講談会（静岡県富士市・2026年3月）",
+    title_en: "In a tatami room", note_en: "Kobayashien Kōdan-kai, Fuji City, Shizuoka, March 2026",
     alt: "畳の座敷で講談を聴くお客様の後ろ姿と高座",
     alt_en: "Guests seated on tatami, listening to kōdan"
   },
