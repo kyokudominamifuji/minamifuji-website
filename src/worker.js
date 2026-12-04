@@ -120,6 +120,22 @@ function renderEvent(e) {
 // メディア掲載。新しいものを上に追加する。記事の全文は載せず、見出し・ひとこと紹介・リンクだけ。
 const MEDIA = [
   {
+    date: "2026.04",
+    outlet_ja: "東京かわら版 増刊号",
+    outlet_en: "Tokyo Kawaraban (special issue)",
+    title: "『東西寄席演芸家名鑑3』に掲載",
+    title_en: "Listed in “Tōzai Yose Engeika Meikan 3,” a directory of yose performers from East and West Japan (in Japanese)",
+    summary_ja: "東西の落語・講談・浪曲・寄席色物の演芸家を収めた名鑑に、講談師・旭堂南不二として掲載されました。キャッチコピーは「講談界のカリフォルニアロール」。",
+    summary_en: "Minamifuji appears in this directory of rakugo, kōdan, rōkyoku and variety performers from across Japan, under his catchphrase “the California Roll of kōdan.”",
+    // 表紙（本人撮影・文字入れなし）と掲載ページ（本人の Instagram 2026-06-10 投稿から。文字入れ・ほかの演者は切り取り済み）
+    images: [
+      { src: "/images/media/2026-04-meikan-cover.webp", w: 700, h: 1299,
+        alt: "『東西寄席演芸家名鑑3』（東京かわら版 増刊号）の表紙", alt_en: "Cover of Tōzai Yose Engeika Meikan 3 (Tokyo Kawaraban special issue)" },
+      { src: "/images/media/2026-04-meikan-entry.webp", w: 545, h: 310,
+        alt: "『東西寄席演芸家名鑑3』の旭堂南不二の掲載ページ", alt_en: "Kyokudo Minamifuji's entry in Tōzai Yose Engeika Meikan 3" }
+    ]
+  },
+  {
     date: "2025.08",
     outlet_ja: "Yahoo!ニュース エキスパート",
     outlet_en: "Yahoo! News Japan (Expert)",
@@ -141,6 +157,7 @@ export function mediaSectionMarkup() {
             : `<span class="mf-media-title is-static" data-ja="${esc(m.title)}" data-en="${esc(m.title_en || m.title)}">${esc(m.title)}</span>`}
           ${m.ended ? `<small class="mf-media-note" data-ja="※記事の配信は終了しています" data-en="This article is no longer available online.">※記事の配信は終了しています</small>` : ""}
           <p data-ja="${esc(m.summary_ja)}" data-en="${esc(m.summary_en || m.summary_ja)}">${esc(m.summary_ja)}</p>
+          ${m.images?.length ? `<figure class="mf-media-figure${m.images.length > 1 ? " is-pair" : ""}">${m.images.map(i => `<img src="${esc(i.src)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async" alt="${esc(i.alt)}" data-en-alt="${esc(i.alt_en || i.alt)}">`).join("")}</figure>` : ""}
         </li>`).join("\n        ");
   return `<section class="mf-media" id="media">
     <div class="wrap">
@@ -582,6 +599,9 @@ export default {
   .mf-media-title.is-static{text-decoration:none}
   .mf-media-note{display:block;margin-top:4px;font-size:.72rem;color:#9a8d7d}
   .mf-media-item p{margin:6px 0 0;color:var(--muted);font-size:.86rem;line-height:1.8}
+  .mf-media-figure{margin:16px 0 4px;max-width:520px}
+  .mf-media-figure img{display:block;width:100%;height:auto;border:1px solid rgba(44,34,23,.14);box-shadow:0 8px 22px rgba(44,34,23,.10)}
+  .mf-media-figure.is-pair{display:grid;grid-template-columns:minmax(0,.31fr) minmax(0,1fr);gap:12px;align-items:end}
 
   /* これまでの公演 */
   .mf-archive{margin-top:56px;padding-top:34px;border-top:1px solid rgba(44,34,23,.25)}
