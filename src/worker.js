@@ -231,7 +231,7 @@ export function inviteSectionMarkup() {
       <ul class="mf-invite-list mf-plans">
         ${items}
       </ul>
-      <p class="mf-plan-fee" data-ja="出演料は、内容・会場に合わせてお見積りします。学校・企業・宿泊施設向けの料金表をお送りしますので、お気軽にご請求ください。学校での公演は、文化庁などの派遣事業を使うと、学校の費用負担なしで実施できる場合があります。" data-en="Fees are quoted to fit your event. We will gladly send our rate sheet for schools, companies and hotels — just ask. For schools, public arts programs (such as those of Japan’s Agency for Cultural Affairs) may cover the cost.">出演料は、内容・会場に合わせてお見積りします。学校・企業・宿泊施設向けの料金表をお送りしますので、お気軽にご請求ください。学校での公演は、文化庁などの派遣事業を使うと、学校の費用負担なしで実施できる場合があります。</p>
+      <p class="mf-plan-fee" data-ja="出演料は、内容・会場に合わせてお見積りします。学校・企業・宿泊施設向けの料金表をお送りしますので、お気軽にご請求ください。学校での公演は、文化庁などの派遣事業を使うと、学校の費用負担なしで実施できる場合があります。お問い合わせには3日以内にお返事します。" data-en="Fees are quoted to fit your event. We will gladly send our rate sheet for schools, companies and hotels — just ask. For schools, public arts programs (such as those of Japan’s Agency for Cultural Affairs) may cover the cost. We reply to every inquiry within 3 days.">出演料は、内容・会場に合わせてお見積りします。学校・企業・宿泊施設向けの料金表をお送りしますので、お気軽にご請求ください。学校での公演は、文化庁などの派遣事業を使うと、学校の費用負担なしで実施できる場合があります。お問い合わせには3日以内にお返事します。</p>
       <a class="mf-invite-cta" href="#contact" data-ja="出演・講演のご相談はこちら →" data-en="Contact for bookings →">出演・講演のご相談はこちら →</a>
     </div>
   </section>`;
