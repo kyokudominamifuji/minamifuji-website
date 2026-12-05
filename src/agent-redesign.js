@@ -11,10 +11,10 @@ const t = (en, ja, eng, tag, attrs = "") => `<${tag}${attrs} data-ja="${esc(ja)}
 function hero(html, en) {
   return html
     .replace(/<p class="hero-lead"[^>]*>[\s\S]*?<\/p>/, () => t(en, "講談界のカリフォルニアロール", "The California Roll of kōdan", "p", ' class="hero-lead"'))
-    .replace(/<p class="hero-sub"[^>]*>[\s\S]*?<\/p>/, () => t(en,
-      "夢見たのは、世界の舞台。いま、講談で、言葉の壁を越えていく。",
-      "He once dreamed of the world stage. Now, through kōdan, he is crossing the language barrier.",
-      "p", ' class="hero-sub"'))
+    .replace(/<p class="hero-sub"[^>]*>[\s\S]*?<\/p>/, () => '<p class="hero-sub">' +
+      t(en, "夢見たのは、世界の舞台。", "He once dreamed of the world stage.", "span", ' class="mf-line"') + (en ? " " : "") +
+      t(en, "いま、講談で、言葉の壁を越えていく。", "Now, through kōdan, he is crossing the language barrier.", "span", ' class="mf-line"') +
+      "</p>")
     // 既存のボタン列を外し、「サービスの1行＋ボタン」を物語の直後（次回公演の案内より上）に置く
     .replace(/(<section class="hero">[\s\S]*?)<div class="actions">[\s\S]*?<\/div>/, (m, head) => head)
     .replace(/(<p class="hero-sub"[^>]*>[\s\S]*?<\/p>)/, m => m +
@@ -195,6 +195,8 @@ const STYLE = `<style id="mf-agent-redesign-style">
 .mf-hero-services{margin:14px 0 0;color:#e5c99e;font-size:.92rem;letter-spacing:.06em;line-height:1.7}
 .hero .actions{margin-top:20px}
 .hero .hero-sub{text-wrap:balance;word-break:auto-phrase}
+.hero .hero-sub .mf-line{display:inline-block}
+html:lang(ja) .hero .hero-sub .mf-line+.mf-line{margin-left:.3em}
 .mf-plan[id]{scroll-margin-top:90px}
 .mf-press{padding:64px 0;background:#f6f1e8;border-top:1px solid #e4d9c6}
 .mf-press h2{margin:8px 0 8px;font:500 clamp(1.6rem,4vw,2.3rem)/1.4 "Yu Mincho","Hiragino Mincho ProN",serif}
