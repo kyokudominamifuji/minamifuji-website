@@ -12,8 +12,8 @@ function hero(html, en) {
   return html
     .replace(/<p class="hero-lead"[^>]*>[\s\S]*?<\/p>/, () => t(en, "講談界のカリフォルニアロール", "The California Roll of kōdan", "p", ' class="hero-lead"'))
     .replace(/<p class="hero-sub"[^>]*>[\s\S]*?<\/p>/, () => t(en,
-      "笑いで世界に挑み、言葉の壁に敗れた男が、講談で、その壁を越えにいく。",
-      "He once took on the world with comedy and lost to the language barrier. Now, through kōdan, he is going back to cross it.",
+      "笑いで世界をめざした男が、講談で、言葉の壁を越えていく。",
+      "He once set out to take on the world with comedy. Now, through kōdan, he is crossing the language barrier.",
       "p", ' class="hero-sub"'))
     // 既存のボタン列を外し、「サービスの1行＋ボタン」を物語の直後（次回公演の案内より上）に置く
     .replace(/(<section class="hero">[\s\S]*?)<div class="actions">[\s\S]*?<\/div>/, (m, head) => head)
