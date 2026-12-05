@@ -231,7 +231,7 @@ export function inviteSectionMarkup() {
       <ul class="mf-invite-list mf-plans">
         ${items}
       </ul>
-      <p class="mf-plan-fee" data-ja="料金・時間は、内容や会場に合わせてご相談ください。" data-en="Fees and length are tailored to your event — please get in touch.">料金・時間は、内容や会場に合わせてご相談ください。</p>
+      <p class="mf-plan-fee" data-ja="出演料の目安：10万円〜（税別・交通費別）。内容・会場・ご予算に応じてご相談に応じます。" data-en="Fees start from ¥100,000 (plus tax and travel). Happy to discuss your plan and budget.">出演料の目安：10万円〜（税別・交通費別）。内容・会場・ご予算に応じてご相談に応じます。</p>
       <a class="mf-invite-cta" href="#contact" data-ja="出演・講演のご相談はこちら →" data-en="Contact for bookings →">出演・講演のご相談はこちら →</a>
     </div>
   </section>`;

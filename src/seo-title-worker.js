@@ -12,6 +12,7 @@ import paperGameHtml from "./tono-paper-game.js";
 import arigatoHtml from "./arigato-game.js";
 import miyakeHtml from "./miyake-game.js";
 import upgradeHomepage from "./homepage-upgrade.js";
+import applyAgentRedesign from "./agent-redesign.js";
 import applyEnglishFinalPass from "./en-final-pass.js";
 
 function ensureAssociationLink(html, path) {
@@ -247,6 +248,7 @@ export default {
     html = upgradeHomepage(html, path);
     html = ensureAssociationLink(html, path);
     html = polishHomepage(html, path);
+    html = applyAgentRedesign(html, path);
 
     html = html.replace(
       /<h4 data-ja="鍵盤に命をかけた男たち" data-en="Men Who Gave Their Lives to the Keys">[\s\S]*?<\/h4>/,
