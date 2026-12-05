@@ -75,7 +75,7 @@ function threePillarEnhancements(html, path) {
       : '日程・場所・催しの内容・ご希望の持ち時間・ご予算など、分かる範囲でお知らせください。';
     const body = en
       ? 'Date:\nVenue:\nEvent type:\nPerformance duration:\nBudget:\nContact name:\n'
-      : '【開催希望日】\n【会場・地域】\n【催しの内容】\n【ご希望の時間】\n【ご予算（任意）】\n【お名前・ご連絡先】\n';
+      : '【開催希望日】\n【会場・地域】\n【催しの内容】\n【ご希望の時間】\n【ご予算（任意）例：〜5万円／5〜10万円／10〜20万円／20万円〜】\n【お名前・ご連絡先】\n';
     const draftLink = 'mailto:373fuji@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(body);
     const helper = '<div class="mf-inquiry-helpers">' +
       '<p>' + intro + '</p>' +

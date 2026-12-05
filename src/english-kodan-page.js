@@ -78,7 +78,7 @@ const T = {
       ["設備", "字幕を映すモニターまたはスクリーンを使います。会場の設備に合わせてご相談ください。"]
     ],
     mailSubject: "英語字幕講談の出演相談",
-    mailBody: "【開催希望日】\n【会場・地域】\n【催しの内容・お客様の国や人数】\n【ご希望の時間】\n【ご予算（任意）】\n【お名前・ご連絡先】\n",
+    mailBody: "【開催希望日】\n【会場・地域】\n【催しの内容・お客様の国や人数】\n【ご希望の時間】\n【ご予算（任意）例：〜5万円／5〜10万円／10〜20万円／20万円〜】\n【お名前・ご連絡先】\n",
     mailCta: "英語字幕講談の出演を相談する",
     faqEyebrow: "FAQ",
     faqH: "よくある質問",
@@ -142,7 +142,7 @@ const T = {
       ["Equipment", "Subtitles are shown on a monitor or screen. Let us know what your venue has."]
     ],
     mailSubject: "English-subtitled kodan inquiry",
-    mailBody: "Date:\nVenue / area:\nEvent type, audience (countries, number of people):\nPreferred length:\nBudget (optional):\nYour name and contact:\n",
+    mailBody: "Date:\nVenue / area:\nEvent type, audience (countries, number of people):\nPreferred length:\nBudget (optional, e.g. under ¥50k / ¥50–100k / ¥100–200k / over ¥200k):\nYour name and contact:\n",
     mailCta: "Ask about an English-subtitled performance",
     faqEyebrow: "FAQ",
     faqH: "Questions",

@@ -209,8 +209,8 @@ const INVITE = [
 
 function inviteMailto(subject, lang) {
   const body = lang === "en"
-    ? "Date:\nVenue / area:\nEvent type and audience:\nPreferred length:\nBudget (optional):\nYour name and contact:\n"
-    : "【開催希望日】\n【会場・地域】\n【催しの内容・お客様】\n【ご希望の時間】\n【ご予算（任意）】\n【お名前・ご連絡先】\n";
+    ? "Date:\nVenue / area:\nEvent type and audience:\nPreferred length:\nBudget (optional, e.g. under ¥50k / ¥50–100k / ¥100–200k / over ¥200k):\nYour name and contact:\n"
+    : "【開催希望日】\n【会場・地域】\n【催しの内容・お客様】\n【ご希望の時間】\n【ご予算（任意）例：〜5万円／5〜10万円／10〜20万円／20万円〜】\n【お名前・ご連絡先】\n";
   return `mailto:373fuji@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
@@ -231,7 +231,7 @@ export function inviteSectionMarkup() {
       <ul class="mf-invite-list mf-plans">
         ${items}
       </ul>
-      <p class="mf-plan-fee" data-ja="出演料の目安：10万円〜（税別・交通費別）。内容・会場・ご予算に応じてご相談に応じます。" data-en="Fees start from ¥100,000 (plus tax and travel). Happy to discuss your plan and budget.">出演料の目安：10万円〜（税別・交通費別）。内容・会場・ご予算に応じてご相談に応じます。</p>
+      <p class="mf-plan-fee" data-ja="出演料は、内容・会場に合わせてお見積りします。学校・企業・宿泊施設向けの料金表をお送りしますので、お気軽にご請求ください。学校での公演は、文化庁などの派遣事業を使うと、学校の費用負担なしで実施できる場合があります。" data-en="Fees are quoted to fit your event. We will gladly send our rate sheet for schools, companies and hotels — just ask. For schools, public arts programs (such as those of Japan’s Agency for Cultural Affairs) may cover the cost.">出演料は、内容・会場に合わせてお見積りします。学校・企業・宿泊施設向けの料金表をお送りしますので、お気軽にご請求ください。学校での公演は、文化庁などの派遣事業を使うと、学校の費用負担なしで実施できる場合があります。</p>
       <a class="mf-invite-cta" href="#contact" data-ja="出演・講演のご相談はこちら →" data-en="Contact for bookings →">出演・講演のご相談はこちら →</a>
     </div>
   </section>`;
