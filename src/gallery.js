@@ -86,7 +86,9 @@ export const SCENE_VIDEO = {
   src: "/videos/scenes/minamifuji-scenes.mp4",
   poster: "/videos/scenes/minamifuji-scenes.webp",
   label: "動画を再生：これまでの高座（15秒）",
-  label_en: "Play video: scenes from the stage (15 seconds)"
+  label_en: "Play video: scenes from the stage (15 seconds)",
+  // 2026-12-05 オーナー決定：動画はトップの3番目（src/agent-redesign.js の「WATCH」欄）に置くので、写真の中には出さない
+  inGallery: false
 };
 
 function esc(value = "") {
@@ -101,7 +103,7 @@ export function gallerySectionMarkup(en) {
   if (!PHOTOS.length) return "";
   // data-ja / data-en は、ページ上の言語切り替え（JS）と en-final-pass.js 用
   const t = (ja, eng, tag, attrs = "") => `<${tag}${attrs} data-ja="${esc(ja)}" data-en="${esc(eng)}">${esc(en ? eng : ja)}</${tag}>`;
-  const v = SCENE_VIDEO;
+  const v = SCENE_VIDEO && SCENE_VIDEO.inGallery !== false ? SCENE_VIDEO : null;
   const video = v ? `<figure class="mf-scene mf-scene-video">
         <button type="button" class="mfv-play" data-mfv-src="${esc(v.src)}" data-mfv-title="${esc(en ? v.label_en : v.label)}" aria-label="${esc(en ? v.label_en : v.label)}" data-en-aria-label="${esc(v.label_en)}">
           <img src="${esc(v.poster)}" width="720" height="1280" alt="" loading="lazy" decoding="async">
