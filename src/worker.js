@@ -1,5 +1,5 @@
 import site from "./index.js";
-import { BOOKING_FORM_ATTRS } from "./booking-form.js";
+import { BOOKING_FORM_ATTRS, bookingFormPlanAttrs } from "./booking-form.js";
 
 const EVENTS_URL = "https://raw.githubusercontent.com/kyokudominamifuji/minamifuji-website/main/src/events.json";
 
@@ -215,7 +215,7 @@ export function inviteSectionMarkup() {
           <p class="mf-plan-body" data-ja="${esc(p.body_ja)}" data-en="${esc(p.body_en)}">${esc(p.body_ja)}</p>
           ${p.note_ja ? `<p class="mf-plan-note" data-ja="※${esc(p.note_ja)}" data-en="${esc(p.note_en)}">※${esc(p.note_ja)}</p>` : ""}
           ${p.href ? `<a class="mf-invite-more" href="${esc(p.href)}" data-ja="${esc(p.more_ja)}" data-en="${esc(p.more_en)}">${esc(p.more_ja)}</a>` : ""}
-          <a class="mf-plan-mail"${BOOKING_FORM_ATTRS} data-ja="このプランで相談する ↗" data-en="Ask about this ↗">このプランで相談する ↗</a>
+          <a class="mf-plan-mail"${bookingFormPlanAttrs(p.ja)} data-ja="このプランで相談する ↗" data-en="Ask about this ↗">このプランで相談する ↗</a>
         </li>`).join("\n        ");
   return `<section class="mf-invite" id="invite">
     <div class="wrap">
