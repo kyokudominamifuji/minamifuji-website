@@ -22,8 +22,9 @@ function hero(html, en) {
         "p", ' class="mf-hero-services"') +
       '<div class="actions">' +
       t(en, "出演・講演のご相談", "Book a performance", "a", ' class="btn primary" href="#invite"') +
-      t(en, "高座の動画を見る", "Watch a performance", "a", ' class="btn" href="#mf-video"') +
+      t(en, "動画を見る", "Watch", "a", ' class="btn" href="#mf-video"') +
       t(en, "公演情報", "Schedule", "a", ' class="btn" href="#stage"') +
+      t(en, "南不二とは", "About", "a", ' class="btn" href="#about"') +
       "</div>");
 }
 
@@ -192,7 +193,8 @@ const STYLE = `<style id="mf-agent-redesign-style">
 .mf-video-frame{width:100%;max-width:300px;justify-self:end}
 .mf-invite .mf-plan-fee{font-weight:700;color:var(--ink,#1b1b1a)}
 .mf-hero-services{margin:14px 0 0;color:#e5c99e;font-size:.92rem;letter-spacing:.06em;line-height:1.7}
-.hero .actions{margin-top:20px}
+.hero .actions{margin-top:20px;flex-wrap:wrap!important;gap:10px!important}
+.hero .actions .btn{margin:0!important;padding-left:18px!important;padding-right:18px!important;white-space:nowrap}
 .hero .hero-sub{text-wrap:balance;word-break:auto-phrase}
 .hero .hero-sub .mf-line{display:inline-block}
 html:lang(ja) .hero .hero-sub .mf-line+.mf-line{margin-left:.3em}
@@ -225,7 +227,7 @@ html:lang(ja) .hero .hero-sub .mf-line+.mf-line{margin-left:.3em}
   .hero .hero-lead{margin-top:12px!important;font-size:clamp(1.2rem,5.4vw,1.5rem)!important}
   .hero .hero-sub{margin-top:8px!important;font-size:.9rem}
   .mf-hero-services{margin-top:8px;font-size:.8rem}
-  .hero .actions{margin-top:14px;display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+  .hero .actions{margin-top:14px;display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important}
   .hero .actions .btn{margin:0!important;text-align:center;padding-left:6px!important;padding-right:6px!important}
   .hero .actions .primary{grid-column:1/-1}
 }
