@@ -7,11 +7,11 @@
 // 料金・所要時間は本人確認まで載せない。
 import { approvedVideos, videoCard, videoJsonLd, VIDEO_STYLE, VIDEO_SCRIPT } from "./videos.js";
 import { NAME_NOTRANSLATE_SCRIPT } from "./name-notranslate.js";
+import { BOOKING_FORM_ATTRS } from "./booking-form.js";
 
 const ORIGIN = "https://kyokudominamifuji.com";
 const EVENTS_URL = "https://raw.githubusercontent.com/kyokudominamifuji/minamifuji-website/main/src/events.json";
 const GA_MEASUREMENT_ID = "G-YECMYPV67K";
-const MAIL = "373fuji@gmail.com";
 
 // 例: { src: "/images/english-kodan/2026-11-21-fuji-to-ao.webp", alt_ja: "…", alt_en: "…", width: 1600, height: 1067 }
 const PHOTOS = [];
@@ -247,7 +247,6 @@ function pageHtml(lang, events) {
   const today = tokyoToday();
   const upcoming = events.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   const videos = approvedVideos(v => v.category === "english");
-  const mailto = `mailto:${MAIL}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(t.mailBody)}`;
 
   const ld = [
     {
@@ -450,7 +449,7 @@ ${photoSection}
       <p>${esc(t.inviteLead)}</p>
       <ul class="ek-places">${t.places.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
       <dl class="ek-plan">${t.planRows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      <a class="ek-mail" id="ek-mail" href="${esc(mailto)}">${esc(t.mailCta)} ↗</a>
+      <a class="ek-mail" id="ek-mail"${BOOKING_FORM_ATTRS}>${esc(t.mailCta)} ↗</a>
     </div>
   </section>
 

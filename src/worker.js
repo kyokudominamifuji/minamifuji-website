@@ -1,4 +1,5 @@
 import site from "./index.js";
+import { BOOKING_FORM_ATTRS } from "./booking-form.js";
 
 const EVENTS_URL = "https://raw.githubusercontent.com/kyokudominamifuji/minamifuji-website/main/src/events.json";
 
@@ -207,13 +208,6 @@ const INVITE = [
   }
 ];
 
-function inviteMailto(subject, lang) {
-  const body = lang === "en"
-    ? "Date:\nVenue / area:\nEvent type and audience:\nPreferred length:\nBudget (optional, e.g. under ¥50k / ¥50–100k / ¥100–200k / over ¥200k):\nYour name and contact:\n"
-    : "【開催希望日】\n【会場・地域】\n【催しの内容・お客様】\n【ご希望の時間】\n【ご予算（任意）例：〜5万円／5〜10万円／10〜20万円／20万円〜】\n【お名前・ご連絡先】\n";
-  return `mailto:373fuji@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 export function inviteSectionMarkup() {
   const items = INVITE.map(p => `<li class="mf-plan">
           <h3 data-ja="${esc(p.ja)}" data-en="${esc(p.en)}">${esc(p.ja)}</h3>
@@ -221,7 +215,7 @@ export function inviteSectionMarkup() {
           <p class="mf-plan-body" data-ja="${esc(p.body_ja)}" data-en="${esc(p.body_en)}">${esc(p.body_ja)}</p>
           ${p.note_ja ? `<p class="mf-plan-note" data-ja="※${esc(p.note_ja)}" data-en="${esc(p.note_en)}">※${esc(p.note_ja)}</p>` : ""}
           ${p.href ? `<a class="mf-invite-more" href="${esc(p.href)}" data-ja="${esc(p.more_ja)}" data-en="${esc(p.more_en)}">${esc(p.more_ja)}</a>` : ""}
-          <a class="mf-plan-mail" href="${esc(inviteMailto(`【出演相談】${p.ja}`, "ja"))}" data-en-href="${esc(inviteMailto(`Booking inquiry: ${p.en}`, "en"))}" data-ja="このプランで相談する ↗" data-en="Ask about this ↗">このプランで相談する ↗</a>
+          <a class="mf-plan-mail"${BOOKING_FORM_ATTRS} data-ja="このプランで相談する ↗" data-en="Ask about this ↗">このプランで相談する ↗</a>
         </li>`).join("\n        ");
   return `<section class="mf-invite" id="invite">
     <div class="wrap">
@@ -232,7 +226,8 @@ export function inviteSectionMarkup() {
         ${items}
       </ul>
       <p class="mf-plan-fee" data-ja="出演料は、内容・会場に合わせてお見積りします。学校・企業・宿泊施設向けの料金表をお送りしますので、お気軽にご請求ください。学校での公演は、文化庁などの派遣事業を使うと、学校の費用負担なしで実施できる場合があります。お問い合わせには3日以内にお返事します。" data-en="Fees are quoted to fit your event. We will gladly send our rate sheet for schools, companies and hotels — just ask. For schools, public arts programs (such as those of Japan’s Agency for Cultural Affairs) may cover the cost. We reply to every inquiry within 3 days.">出演料は、内容・会場に合わせてお見積りします。学校・企業・宿泊施設向けの料金表をお送りしますので、お気軽にご請求ください。学校での公演は、文化庁などの派遣事業を使うと、学校の費用負担なしで実施できる場合があります。お問い合わせには3日以内にお返事します。</p>
-      <a class="mf-invite-cta" href="#contact" data-ja="出演・講演のご相談はこちら →" data-en="Contact for bookings →">出演・講演のご相談はこちら →</a>
+      <a class="mf-invite-cta"${BOOKING_FORM_ATTRS} data-ja="出演・講演のご相談はこちら ↗" data-en="Book a performance ↗">出演・講演のご相談はこちら ↗</a>
+      <p class="mf-invite-cta-note" data-ja="Googleフォームが開きます（約2分）" data-en="Opens a short Google Form (about 2 minutes)">Googleフォームが開きます（約2分）</p>
     </div>
   </section>`;
 }
@@ -586,7 +581,9 @@ export default {
   .mf-invite-list li{padding:20px 20px 18px;border:1px solid rgba(44,34,23,.17);border-top:3px solid #a13d28;background:#fff}
   .mf-invite-list b{display:block;font-size:1rem;margin-bottom:6px}
   .mf-invite-list p{margin:0;color:#5f5447;font-size:.86rem;line-height:1.8}
-  .mf-invite-cta{display:inline-block;margin-top:24px;font-weight:800;color:#a13d28;text-decoration:underline;text-underline-offset:5px}
+  .mf-invite-cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:15px 30px;background:#9f2d26;color:#fff;font-weight:800;letter-spacing:.04em;text-decoration:none;border:1px solid #9f2d26;transition:background .2s,color .2s}
+  .mf-invite-cta:hover,.mf-invite-cta:focus-visible{background:#fff;color:#9f2d26}
+  .mf-invite-cta-note{margin:10px 0 0;font-size:.78rem;color:#7a6f63}
 
   /* メディア掲載 */
   .mf-media{padding:64px 0;background:#f7f3ec;border-top:1px solid rgba(44,34,23,.12)}
