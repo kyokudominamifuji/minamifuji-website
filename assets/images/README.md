@@ -36,5 +36,5 @@
 - `flyers/2026-12-05-gannoji-kodankai.jpeg` — 第41回 願王寺講談会
 - `flyers/2027-01-09-nagoya-kodankai.jpeg` — 新春 第53回 名古屋講談会
 - `media/2026-04-meikan-cover.webp` — 『東西寄席演芸家名鑑3』の表紙（本人撮影・文字入れなし）
-- `media/2026-04-meikan-entry.webp` — 『東西寄席演芸家名鑑3』の掲載ページ（メディア掲載欄。元は本人の Instagram。文字入れ・ほかの演者は切り取り済み）
+- `media/2026-04-meikan-entry-v2.webp` — 『東西寄席演芸家名鑑3』の掲載ページ（メディア掲載欄。元は本人の Instagram。文字入れ・ほかの演者は切り取り済み。本名・誕生日は消して行を詰めてある〔2026-12-07 オーナー指示〕）
 - `stage/*.webp` — 高座の風景（2026-12-01 追加。元は本人の Instagram / Facebook。SNSの文字入れは切り取り済み）
