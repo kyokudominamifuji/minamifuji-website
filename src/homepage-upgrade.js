@@ -1,6 +1,16 @@
 import { mediaSectionMarkup, inviteSectionMarkup } from "./worker.js";
 import { approvedVideos, videoCard, videoJsonLd, VIDEO_STYLE, VIDEO_SCRIPT } from "./videos.js";
 import { gallerySectionMarkup, GALLERY_STYLE } from "./gallery.js";
+import { BOOKING_FORM_ATTRS } from "./booking-form.js";
+
+const CONTACT_STYLE = `<style id="mf-contact-form-style">
+.contact .mf-contact-form{margin:26px 0 0}
+.contact .mf-form-btn{display:inline-flex;align-items:center;gap:10px;padding:17px 34px;background:#fff;color:#9f2d26;font-weight:800;font-size:1.05rem;letter-spacing:.05em;text-decoration:none;border:1px solid #fff;transition:background .2s,color .2s}
+.contact .mf-form-btn:hover,.contact .mf-form-btn:focus-visible{background:transparent;color:#fff}
+.contact .mf-contact-mail{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:30px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:.85rem;color:#f0d5ae}
+.contact .mf-contact-mail .mail{margin:0;font-size:1rem}
+@media(max-width:560px){.contact .mf-form-btn{display:flex;justify-content:center;width:100%;box-sizing:border-box;padding:16px 18px}}
+</style>`;
 /* Visual-only homepage uplift; event data and ticket links remain unchanged. */
 
 // 動画欄（見出し「History」）：src/videos.js に承認済みの動画があるときだけ、ヒーローの直後に出す。
@@ -66,23 +76,17 @@ function threePillarEnhancements(html, path) {
     html = html.replace(/(<section class="stage" id="stage">[\s\S]*?<\/section>)/, '$1\n' + threePaths);
   }
 
-  // Improve the existing contact section without discarding the original address.
+  // お問い合わせ欄：出演の相談はGoogleフォーム、メールは「その他のお問い合わせ」だけに（2026-12-06 オーナー決定）
   const contact = html.match(/<section class="contact" id="contact">[\s\S]*?<\/section>/)?.[0] || "";
-  if (contact && !contact.includes('mf-inquiry-helpers')) {
-    const subject = encodeURIComponent(en ? "Kodan performance inquiry" : "旭堂南不二 出演・講演のご相談");
-    const intro = en
-      ? 'Please share your preferred date, location, event type, expected length, and budget if available.'
-      : '日程・場所・催しの内容・ご希望の持ち時間・ご予算など、分かる範囲でお知らせください。';
-    const body = en
-      ? 'Date:\nVenue:\nEvent type:\nPerformance duration:\nBudget:\nContact name:\n'
-      : '【開催希望日】\n【会場・地域】\n【催しの内容】\n【ご希望の時間】\n【ご予算（任意）例：〜5万円／5〜10万円／10〜20万円／20万円〜】\n【お名前・ご連絡先】\n';
-    const draftLink = 'mailto:373fuji@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(body);
-    const helper = '<div class="mf-inquiry-helpers">' +
-      '<p>' + intro + '</p>' +
-      '<a href="' + draftLink + '">' + (en ? "Compose an inquiry email" : "相談メールを作成する") + ' <span aria-hidden="true">↗</span></a>' +
-      '</div>';
-    const updated = contact.replace(/(<a class="mail"[^>]*>[\s\S]*?<\/a>)/, '$1\n' + helper);
-    html = html.replace(contact,updated);
+  if (contact && !contact.includes('mf-contact-form')) {
+    const attr = (ja, eng) => ' data-ja="' + ja + '" data-en="' + eng + '">' + (en ? eng : ja);
+    const block =
+      '<p' + attr("出演・講演のご依頼は、フォームからお気軽にどうぞ。3日以内にお返事します。", "To book a performance or talk, please use the form. We reply within 3 days.") + '</p>' +
+      '<div class="mf-contact-form"><a class="mf-form-btn"' + BOOKING_FORM_ATTRS + attr("出演・講演のご相談フォーム ↗", "Booking inquiry form ↗") + '</a></div>' +
+      '<p class="mf-contact-mail"><span' + attr("取材・その他のお問い合わせ", "Media &amp; other inquiries") + '</span>' +
+      '<a class="mail" href="mailto:373fuji@gmail.com">373fuji@gmail.com</a></p>';
+    const updated = contact.replace(/<p data-ja="講談会[\s\S]*?<a class="mail"[^>]*>[\s\S]*?<\/a>/, () => block);
+    html = html.replace(contact, () => updated).replace("</head>", () => CONTACT_STYLE + "\n</head>");
   }
 
   // Replace an outdated "coming soon" Instagram promise with useful, honest copy.

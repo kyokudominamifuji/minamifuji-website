@@ -3,6 +3,7 @@
 // 並び：ヒーロー（＋実績の帯）→ 三つの講談 → 動画 → 出演情報 → …（以下は従来どおり）
 import { SCENE_VIDEO } from "./gallery.js";
 import { VIDEO_SCRIPT } from "./videos.js";
+import { BOOKING_FORM_ATTRS } from "./booking-form.js";
 
 const esc = (s = "") => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 // data-ja / data-en は言語切り替え（JS）と en-final-pass.js 用
@@ -21,7 +22,7 @@ function hero(html, en) {
         "Japanese storytelling with live English subtitles — for hotels, schools and events.",
         "p", ' class="mf-hero-services"') +
       '<div class="actions">' +
-      t(en, "出演・講演のご相談", "Book a performance", "a", ' class="btn primary" href="#invite"') +
+      t(en, "出演・講演のご相談", "Book a performance", "a", ' class="btn primary"' + BOOKING_FORM_ATTRS) +
       t(en, "動画を見る", "Watch", "a", ' class="btn" href="#mf-video"') +
       t(en, "公演情報", "Schedule", "a", ' class="btn" href="#stage"') +
       t(en, "南不二とは", "About", "a", ' class="btn" href="#about"') +
@@ -32,7 +33,7 @@ function hero(html, en) {
 function dock(html, en) {
   const nav = `<nav class="mf-dock mf-dock-three" aria-label="${en ? "Quick access" : "クイックメニュー"}">` +
     t(en, "動画を見る", "Watch", "a", ' class="mf-dock-shows" href="#mf-video"') +
-    t(en, "出演のご相談", "Book", "a", ' class="mf-dock-primary" href="#invite"') +
+    t(en, "出演のご相談", "Book", "a", ' class="mf-dock-primary"' + BOOKING_FORM_ATTRS) +
     t(en, "公演情報", "Schedule", "a", ' class="mf-dock-shows" href="#stage"') + "</nav>";
   return html.replace(/<nav class="mf-dock[^"]*"[\s\S]*?<\/nav>/, () => nav);
 }
@@ -112,7 +113,7 @@ function videoSection(en) {
       ${t(en, "まずは15秒、高座の空気を。", "Fifteen seconds on stage.", "h2", ' id="mf-video-title"')}
       ${t(en, "演芸場、お寺、畳の座敷、ピアノとの共演。釈台ひとつで、どこでも高座になります。",
         "Theaters, temples, tatami rooms, a stage shared with a piano — with one small desk, any room becomes a stage.", "p")}
-      ${t(en, "出演のご相談 →", "Book a performance →", "a", ' class="mf-video-cta" href="#invite"')}
+      ${t(en, "出演のご相談 ↗", "Book a performance ↗", "a", ' class="mf-video-cta"' + BOOKING_FORM_ATTRS)}
     </div>
     <div class="mf-scene-video mf-video-frame">
       <button type="button" class="mfv-play" data-mfv-src="${esc(v.src)}" data-mfv-title="${esc(en ? v.label_en : v.label)}" aria-label="${esc(en ? v.label_en : v.label)}" data-en-aria-label="${esc(v.label_en)}">
@@ -172,7 +173,7 @@ const SCRIPT = `<script id="mf-agent-redesign-script">
     }
     var a=e.target.closest&&e.target.closest("a");if(!a||typeof gtag!=="function")return;
     var h=a.getAttribute("href")||"";
-    var type=h.indexOf("mailto:")===0?"mail":(h==="#invite"||h.indexOf("#plan-")===0)?"invite_link":a.hasAttribute("download")?"press_download":"";
+    var type=h.indexOf("docs.google.com/forms")>-1?"form":h.indexOf("mailto:")===0?"mail":(h==="#invite"||h.indexOf("#plan-")===0)?"invite_link":a.hasAttribute("download")?"press_download":"";
     if(type)gtag("event","inquiry_click",{link_type:type,link_text:(a.textContent||"").trim().slice(0,40)});
   },true);
 })();
