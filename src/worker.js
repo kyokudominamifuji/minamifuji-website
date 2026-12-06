@@ -132,7 +132,7 @@ const MEDIA = [
     images: [
       { src: "/images/media/2026-04-meikan-cover.webp", w: 700, h: 1299,
         alt: "『東西寄席演芸家名鑑3』（東京かわら版 増刊号）の表紙", alt_en: "Cover of Tōzai Yose Engeika Meikan 3 (Tokyo Kawaraban special issue)" },
-      { src: "/images/media/2026-04-meikan-entry.webp", w: 545, h: 310,
+      { src: "/images/media/2026-04-meikan-entry-v2.webp", w: 545, h: 310,
         alt: "『東西寄席演芸家名鑑3』の旭堂南不二の掲載ページ", alt_en: "Kyokudo Minamifuji's entry in Tōzai Yose Engeika Meikan 3" }
     ]
   },
