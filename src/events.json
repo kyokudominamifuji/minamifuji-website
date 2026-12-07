@@ -194,5 +194,30 @@
     "reservation_label_ja": "申し込みフォームへ ↗",
     "reservation_label_en": "Book via online form ↗",
     "flyer_url": "/images/flyers/2026-11-21-fuji-to-ao-kodanseki.jpeg"
+  },
+  {
+    "id": "2027-02-06-gannoji-nagoya",
+    "date": "2027-02-06",
+    "status": "published",
+    "category_ja": "第42回 名古屋 願王寺講談会 ／ 愛知・名古屋",
+    "category_en": "42ND NAGOYA GANNŌJI KŌDAN / NAGOYA, AICHI",
+    "title_ja": "願王寺講談会",
+    "title_en": "Gannōji Kōdan Performance",
+    "tagline_ja": "旭堂南不二『源平盛衰記・那須余一』",
+    "tagline_en": "Kyokudo Minamifuji — Genpei Seisuiki: Nasu no Yoichi",
+    "venue_ja": "願王寺 · 愛知県名古屋市中村区椿町18-22 ロータスビル9F（JR名古屋駅太閤通口より徒歩3分）",
+    "venue_en": "Gannōji · Lotus Building 9F, 18-22 Tsubaki-cho, Nakamura-ku, Nagoya, Aichi (3 min walk from JR Nagoya Station, Taikō-dōri Exit)",
+    "time_ja": "15:30開場 ／ 16:00開演",
+    "time_en": "Doors 15:30 / Start 16:00",
+    "price_ja": "木戸銭 2,000円",
+    "price_en": "Admission ¥2,000",
+    "capacity_ja": "",
+    "capacity_en": "",
+    "reservation_url": "mailto:nagoyakoudan@gmail.com?subject=%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%BA%8C%E5%9B%9E%E3%83%BB%E5%90%8D%E5%8F%A4%E5%B1%8B%20%E9%A1%98%E7%8E%8B%E5%AF%BA%E8%AC%9B%E8%AB%87%E4%BC%9A%20%E4%BA%88%E7%B4%84",
+    "reservation_label_ja": "ご予約・お問い合わせ（メール）↗ ／ TEL 090-7914-4476（SMS可）",
+    "reservation_label_en": "Booking inquiry (email) ↗ / Tel +81-90-7914-4476 (SMS OK)",
+    "flyer_url": "/images/flyers/2027-02-06-gannoji-kodankai.jpeg",
+    "program_ja": "旭堂南不二『源平盛衰記・那須余一』／ 旭堂南文字『無筆の出世』／ 旭堂南山『寛永三馬術・梅花の誉れ』／ 中入り ／ 旭堂南生『大久保彦左衛門の外交』／ 旭堂南左衛門『明智光秀の眉間割り』",
+    "program_en": "Kyokudo Minamifuji — Genpei Seisuiki: Nasu no Yoichi / Kyokudo Nanmoji — Muhitsu no Shusse (The Illiterate Man's Rise) / Kyokudo Nanzan — Kan'ei Sanbajutsu: Baika no Homare / Intermission / Kyokudo Nansei — The Diplomacy of Ōkubo Hikozaemon / Kyokudo Nanzaemon — Akechi Mitsuhide no Miken-wari"
   }
 ]
