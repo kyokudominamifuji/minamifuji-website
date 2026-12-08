@@ -107,6 +107,8 @@ export default {
         <p data-ja="講談を知らなくても、歴史に詳しくなくても大丈夫。" data-en="You do not need to know Kōdan or be an expert in history.">講談を知らなくても、歴史に詳しくなくても大丈夫。</p>
         <div class="audience-quote" data-ja="「講談って、こんなに面白いんだ。」" data-en="“I never knew Kōdan could be this much fun.”">「講談って、こんなに面白いんだ。」</div>
         <p data-ja="そう思ってもらえる一席を。" data-en="That is the kind of performance he wants audiences to experience.">そう思ってもらえる一席を。</p>
+        <p data-ja="面白い話をするだけでも、\n歴史を伝えるだけでもない。" data-en="Not just a funny story.\nNot just a history lesson.">面白い話をするだけでも、<br>歴史を伝えるだけでもない。</p>
+        <p class="rhythm" data-ja="聴く前より、\n聴いた後のほうが、\n自分の人生を\n少し好きになる。" data-en="Walk out liking your own life a little more\nthan when you walked in.">聴く前より、<br>聴いた後のほうが、<br>自分の人生を<br>少し好きになる。</p>
         <p class="kodan-ending" data-ja="この日、この場所、このお客様とつくる、\\n二つとない講談をお届けします。" data-en="A one-of-a-kind Kōdan performance, created with this day, this place and this audience.">この日、この場所、このお客様とつくる、<br><strong>二つとない講談をお届けします。</strong></p>
       </div>
     </div>
