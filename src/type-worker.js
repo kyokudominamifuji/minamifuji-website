@@ -96,18 +96,15 @@ export default {
       <div class="minamifuji-head">
         <div class="minamifuji-label">MINAMIFUJI'S KŌDAN</div>
         <h2 data-ja="南不二の講談" data-en="Minamifuji's Kōdan">南不二の講談</h2>
-        <p class="minamifuji-lead" data-ja="古典を大切に。でも、古典にとどまらない。" data-en="Respect the classics — without being confined by them.">古典を大切に。<br>でも、古典にとどまらない。</p>
+        <p class="minamifuji-lead" data-ja="聴く前より、\n聴いた後のほうが、\n人生が少し好きになる。" data-en="Walk out liking life a little more\nthan when you walked in.">聴く前より、<br>聴いた後のほうが、<br>人生が少し好きになる。</p>
       </div>
 
       <div class="minamifuji-copy">
-        <p data-ja="旭堂南不二が目指すのは、初めて講談を聴く人にも届く講談です。" data-en="Kyokudo Minamifuji aims to create Kōdan that reaches people hearing it for the very first time.">旭堂南不二が目指すのは、初めて講談を聴く人にも届く講談です。</p>
-        <p data-ja="難しい言葉を並べるのではなく、人物の表情や景色が自然と浮かんでくるように、今を生きる人に届く言葉で語る。" data-en="Rather than filling the performance with difficult language, he tells the story in words that let today's audience naturally picture faces, scenes and emotions.">難しい言葉を並べるのではなく、人物の表情や景色が自然と浮かんでくるように、今を生きる人に届く言葉で語る。</p>
-        <p class="rhythm" data-ja="笑って、驚いて、ときには胸が熱くなる。" data-en="To laugh, to be surprised, and sometimes to feel your heart stir.">笑って、驚いて、<br>ときには胸が熱くなる。</p>
-        <p data-ja="そして、古典を受け継ぎながらも、新しい表現にも挑戦していく。" data-en="And while carrying the classics forward, he continues to explore new forms of expression.">そして、古典を受け継ぎながらも、新しい表現にも挑戦していく。</p>
-        <p data-ja="講談を知らなくても、歴史に詳しくなくても大丈夫。" data-en="You do not need to know Kōdan or be an expert in history.">講談を知らなくても、歴史に詳しくなくても大丈夫。</p>
-        <div class="audience-quote" data-ja="「講談って、こんなに面白いんだ。」" data-en="“I never knew Kōdan could be this much fun.”">「講談って、こんなに面白いんだ。」</div>
-        <p data-ja="そう思ってもらえる一席を。" data-en="That is the kind of performance he wants audiences to experience.">そう思ってもらえる一席を。</p>
-        <p class="kodan-ending" data-ja="この日、この場所、このお客様とつくる、\\n二つとない講談をお届けします。" data-en="A one-of-a-kind Kōdan performance, created with this day, this place and this audience.">この日、この場所、このお客様とつくる、<br><strong>二つとない講談をお届けします。</strong></p>
+        <p data-ja="面白い話をするだけでも、\n歴史を伝えるだけでもない。" data-en="Not just a funny story.\nNot just a history lesson.">面白い話をするだけでも、<br>歴史を伝えるだけでもない。</p>
+        <p class="rhythm" data-ja="物語の世界に入りこみ、\n笑って、胸が熱くなって、\n帰り道には、\n少し元気になっている。" data-en="Step into the story, laugh, feel your heart stir —\nand head home with a little more energy than you came with.">物語の世界に入りこみ、<br>笑って、胸が熱くなって、<br>帰り道には、<br>少し元気になっている。</p>
+        <p data-ja="古典を大切にしながら、\nユーモアと新しい表現で、\n初めての方にも届く言葉で語ります。" data-en="Rooted in the classics, told with humor and fresh forms of expression,\nin words that reach first-time listeners.">古典を大切にしながら、<br>ユーモアと新しい表現で、<br>初めての方にも届く言葉で語ります。</p>
+        <p data-ja="講談を知らなくても、\n歴史に詳しくなくても大丈夫。" data-en="No knowledge of Kōdan or history needed.">講談を知らなくても、<br>歴史に詳しくなくても大丈夫。</p>
+        <p class="kodan-ending" data-ja="この日、この場所、このお客様とつくる、\n二つとない一席を。" data-en="Created with this day, this place and this audience —\na one-of-a-kind performance.">この日、この場所、このお客様とつくる、<br><strong>二つとない一席を。</strong></p>
       </div>
     </div>
   </section>`;

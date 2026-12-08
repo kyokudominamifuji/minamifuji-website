@@ -221,7 +221,7 @@ export function inviteSectionMarkup() {
     <div class="wrap">
       <div class="eyebrow">INVITE</div>
       <h2 data-ja="こんな場にお呼びください" data-en="Invite Minamifuji">こんな場にお呼びください</h2>
-      <p class="mf-invite-lead" data-ja="お笑いの舞台、教壇、そして自ら起業したビジネスの現場。さまざまな経験を重ねてきた講談師だから、初めての方にも届く一席をお届けします。" data-en="Shaped by the comedy stage, the classroom and his experience as an entrepreneur, Minamifuji delivers kōdan that reaches first-time audiences.">お笑いの舞台、教壇、そして自ら起業したビジネスの現場。さまざまな経験を重ねてきた講談師だから、初めての方にも届く一席をお届けします。</p>
+      <p class="mf-invite-lead" data-ja="お笑いの舞台、教壇、そして自ら起業したビジネスの現場。さまざまな経験を重ねてきた講談師だから、初めての方にも届く一席をお届けします。\n笑って終わりではなく、\n明日の一歩につながる時間を。" data-en="Shaped by the comedy stage, the classroom and his experience as an entrepreneur, Minamifuji delivers kōdan that reaches first-time audiences.\nMore than a laugh — a moment that carries into tomorrow.">お笑いの舞台、教壇、そして自ら起業したビジネスの現場。さまざまな経験を重ねてきた講談師だから、初めての方にも届く一席をお届けします。<br>笑って終わりではなく、<br>明日の一歩につながる時間を。</p>
       <ul class="mf-invite-list mf-plans">
         ${items}
       </ul>
