@@ -9,7 +9,7 @@ const CONTACT_STYLE = `<style id="mf-contact-form-style">
 .contact .mf-form-btn:hover,.contact .mf-form-btn:focus-visible{background:transparent;color:#fff}
 .contact .mf-contact-mail{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:30px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:.85rem;color:#f0d5ae}
 .contact .mf-contact-mail .mail{margin:0;font-size:1rem}
-.mf-contact-staff{flex-basis:100%;font-size:.8rem;color:#e6cfae}
+.mf-contact-staff{flex-basis:100%;font-size:.9rem;color:#e6cfae}
 @media(max-width:560px){.contact .mf-form-btn{display:flex;justify-content:center;width:100%;box-sizing:border-box;padding:16px 18px}}
 </style>`;
 /* Visual-only homepage uplift; event data and ticket links remain unchanged. */
@@ -85,8 +85,8 @@ function threePillarEnhancements(html, path) {
       '<p' + attr("出演・講演のご依頼は、フォームからお気軽にどうぞ。3日以内にお返事します。", "To book a performance or talk, please use the form. We reply within 3 days.") + '</p>' +
       '<div class="mf-contact-form"><a class="mf-form-btn"' + BOOKING_FORM_ATTRS + attr("出演・講演のご相談フォーム ↗", "Booking inquiry form ↗") + '</a></div>' +
       '<p class="mf-contact-mail"><span' + attr("取材・その他のお問い合わせ", "Media &amp; other inquiries") + '</span>' +
-      '<a class="mail" href="mailto:office@kyokudominamifuji.com">office@kyokudominamifuji.com</a>' +
-      '<span class="mf-contact-staff"' + attr("オフィス　オンリースカイ 旭堂南不二マネージャー 有賀あや", "Office Only Sky — Aya Ariga, Manager for Kyokudo Minamifuji") + '</span></p>';
+      '<span class="mf-contact-staff"><span' + attr("オフィス オンリースカイ 旭堂南不二マネージャー 有賀あや", "Office Only Sky — Aya Ariga, Manager for Kyokudo Minamifuji") + '</span>' + (en ? ' (' : '（') +
+      '<a class="mail" href="mailto:office@kyokudominamifuji.com">office@kyokudominamifuji.com</a>' + (en ? ')' : '）') + '</span></p>';
     const updated = contact.replace(/<p data-ja="講談会[\s\S]*?<a class="mail"[^>]*>[\s\S]*?<\/a>/, () => block);
     html = html.replace(contact, () => updated).replace("</head>", () => CONTACT_STYLE + "\n</head>");
   }

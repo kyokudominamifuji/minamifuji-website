@@ -90,7 +90,7 @@ const T = {
     ],
     footer: "一席一会。二つとない講談を。",
     footer2: "富士山の南から、世界へ。",
-    copyright: "© オフィス　オンリースカイ",
+    copyright: "© オフィス オンリースカイ",
     backHome: "公式サイト トップへ",
     dockSchedule: "公演日程",
     dockInvite: "出演を相談",
