@@ -113,8 +113,8 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - 2026-12-07 本名（鈴木孔明）と誕生日はサイトに載せない。名鑑の掲載ページ画像からも消した
 - 2026-12-08 理念：トップ「南不二の講談」（#minamifuji-kodan、実装は src/type-worker.js）に、既存の文は残したまま、結び（「この日、この場所…」の前）に「面白い話をするだけでも…」「聴く前より、聴いた後のほうが、自分の人生を少し好きになる。」（英：Walk out liking your own life a little more than when you walked in.）を付け足す。既存の文は消さない（オーナー指示）。ヒーローの看板（カリフォルニアロール）は変えない。「世界一」「変容力」「芸の4本柱」「心理学用語」「人の心に火を灯す」はサイトに出さない（社内の指針）。出演依頼の前書きに「笑って終わりではなく、明日の一歩につながる時間を。」
 
-- 2026-12-10 運営表記は事務所名「オフィス オンリースカイ」（英：Office Only Sky。個人事業主のため「株式会社」等は使わない。代表者名は入れない）。フッターは「© オフィス オンリースカイ」（英：© Office Only Sky）だけ。お問い合わせ窓口「オフィス オンリースカイ 旭堂南不二マネージャー 有賀あや（office@kyokudominamifuji.com）」。旭堂南不二個人のプロフィール表記は変えない
-- 2026-12-10 サイトに載せるメールは office@kyokudominamifuji.com（Cloudflare Email Routing で 373fuji@gmail.com へ転送。返信は Gmail から。署名「オフィス オンリースカイ 旭堂南不二マネージャー 有賀あや」＋office@。電話・対面はあやみさん、メール文案・日程調整はアシスタント）
+- 2026-12-10 運営表記は事務所名「オフィス オンリースカイ」（英：Office Only Sky。個人事業主のため「株式会社」等は使わない。代表者名は入れない）。フッターは「© オフィス オンリースカイ」（英：© Office Only Sky）だけ。お問い合わせ窓口「オフィス オンリースカイ　旭堂南不二：担当マネージャー　有賀あや（office@kyokudominamifuji.com）」。旭堂南不二個人のプロフィール表記は変えない
+- 2026-12-10 サイトに載せるメールは office@kyokudominamifuji.com（Cloudflare Email Routing で 373fuji@gmail.com へ転送。返信は Gmail から。署名「オフィス オンリースカイ　旭堂南不二：担当マネージャー　有賀あや」＋office@。電話・対面はあやみさん、メール文案・日程調整はアシスタント）
 
 ## 作業ルール
 
