@@ -74,7 +74,7 @@ header{background:#201e1a;color:#fff;padding:18px 24px}header a{color:inherit;te
 <a href="/en/">Official website in English</a>
 </section>
 </main>
-<footer>一席一会。二つとない講談を。／ 旭堂南不二<br>© オフィス　オンリースカイ</footer>
+<footer>一席一会。二つとない講談を。／ 旭堂南不二<br>© オフィス オンリースカイ</footer>
 </body>
 </html>`;
 }

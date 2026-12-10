@@ -172,7 +172,7 @@ function eventPage1101() {
 </main>
 <footer class="fk-footer">
   <div class="fk-container">
-    <p>お問い合わせ：<a href="mailto:373fuji@gmail.com">373fuji@gmail.com</a></p>
+    <p>お問い合わせ：<a href="mailto:office@kyokudominamifuji.com">office@kyokudominamifuji.com</a></p>
     <p><a href="/">旭堂南不二 公式サイト</a> ／ 一席一会、二つとない講談を。</p>
   </div>
 </footer>

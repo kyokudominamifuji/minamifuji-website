@@ -187,7 +187,7 @@ export default {
             <div class="fact"><small data-ja="時間" data-en="TIME">時間</small><b>16:00開場 ／ 16:15開演 ／ 18:00頃終演</b></div>
             <div class="fact"><small data-ja="料金" data-en="TICKETS">料金</small><b>前売3,000円 ／ 当日3,500円 · ワンドリンク付</b></div>
           </div>
-          <a class="reserve" href="mailto:373fuji@gmail.com?subject=11%2F1%E4%BA%8C%E4%BA%BA%E4%BC%9A%E4%BA%88%E7%B4%84" data-ja="ご予約はこちら ↗" data-en="Booking inquiry ↗">ご予約はこちら ↗</a>
+          <a class="reserve" href="mailto:office@kyokudominamifuji.com?subject=11%2F1%E4%BA%8C%E4%BA%BA%E4%BC%9A%E4%BA%88%E7%B4%84" data-ja="ご予約はこちら ↗" data-en="Booking inquiry ↗">ご予約はこちら ↗</a>
         </div>
       </article>
     </div>
@@ -217,14 +217,14 @@ export default {
         <div class="eyebrow">GET IN TOUCH</div>
         <h2 data-ja="あなたの街にも、\n講談を。" data-en="Bring Kōdan\nto your audience.">あなたの街にも、<br>講談を。</h2>
         <p data-ja="講談会・イベント出演、文化施設などでの講演、ワークショップ、取材・企画のご相談はメールでお問い合わせください。" data-en="For performances, talks at cultural venues, workshops, media and collaborations, please get in touch by email.">講談会・イベント出演、大学・文化施設での講演、ワークショップ、取材・企画のご相談はメールでお問い合わせください。</p>
-        <a class="mail" href="mailto:373fuji@gmail.com">373fuji@gmail.com</a>
+        <a class="mail" href="mailto:office@kyokudominamifuji.com">office@kyokudominamifuji.com</a>
       </div>
       <div class="closing" data-ja="この日、この場所、この一席。\nあなたの明日を変えていく。" data-en="This day, this place, this story —\nperhaps the start of a different tomorrow.">この日、この場所、この一席。<br>あなたの明日を変えていく。</div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap foot"><span data-ja="© オフィス　オンリースカイ" data-en="© Office Only Sky">© オフィス　オンリースカイ</span><span>kyokudominamifuji.com</span></div></footer>
+<footer><div class="wrap foot"><span data-ja="© オフィス オンリースカイ" data-en="© Office Only Sky">© オフィス オンリースカイ</span><span>kyokudominamifuji.com</span></div></footer>
 
 <script>
 (function(){

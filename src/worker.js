@@ -242,7 +242,7 @@ function noUpcomingEventMarkup(unavailable = false) {
   return '<div class="event-empty" role="status">' +
     '<p data-ja="' + esc(ja) + '" data-en="' + esc(en) + '">' + esc(ja) + '</p>' +
     '<div class="event-empty-links"><a href="https://www.instagram.com/373.fuji/" target="_blank" rel="noopener noreferrer" data-ja="Instagramで活動を見る ↗" data-en="View Instagram ↗">Instagramで活動を見る ↗</a>' +
-    '<a href="mailto:373fuji@gmail.com?subject=%E8%AC%9B%E8%AB%87%E5%85%AC%E6%BC%94%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85" data-ja="公演について問い合わせる ↗" data-en="Ask about performances ↗">公演について問い合わせる ↗</a></div>' +
+    '<a href="mailto:office@kyokudominamifuji.com?subject=%E8%AC%9B%E8%AB%87%E5%85%AC%E6%BC%94%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85" data-ja="公演について問い合わせる ↗" data-en="Ask about performances ↗">公演について問い合わせる ↗</a></div>' +
     '</div>';
 }
 
