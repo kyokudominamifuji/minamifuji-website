@@ -464,6 +464,7 @@ ${photoSection}
 <footer>
   <p>${esc(t.footer)}</p>
   <p>${esc(t.footer2)}</p>
+  <p>© 373fuji</p>
   <a href="${t.home}">${esc(t.backHome)}</a>
 </footer>
 <nav class="ek-dock" aria-label="${esc(t.dockLabel)}">
