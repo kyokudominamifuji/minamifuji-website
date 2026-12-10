@@ -224,7 +224,7 @@ export default {
   </section>
 </main>
 
-<footer><div class="wrap foot"><span data-ja="© 373fuji　運営：オフィス 373fuji（代表：旭堂南不二）" data-en="© 373fuji — Operated by Office 373fuji (Representative: Kyokudo Minamifuji)">© 373fuji　運営：オフィス 373fuji（代表：旭堂南不二）</span><span>kyokudominamifuji.com</span></div></footer>
+<footer><div class="wrap foot"><span data-ja="© 373fuji　運営：オフィス　オンリースカイ（代表：旭堂南不二）" data-en="© 373fuji — Operated by Office Only Sky (Representative: Kyokudo Minamifuji)">© 373fuji　運営：オフィス　オンリースカイ（代表：旭堂南不二）</span><span>kyokudominamifuji.com</span></div></footer>
 
 <script>
 (function(){

@@ -86,7 +86,7 @@ function threePillarEnhancements(html, path) {
       '<div class="mf-contact-form"><a class="mf-form-btn"' + BOOKING_FORM_ATTRS + attr("出演・講演のご相談フォーム ↗", "Booking inquiry form ↗") + '</a></div>' +
       '<p class="mf-contact-mail"><span' + attr("取材・その他のお問い合わせ", "Media &amp; other inquiries") + '</span>' +
       '<a class="mail" href="mailto:373fuji@gmail.com">373fuji@gmail.com</a>' +
-      '<span class="mf-contact-staff"' + attr("オフィス 373fuji 旭堂南不二マネージャー 有賀あや", "Office 373fuji — Aya Ariga, Manager for Kyokudo Minamifuji") + '</span></p>';
+      '<span class="mf-contact-staff"' + attr("オフィス　オンリースカイ 旭堂南不二マネージャー 有賀あや", "Office Only Sky — Aya Ariga, Manager for Kyokudo Minamifuji") + '</span></p>';
     const updated = contact.replace(/<p data-ja="講談会[\s\S]*?<a class="mail"[^>]*>[\s\S]*?<\/a>/, () => block);
     html = html.replace(contact, () => updated).replace("</head>", () => CONTACT_STYLE + "\n</head>");
   }
