@@ -224,7 +224,7 @@ export default {
   </section>
 </main>
 
-<footer><div class="wrap foot"><span data-ja="© 373fuji　運営：オフィス　オンリースカイ" data-en="© 373fuji — Operated by Office Only Sky">© 373fuji　運営：オフィス　オンリースカイ</span><span>kyokudominamifuji.com</span></div></footer>
+<footer><div class="wrap foot"><span data-ja="© オフィス　オンリースカイ" data-en="© Office Only Sky">© オフィス　オンリースカイ</span><span>kyokudominamifuji.com</span></div></footer>
 
 <script>
 (function(){

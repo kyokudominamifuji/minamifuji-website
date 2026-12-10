@@ -90,6 +90,7 @@ const T = {
     ],
     footer: "一席一会。二つとない講談を。",
     footer2: "富士山の南から、世界へ。",
+    copyright: "© オフィス　オンリースカイ",
     backHome: "公式サイト トップへ",
     dockSchedule: "公演日程",
     dockInvite: "出演を相談",
@@ -154,6 +155,7 @@ const T = {
     ],
     footer: "One performance, one encounter. One-of-a-kind kōdan.",
     footer2: "From the south of Mt. Fuji, to the world.",
+    copyright: "© Office Only Sky",
     backHome: "Official website",
     dockSchedule: "Dates",
     dockInvite: "Invite",
@@ -464,7 +466,7 @@ ${photoSection}
 <footer>
   <p>${esc(t.footer)}</p>
   <p>${esc(t.footer2)}</p>
-  <p>© 373fuji</p>
+  <p>${esc(t.copyright)}</p>
   <a href="${t.home}">${esc(t.backHome)}</a>
 </footer>
 <nav class="ek-dock" aria-label="${esc(t.dockLabel)}">
