@@ -6785,7 +6785,9 @@ The timing honed in comedy, the clarity built in the classroom, the words that w
           <p data-ja="\u5927\u5207\u306B\u3057\u3066\u3044\u308B\u306E\u306F\u300C\u4E00\u5E2D\u4E00\u4F1A\u300D\u3002\u305D\u306E\u65E5\u306E\u304A\u5BA2\u3055\u3093\u3001\u305D\u306E\u5834\u306E\u7A7A\u6C17\u3067\u3001\u8A9E\u308A\u306F\u6BCE\u56DE\u5909\u308F\u308B\u3002
 \u7B11\u3063\u3066\u3001\u80F8\u304C\u71B1\u304F\u306A\u3063\u3066\u3001\u5E30\u308B\u3068\u304D\u306B\u306F\u660E\u65E5\u304C\u5C11\u3057\u697D\u3057\u307F\u306B\u306A\u308B\u3002\u305D\u3093\u306A\u300C\u4E8C\u3064\u3068\u306A\u3044\u4E00\u5E2D\u300D\u3092\u76EE\u6307\u3057\u3066\u3044\u308B\u3002" data-en="Above all, he values \u201Cone performance, one encounter.\u201D Every telling changes with the audience and the air of the day.
 He aims for a one-of-a-kind performance that makes you laugh, stirs your heart, and sends you home looking forward to tomorrow.">\u5927\u5207\u306B\u3057\u3066\u3044\u308B\u306E\u306F\u300C\u4E00\u5E2D\u4E00\u4F1A\u300D\u3002\u305D\u306E\u65E5\u306E\u304A\u5BA2\u3055\u3093\u3001\u305D\u306E\u5834\u306E\u7A7A\u6C17\u3067\u3001\u8A9E\u308A\u306F\u6BCE\u56DE\u5909\u308F\u308B\u3002<br>\u7B11\u3063\u3066\u3001\u80F8\u304C\u71B1\u304F\u306A\u3063\u3066\u3001\u5E30\u308B\u3068\u304D\u306B\u306F\u660E\u65E5\u304C\u5C11\u3057\u697D\u3057\u307F\u306B\u306A\u308B\u3002\u305D\u3093\u306A\u300C\u4E8C\u3064\u3068\u306A\u3044\u4E00\u5E2D\u300D\u3092\u76EE\u6307\u3057\u3066\u3044\u308B\u3002</p>
-          <p class="profile-signature" data-ja="\u4E00\u5E2D\u4E00\u4F1A\u3002\u4E8C\u3064\u3068\u306A\u3044\u8B1B\u8AC7\u3092\u3002\\n\u65ED\u5802\u5357\u4E0D\u4E8C" data-en="One encounter. One-of-a-kind K\u014Ddan.\\nKyokudo Minamifuji">\u4E00\u5E2D\u4E00\u4F1A\u3002\u4E8C\u3064\u3068\u306A\u3044\u8B1B\u8AC7\u3092\u3002<br>\u65ED\u5802\u5357\u4E0D\u4E8C</p>
+          <p class="profile-signature" data-ja="\u4E00\u5E2D\u4E00\u4F1A\u3002\u4E8C\u3064\u3068\u306A\u3044\u8B1B\u8AC7\u3092\u3002
+\u65ED\u5802\u5357\u4E0D\u4E8C" data-en="One encounter. One-of-a-kind K\u014Ddan.
+Kyokudo Minamifuji">\u4E00\u5E2D\u4E00\u4F1A\u3002\u4E8C\u3064\u3068\u306A\u3044\u8B1B\u8AC7\u3092\u3002<br>\u65ED\u5802\u5357\u4E0D\u4E8C</p>
           <div class="repertoire">`;
     html = html.replace(/<div class="profile-copy">[\s\S]*?<div class="repertoire">/, profileCopy);
     html = html.replace(
@@ -10268,8 +10270,9 @@ var NOTE_URL = "https://note.com/kyokudo373fuji";
 var JA = "note\u3067\u601D\u3044\u3092\u8AAD\u3080 \u2197";
 var EN = "Read my stories on note \u2197";
 var NOTE_STYLE = `<style id="mf-note-link-style">
-.mf-profile-links{display:flex;flex-direction:column;align-items:flex-start;gap:14px;flex:0 0 auto}
-.mf-profile-links .instagram-link,.mf-profile-links .mf-note-link{display:inline-block;border-bottom:1px solid var(--ink);padding-bottom:4px;font-weight:700;color:inherit;text-decoration:none}
+.profile-copy .mf-note-line{margin:12px 0 0}
+.profile-copy .mf-note-link{display:inline-block;padding-bottom:3px;color:#a13d28;font-weight:700;font-size:.95rem;letter-spacing:.06em;text-decoration:none;border-bottom:1px solid currentColor;transition:color .2s}
+.profile-copy .mf-note-link:hover,.profile-copy .mf-note-link:focus-visible{color:var(--ink)}
 .foot .mf-note-foot{align-self:flex-start;color:inherit;text-decoration:none;border-bottom:1px solid rgba(207,199,188,.55);padding-bottom:1px}
 .foot .mf-note-foot:hover,.foot .mf-note-foot:focus-visible{color:#fff;border-bottom-color:#fff}
 </style>`;
@@ -10280,16 +10283,7 @@ __name(link, "link");
 function addNoteLinks(html, path) {
   if (!["/", "/en", "/en/"].includes(path) || html.includes('id="mf-note-link-style"')) return html;
   const en = path !== "/";
-  const about = html.indexOf('id="about"');
-  if (about >= 0) {
-    const re = /<a class="instagram-link"[^>]*>[\s\S]*?<\/a>/g;
-    re.lastIndex = about;
-    const m = re.exec(html);
-    if (m) {
-      const block = '<div class="mf-profile-links">' + m[0] + link("mf-note-link", en) + "</div>";
-      html = html.slice(0, m.index) + block + html.slice(m.index + m[0].length);
-    }
-  }
+  html = html.replace(/(<p class="profile-signature"[^>]*>[\s\S]*?<\/p>)/, (s) => s + '\n          <p class="mf-note-line">' + link("mf-note-link", en) + "</p>");
   html = html.replace(/(<div class="wrap foot"><span[^>]*>[\s\S]*?<\/span>)/, (s) => s + link("mf-note-foot", en));
   return html.replace("</head>", () => NOTE_STYLE + "\n</head>");
 }
@@ -10582,7 +10576,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-uLM8Sf/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-Gr1MN2/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -10614,7 +10608,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-uLM8Sf/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-Gr1MN2/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;
