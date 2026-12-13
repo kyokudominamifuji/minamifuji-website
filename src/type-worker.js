@@ -59,7 +59,7 @@ export default {
     <div class="wrap">
       <div class="kodan-intro">
         <div class="kodan-label" data-ja="講談とは？" data-en="WHAT IS KŌDAN?">講談とは？</div>
-        <h2 data-ja="ひとりの語りで、\\n物語が動き出す。" data-en="One voice,\\nand the story comes alive.">ひとりの語りで、<br>物語が動き出す。</h2>
+        <h2 data-ja="ひとりの語りで、\n物語が動き出す。" data-en="One voice,\nand the story comes alive.">ひとりの語りで、<br>物語が動き出す。</h2>
         <p class="kodan-opening" data-ja="張り扇で釈台を打つ音。そして、たったひとりの声。" data-en="The sound of a harisen striking the lectern — and a single storyteller's voice.">張り扇で釈台を打つ音。<br>そして、たったひとりの声。</p>
       </div>
 
@@ -84,7 +84,7 @@ export default {
         </div>
 
         <div class="kodan-quote">
-          <p data-ja="目の前には何もない。\\nだからこそ、頭の中には何でも描ける。" data-en="There may be nothing in front of you.\\nThat is why your imagination can create anything.">目の前には何もない。<br>だからこそ、頭の中には何でも描ける。</p>
+          <p data-ja="目の前には何もない。\nだからこそ、頭の中には何でも描ける。" data-en="There may be nothing in front of you.\nThat is why your imagination can create anything.">目の前には何もない。<br>だからこそ、頭の中には何でも描ける。</p>
           <small data-ja="それが、講談のおもしろさです。" data-en="That is the magic of Kōdan.">それが、講談のおもしろさです。</small>
         </div>
       </div>
@@ -109,7 +109,7 @@ export default {
         <p data-ja="そう思ってもらえる一席を。" data-en="That is the kind of performance he wants audiences to experience.">そう思ってもらえる一席を。</p>
         <p data-ja="面白い話をするだけでも、\n歴史を伝えるだけでもない。" data-en="Not just a funny story.\nNot just a history lesson.">面白い話をするだけでも、<br>歴史を伝えるだけでもない。</p>
         <p class="rhythm" data-ja="聴く前より、\n聴いた後のほうが、\n自分の人生を\n少し好きになる。" data-en="Walk out liking your own life a little more\nthan when you walked in.">聴く前より、<br>聴いた後のほうが、<br>自分の人生を<br>少し好きになる。</p>
-        <p class="kodan-ending" data-ja="この日、この場所、このお客様とつくる、\\n二つとない講談をお届けします。" data-en="A one-of-a-kind Kōdan performance, created with this day, this place and this audience.">この日、この場所、このお客様とつくる、<br><strong>二つとない講談をお届けします。</strong></p>
+        <p class="kodan-ending" data-ja="この日、この場所、このお客様とつくる、\n二つとない講談をお届けします。" data-en="A one-of-a-kind Kōdan performance, created with this day, this place and this audience.">この日、この場所、このお客様とつくる、<br><strong>二つとない講談をお届けします。</strong></p>
       </div>
     </div>
   </section>`;
