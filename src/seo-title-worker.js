@@ -14,6 +14,7 @@ import miyakeHtml from "./miyake-game.js";
 import upgradeHomepage from "./homepage-upgrade.js";
 import applyAgentRedesign from "./agent-redesign.js";
 import applyEnglishFinalPass from "./en-final-pass.js";
+import addNoteLinks from "./note-link.js";
 
 function ensureAssociationLink(html, path) {
   if (!["/", "/en", "/en/"].includes(path)) return html;
@@ -249,6 +250,7 @@ export default {
     html = ensureAssociationLink(html, path);
     html = polishHomepage(html, path);
     html = applyAgentRedesign(html, path);
+    html = addNoteLinks(html, path);
 
     html = html.replace(
       /<h4 data-ja="鍵盤に命をかけた男たち" data-en="Men Who Gave Their Lives to the Keys">[\s\S]*?<\/h4>/,
