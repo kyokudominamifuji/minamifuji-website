@@ -10,6 +10,7 @@ const CONTACT_STYLE = `<style id="mf-contact-form-style">
 .contact .mf-contact-mail{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:30px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:.85rem;color:#f0d5ae}
 .contact .mf-contact-mail .mail{margin:0;font-size:1rem}
 .mf-contact-staff{flex-basis:100%;font-size:.9rem;color:#e6cfae}
+.mf-contact-addr,.mf-contact-staff .mf-nb{display:inline-block;white-space:nowrap}
 @media(max-width:560px){.contact .mf-form-btn{display:flex;justify-content:center;width:100%;box-sizing:border-box;padding:16px 18px}}
 </style>`;
 /* Visual-only homepage uplift; event data and ticket links remain unchanged. */
@@ -85,8 +86,9 @@ function threePillarEnhancements(html, path) {
       '<p' + attr("出演・講演のご依頼は、フォームからお気軽にどうぞ。3日以内にお返事します。", "To book a performance or talk, please use the form. We reply within 3 days.") + '</p>' +
       '<div class="mf-contact-form"><a class="mf-form-btn"' + BOOKING_FORM_ATTRS + attr("出演・講演のご相談フォーム ↗", "Booking inquiry form ↗") + '</a></div>' +
       '<p class="mf-contact-mail"><span' + attr("取材・その他のお問い合わせ", "Media &amp; other inquiries") + '</span>' +
-      '<span class="mf-contact-staff"><span' + attr("オフィス オンリースカイ　旭堂南不二：担当マネージャー　有賀", "Office Only Sky — Aya Ariga, Agent for Kyokudo Minamifuji") + '</span>' + (en ? ' (' : '（') +
-      '<a class="mail" href="mailto:office@kyokudominamifuji.com">office@kyokudominamifuji.com</a>' + (en ? ')' : '）') + '</span></p>';
+      '<span class="mf-contact-staff"><span data-ja="オフィス オンリースカイ　旭堂南不二：担当マネージャー　有賀" data-en="Office Only Sky — Aya Ariga, Agent for Kyokudo Minamifuji">' +
+      (en ? 'Office Only Sky — Aya Ariga, Agent for Kyokudo Minamifuji' : '<span class="mf-nb">オフィス オンリースカイ</span>　<span class="mf-nb">旭堂南不二：担当マネージャー　有賀</span>') + '</span>' + (en ? ' ' : '') + '<span class="mf-contact-addr">' + (en ? '(' : '（') +
+      '<a class="mail" href="mailto:office@kyokudominamifuji.com">office@kyokudominamifuji.com</a>' + (en ? ')' : '）') + '</span></span></p>';
     const updated = contact.replace(/<p data-ja="講談会[\s\S]*?<a class="mail"[^>]*>[\s\S]*?<\/a>/, () => block);
     html = html.replace(contact, () => updated).replace("</head>", () => CONTACT_STYLE + "\n</head>");
   }

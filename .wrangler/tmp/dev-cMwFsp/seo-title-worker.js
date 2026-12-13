@@ -9696,6 +9696,7 @@ var CONTACT_STYLE = `<style id="mf-contact-form-style">
 .contact .mf-contact-mail{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:30px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:.85rem;color:#f0d5ae}
 .contact .mf-contact-mail .mail{margin:0;font-size:1rem}
 .mf-contact-staff{flex-basis:100%;font-size:.9rem;color:#e6cfae}
+.mf-contact-addr,.mf-contact-staff .mf-nb{display:inline-block;white-space:nowrap}
 @media(max-width:560px){.contact .mf-form-btn{display:flex;justify-content:center;width:100%;box-sizing:border-box;padding:16px 18px}}
 </style>`;
 function addWatchFirst(html, en) {
@@ -9741,7 +9742,7 @@ function threePillarEnhancements(html, path) {
   const contact = html.match(/<section class="contact" id="contact">[\s\S]*?<\/section>/)?.[0] || "";
   if (contact && !contact.includes("mf-contact-form")) {
     const attr = /* @__PURE__ */ __name((ja, eng) => ' data-ja="' + ja + '" data-en="' + eng + '">' + (en ? eng : ja), "attr");
-    const block = "<p" + attr("\u51FA\u6F14\u30FB\u8B1B\u6F14\u306E\u3054\u4F9D\u983C\u306F\u3001\u30D5\u30A9\u30FC\u30E0\u304B\u3089\u304A\u6C17\u8EFD\u306B\u3069\u3046\u305E\u30023\u65E5\u4EE5\u5185\u306B\u304A\u8FD4\u4E8B\u3057\u307E\u3059\u3002", "To book a performance or talk, please use the form. We reply within 3 days.") + '</p><div class="mf-contact-form"><a class="mf-form-btn"' + BOOKING_FORM_ATTRS + attr("\u51FA\u6F14\u30FB\u8B1B\u6F14\u306E\u3054\u76F8\u8AC7\u30D5\u30A9\u30FC\u30E0 \u2197", "Booking inquiry form \u2197") + '</a></div><p class="mf-contact-mail"><span' + attr("\u53D6\u6750\u30FB\u305D\u306E\u4ED6\u306E\u304A\u554F\u3044\u5408\u308F\u305B", "Media &amp; other inquiries") + '</span><span class="mf-contact-staff"><span' + attr("\u30AA\u30D5\u30A3\u30B9 \u30AA\u30F3\u30EA\u30FC\u30B9\u30AB\u30A4\u3000\u65ED\u5802\u5357\u4E0D\u4E8C\uFF1A\u62C5\u5F53\u30DE\u30CD\u30FC\u30B8\u30E3\u30FC\u3000\u6709\u8CC0", "Office Only Sky \u2014 Aya Ariga, Agent for Kyokudo Minamifuji") + "</span>" + (en ? " (" : "\uFF08") + '<a class="mail" href="mailto:office@kyokudominamifuji.com">office@kyokudominamifuji.com</a>' + (en ? ")" : "\uFF09") + "</span></p>";
+    const block = "<p" + attr("\u51FA\u6F14\u30FB\u8B1B\u6F14\u306E\u3054\u4F9D\u983C\u306F\u3001\u30D5\u30A9\u30FC\u30E0\u304B\u3089\u304A\u6C17\u8EFD\u306B\u3069\u3046\u305E\u30023\u65E5\u4EE5\u5185\u306B\u304A\u8FD4\u4E8B\u3057\u307E\u3059\u3002", "To book a performance or talk, please use the form. We reply within 3 days.") + '</p><div class="mf-contact-form"><a class="mf-form-btn"' + BOOKING_FORM_ATTRS + attr("\u51FA\u6F14\u30FB\u8B1B\u6F14\u306E\u3054\u76F8\u8AC7\u30D5\u30A9\u30FC\u30E0 \u2197", "Booking inquiry form \u2197") + '</a></div><p class="mf-contact-mail"><span' + attr("\u53D6\u6750\u30FB\u305D\u306E\u4ED6\u306E\u304A\u554F\u3044\u5408\u308F\u305B", "Media &amp; other inquiries") + '</span><span class="mf-contact-staff"><span data-ja="\u30AA\u30D5\u30A3\u30B9 \u30AA\u30F3\u30EA\u30FC\u30B9\u30AB\u30A4\u3000\u65ED\u5802\u5357\u4E0D\u4E8C\uFF1A\u62C5\u5F53\u30DE\u30CD\u30FC\u30B8\u30E3\u30FC\u3000\u6709\u8CC0" data-en="Office Only Sky \u2014 Aya Ariga, Agent for Kyokudo Minamifuji">' + (en ? "Office Only Sky \u2014 Aya Ariga, Agent for Kyokudo Minamifuji" : '<span class="mf-nb">\u30AA\u30D5\u30A3\u30B9 \u30AA\u30F3\u30EA\u30FC\u30B9\u30AB\u30A4</span>\u3000<span class="mf-nb">\u65ED\u5802\u5357\u4E0D\u4E8C\uFF1A\u62C5\u5F53\u30DE\u30CD\u30FC\u30B8\u30E3\u30FC\u3000\u6709\u8CC0</span>') + "</span>" + (en ? " " : "") + '<span class="mf-contact-addr">' + (en ? "(" : "\uFF08") + '<a class="mail" href="mailto:office@kyokudominamifuji.com">office@kyokudominamifuji.com</a>' + (en ? ")" : "\uFF09") + "</span></span></p>";
     const updated = contact.replace(/<p data-ja="講談会[\s\S]*?<a class="mail"[^>]*>[\s\S]*?<\/a>/, () => block);
     html = html.replace(contact, () => updated).replace("</head>", () => CONTACT_STYLE + "\n</head>");
   }
@@ -10576,7 +10577,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-Gr1MN2/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-8wUaMz/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -10608,7 +10609,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-Gr1MN2/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-8wUaMz/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;
