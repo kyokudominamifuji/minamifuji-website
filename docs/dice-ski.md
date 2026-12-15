@@ -12,7 +12,7 @@
 - キャッチコピー：Read English. Speak Japanese.
 - 誤った表記は `tests/dice-ski/site.test.mjs` が自動で見つける
 - ロゴ：`assets/dice-ski/logo.svg`（白地用）、`logo-white.svg`（黒地用）、`icon.svg`（タブ用）、`og.png`（SNS用 1200×630）
-- 前の名前（Eye-Tie）は、英語でイタリア人への蔑称（Eyetie）にあたるため廃止。旧URL `/eye-tie/` は転送し、端末に保存したデータは自動で引き継ぐ
+- 前の名前（Eye-Tie）は、英語でイタリア人への蔑称（Eyetie）にあたるため廃止。旧URL `/eye-tie/` は削除した（404）。端末に保存したデータは自動で引き継ぐ
 - 「Dice Key」は DiceKeys という暗号鍵の製品があるので使わない
 - 日本・米国の商標データベースでの正式な検索と、英語話者の印象の確認は、まだ行っていない
 

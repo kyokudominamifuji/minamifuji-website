@@ -2,9 +2,7 @@
 // 英単語を読むだけで日本語に近い発音ができる教材。既存の字幕ツールとは独立したページ。
 // 画面の動きとデータは assets/dice-ski/ にあり、Cloudflare が直接配信する。
 // ブランド表記は「Dice Ski」（2語、ハイフンなし）。日本語では「だいすき」（ひらがな）。
-// 旧名（2026-12-15 に廃止）のURLは、ここへ転送する。
 export const DICE_SKI_PATHS = ["/dice-ski", "/dice-ski/", "/dice-ski/index.html"];
-export const OLD_PATHS = ["/eye-tie", "/eye-tie/", "/eye-tie/index.html"];
 const ORIGIN = "https://kyokudominamifuji.com";
 // 公開を決めるまでは検索結果に出さない。公開するときに false にする
 const HIDE_FROM_SEARCH = true;
@@ -51,7 +49,6 @@ ${HIDE_FROM_SEARCH ? '<meta name="robots" content="noindex,nofollow,noarchive">\
 </html>
 `;
 
-export const oldPathResponse = () => new Response(null, { status: 302, headers: { location: "/dice-ski/", "x-robots-tag": "noindex, nofollow, noarchive", "cache-control": "no-store" } });
 export function diceSkiResponse() {
   const headers = {
     "content-type": "text/html; charset=utf-8",

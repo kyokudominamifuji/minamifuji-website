@@ -41,7 +41,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 | `/games/tono-paper` | tono-paper-game.js | 紙で回答版（試作） |
 | `/games/arigato` | arigato-game.js | ありがとうシャワー |
 | `/games/miyake` | miyake-game.js | 三宅組専用。**非公開のまま** |
-| `/dice-ski/` | dice-ski-page.js ＋ `assets/dice-ski/` | **Dice Ski（だいすき）**：英単語を読んで日本語を話す教材。公開前のため検索よけ（`HIDE_FROM_SEARCH`）。有料APIは使わない。説明・テスト・作り直し方は `docs/dice-ski.md`。旧URL `/eye-tie/` はここへ転送 |
+| `/dice-ski/` | dice-ski-page.js ＋ `assets/dice-ski/` | **Dice Ski（だいすき）**：英単語を読んで日本語を話す教材。公開前のため検索よけ（`HIDE_FROM_SEARCH`）。有料APIは使わない。説明・テスト・作り直し方は `docs/dice-ski.md` |
 | `/subtitles/iga` | iga-subtitles.js | 講談ライブ字幕スタジオ（本人用）。**非公開のまま** |
 | `/subtitles/class` `/subtitles/m` | class-subtitles*.js | 授業ライブ字幕（PC版・スマホ版） |
 | `/subtitles/kodan` | kodan-subtitles.js | 講談ライブ字幕（練習モードつき）。①台本→②練習（台本と字幕を比べてまちがいを自動で見つける）→③本番 |
@@ -118,7 +118,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - 2026-12-10 マネージャーの日本語表記：ホームページ・相談フォームは姓のみ「有賀」、メールの表示名・署名は「有賀あや」。英語は Aya Ariga, Agent for Kyokudo Minamifuji
 - 2026-12-10 サイトに載せるメールは office@kyokudominamifuji.com（Cloudflare Email Routing で 373fuji@gmail.com へ転送。返信は Gmail から。署名「オフィス オンリースカイ　旭堂南不二：担当マネージャー　有賀あや」＋office@。電話・対面はあやみさん、メール文案・日程調整はアシスタント）
 - 2026-12-13 note（https://note.com/kyokudo373fuji）へのリンクを、トップ `/` `/en/` のフッター（© の右）と、プロフィール（THE STORYTELLER）の物語を結ぶ署名「一席一会。二つとない講談を。／旭堂南不二」の直下に置く（経歴を読み終えた人を本人の言葉へ案内する位置。オーナーが配置を一任）。表記は「noteで思いを読む ↗」（英：Read my stories on note ↗）。実装は src/note-link.js（seo-title-worker から最後のほうで呼ぶ）
-- 2026-12-16 教材のブランドは「Dice Ski（だいすき）」、英語表記「Dice Ski」（2語、ハイフンなし）、キャッチコピー「Read English. Speak Japanese.」、URLは `/dice-ski/`。日本語はひらがなの「だいすき」。前の名前（Eye-Tie）は英語でイタリア人への蔑称にあたるため廃止。どこにも使わない
+- 2026-12-16 教材のブランドは「Dice Ski（だいすき）」、英語表記「Dice Ski」（2語、ハイフンなし）、キャッチコピー「Read English. Speak Japanese.」、URLは `/dice-ski/`。日本語はひらがなの「だいすき」。前の名前（Eye-Tie）は英語でイタリア人への蔑称にあたるため廃止し、旧URLも削除。どこにも使わない
 - 2026-12-15 Dice Ski の評価は100点：音素30・高低アクセント20・モーラとリズム15・抑揚10・聞き取りやすさ15・英単語の読みやすさ10。特別な指導なしに自然に読むだけで通じる候補を最優先。標準的な日本語と講談師の語り口は別々に評価する。最後は人（英語話者の初見の音読、日本語話者の聞き取り）で検証する
 
 ## 作業ルール

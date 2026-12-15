@@ -15,7 +15,7 @@ import upgradeHomepage from "./homepage-upgrade.js";
 import applyAgentRedesign from "./agent-redesign.js";
 import applyEnglishFinalPass from "./en-final-pass.js";
 import addNoteLinks from "./note-link.js";
-import { diceSkiResponse, DICE_SKI_PATHS, oldPathResponse, OLD_PATHS } from "./dice-ski-page.js";
+import { diceSkiResponse, DICE_SKI_PATHS } from "./dice-ski-page.js";
 
 function ensureAssociationLink(html, path) {
   if (!["/", "/en", "/en/"].includes(path)) return html;
@@ -170,7 +170,6 @@ export default {
     }
     // Dice Ski（だいすき）: 英単語を読んで日本語を話す教材。字幕ツールとは独立したページ。
     if (DICE_SKI_PATHS.includes(path)) return diceSkiResponse();
-    if (OLD_PATHS.includes(path)) return oldPathResponse();
     // Classroom subtitles, phone edition + its translation API (Workers AI).
     if (path === "/subtitles/api/translate") return handleTranslate(request, env);
     if (path === "/subtitles/api/homophones") return handleHomophones(request, env);
