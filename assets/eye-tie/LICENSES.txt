@@ -287,8 +287,8 @@ Eye-Tie（あいたい）: third-party material
 5. Loaded only when a kanji reading is needed, from cdn.jsdelivr.net:
    @sglkc/kuromoji 1.1.0 (Apache License 2.0) with the IPA dictionary.
 
-6. The audio check in starter.json was produced offline with these models. No model or
+6. The measurements in starter.json were produced offline with these models. No model or
    generated audio is included in this site.
    Piper voice en_US-libritts_r-medium (trained on LibriTTS-R, CC BY 4.0),
    ReazonSpeech Zipformer (Apache License 2.0), OpenAI Whisper small (MIT),
-   Open JTalk through pyopenjtalk-plus.
+   Open JTalk through pyopenjtalk-plus (accent dictionary and timing), WORLD through pyworld.

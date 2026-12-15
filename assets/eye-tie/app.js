@@ -1,6 +1,6 @@
 import { isKana, kanaOnly, moraErrorRate, toHiragana, toMoras } from "./japanese.js";
 import { formatGuide, guideKey, parseGuide, spokenGuide } from "./guide.js";
-import { DEFAULT_WEIGHTS, SCORE_ITEMS, averageRating, bestOf, familiarity, fromCsv, fromJson, makeEntry, score, toCsv, toJson } from "./entries.js";
+import { DEFAULT_WEIGHTS, SCORE_ITEMS, averageRating, bestOf, fromCsv, fromJson, makeEntry, readability, score, toCsv, toJson } from "./entries.js";
 import * as store from "./store.js";
 import * as sp from "./speech.js";
 
@@ -51,14 +51,23 @@ const guarded = (f) => async (...a) => { try { return await f(...a); } catch (e)
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 /** 空耳ガイドの表示。語と語を弧でつなぎ、切らずに読むことを示す */
-function guideView(parts, { tag = "p", big = false } = {}) {
+function guideView(parts, { tag = "p", big = false, pitch = null } = {}) {
   const n = parts.reduce((a, p) => a + p.text.length + 1, 0);
   const words = parts.flatMap((p, i) => {
-    const w = h("span.w." + p.type, { "data-i": i, title: p.type === "aid" ? L("Not an English word: a spelling aid", "英単語ではありません（発音の補助表記）") : p.type === "unknown" ? L("Not in our word list", "単語表にない語です") : null },
+    const w = h("span.w." + p.type + (pitch?.[i] ? "." + pitch[i] : ""), { "data-i": i, title: p.type === "aid" ? L("Not an English word: a spelling aid", "英単語ではありません（発音の補助表記）") : p.type === "unknown" ? L("Not in our word list", "単語表にない語です") : null },
       cap(p.text), p.silent && h("s", { "aria-hidden": "true" }, p.silent));
     return [h("span.g", {}, w, i < parts.length - 1 && h("i.tie", { "aria-hidden": "true" })), " "];
   });
   return h(tag + ".guide" + (big ? ".big" : ""), { lang: "en", translate: "no", "data-size": n <= 10 ? "s" : n <= 22 ? "m" : n <= 40 ? "l" : "xl" }, words);
+}
+/** 高低の補助：語ごとに、高く（hi）・低く（lo）・途中で下げる（fall）・のばす（hold） */
+function pitchOf(e) {
+  const moras = toMoras(e.reading);
+  if (!e.spans || e.accentPattern?.length !== moras.length) return null;
+  return e.spans.map(([a, b]) => {
+    const p = e.accentPattern.slice(a, Math.max(b, a + 1)), high = [...p].filter((c) => c === "H").length * 2 >= p.length;
+    return [high ? "hi" : "lo", p.includes("HL") && "fall", /^[ーっ]$/.test(moras[b]?.kana || "") || /^[ーっ]$/.test(moras[b - 1]?.kana || "") ? "hold" : null].filter(Boolean).join(".");
+  });
 }
 function segmented(label, options, value, onchange) {
   const name = "s" + Math.random().toString(36).slice(2);
@@ -129,11 +138,11 @@ function evidence() {
   const s = starter?.check;
   if (!s) return null;
   const bar = (label, v, cls) => h("div.bar" + cls, {}, h("span", {}, label), h("b", {}, percent(v)), h("i", {}, (() => { const x = h("em"); x.style.width = percent(v); return x; })()));
-  const right = (x) => Math.max(0, 1 - x);
   return h("section.proof", {}, h("h2", {}, L("Does a Japanese ear catch it?", "日本語として聞き取れるか")),
-    h("p", {}, L(`We had ${s.voices} computer-generated American voices read all ${s.phrases} phrases, then asked Japanese speech recognition to write down what it heard. This is the share of Japanese sounds it got right.`, `アメリカ英語の合成音声${s.voices}人分に${s.phrases}フレーズを読ませ、日本語の音声認識に書き取らせました。正しく書き取られた音の割合です。`)),
-    bar(L("Reading romaji", "ローマ字を読んだ場合"), right(s.romaji), ""), bar(L("Reading Eye-Tie", "Eye-Tieを読んだ場合"), right(s.selected), ".on"), bar(L("A Japanese voice", "日本語の合成音声"), right(s.japaneseVoice), ""),
-    h("p.note", {}, L(`An early test with software, not people. A second recogniser gave ${percent(right(s.second.selected))} for Eye-Tie and ${percent(right(s.second.romaji))} for romaji. Tests with human listeners come next.`, `人ではなくソフトによる初期の測定です。別の音声認識ではEye-Tieが${percent(right(s.second.selected))}、ローマ字が${percent(right(s.second.romaji))}でした。日本語話者による聞き取り評価は、これから行います。`)));
+    h("p", {}, L(`We had ${s.voices} computer-generated American voices read all ${s.phrases} phrases in their ordinary way, then asked Japanese speech recognition to write down what it heard. This is the share of Japanese sounds it got right.`, `アメリカ英語の合成音声${s.voices}人分に${s.phrases}フレーズをふつうに読ませ、日本語の音声認識に書き取らせました。正しく書き取られた音の割合です。`)),
+    bar(L("Reading romaji", "ローマ字を読んだ場合"), s.romaji.recognition, ""), bar(L("Reading Eye-Tie", "Eye-Tieを読んだ場合"), s.selected.recognition, ".on"),
+    h("p.note", {}, L(`An early test with software, not people. A second recogniser gave ${percent(s.selected.second)} for Eye-Tie and ${percent(s.romaji.second)} for romaji. Pitch is only slightly closer to Japanese than with romaji, and rhythm is not as close yet.`, `人ではなくソフトによる初期の測定です。別の音声認識ではEye-Tieが${percent(s.selected.second)}、ローマ字が${percent(s.romaji.second)}でした。高低アクセントの改善はまだわずかで、リズムはローマ字を読む場合に届いていません。`)),
+    h("p", {}, h("a", { href: "#/test" }, L("Help us test it with real people", "人の声と耳で確かめる"))));
 }
 function viewHome() {
   const list = lessons();
@@ -156,7 +165,7 @@ async function viewPractice(id) {
   const list = lessons(), e = entries.find((x) => x.id === id) || list[0];
   if (!e) return [h("p", {}, L("There is nothing to practise yet. Make a phrase first.", "練習できるフレーズがまだありません。まず1つ作ってください。")), h("a.btn.primary", { href: "#/create" }, L("Create a phrase", "フレーズを作る"))];
   const at = list.findIndex((x) => x.id === e.id), audio = await store.getAudio(e.id);
-  let stage = 1, mine = null, recording = null, loop = 0, frame = 0;
+  let stage = 1, pitch = prefs.get("pitch", false), mine = null, recording = null, loop = 0, frame = 0;
   const moras = toMoras(e.reading).length;
   const card = h("section.card"), after = h("div.after", { "aria-live": "polite" });
 
@@ -238,7 +247,7 @@ async function viewPractice(id) {
       : [L("Not yet checked by a person.", "人による確認はまだです。"), c && L(`Japanese speech recognition heard it exactly right from ${c.exact} of ${c.voices} computer-generated English voices.`, `英語の合成音声${c.voices}人のうち${c.exact}人分が、日本語の音声認識に正確に聞き取られました。`), n ? L(`Rated ${averageRating(e).toFixed(1)} of 5 by ${n}.`, `評価 ${averageRating(e).toFixed(1)}／5（${n}件）`) : null].filter(Boolean).join(" ");
     card.replaceChildren(
       h("div.lines", {}, on.japanese && ja(e.japanese, "p"), on.kana && h("p.kana", { lang: "ja" }, e.kana), on.romaji && h("p.romaji", { lang: "ja-Latn" }, e.romaji),
-        on.guide && guideView(e.parts, { big: true }), on.english && e.englishMeaning && h("p.meaning", { lang: "en" }, e.englishMeaning), on.chinese && e.chineseMeaning && h("p.meaning", { lang: "zh-Hant" }, e.chineseMeaning),
+        on.guide && guideView(e.parts, { big: true, pitch: pitch ? pitchOf(e) : null }), pitch && on.guide && h("p.note", {}, pitchOf(e) ? L("Higher words: raise your voice a little. Lower words: let it drop. ↘ falls inside the word.", "上の語は声を少し高く、下の語は低く。↘ は語の途中で下げます。") : L("No pitch pattern for this phrase yet.", "このフレーズの高低は、まだ登録されていません。")), on.english && e.englishMeaning && h("p.meaning", { lang: "en" }, e.englishMeaning), on.chinese && e.chineseMeaning && h("p.meaning", { lang: "zh-Hant" }, e.chineseMeaning),
         stage >= 4 && h("p.meaning", {}, stage === 4 ? L("Listen, then say it.", "聞いてから、言ってみましょう。") : L("Say it from memory, then listen.", "思い出して言ってから、聞いて確かめましょう。"))),
       h("p.note", {}, status));
   }
@@ -253,13 +262,18 @@ async function viewPractice(id) {
     h("div.play.two", {}, button(L("Your turn", "自分の番"), turn, ".large.turn"), button(L("Check my Japanese", "通じるか試す"), check, ".large", { id: "check" })),
     after,
     h("div.row.spread", {}, nav(-1), nav(1)),
+    h("label.agree", {}, h("input", { type: "checkbox", checked: pitch, onchange: (ev) => { pitch = ev.target.checked; prefs.set("pitch", pitch); draw(); } }), L("Show when to raise and lower your voice", "声の高低の目印を出す")),
     h("details", {}, h("summary", {}, L("Hide the help, step by step", "少しずつ隠して覚える")), segmented(L("Show", "表示"), STAGES(), 1, (v) => { stage = v; draw(); }), h("p.note", {}, L("Choose what appears at the first step:", "最初の段階で表示するもの：")), boxes)];
 }
 
 /* ---------- 作る ---------- */
 const work = { japanese: "", reading: "", english: "", chinese: "", list: [], for: "" };
 const METHOD = () => ({ dictionary: L("sound dictionary", "発音辞書"), speech: L("English speech recognition", "英語の音声認識"), ai: L("your AI", "お手持ちのAI"), manual: L("typed in", "手入力") });
-const ITEM = () => ({ phoneme: L("Sound match (estimated from a dictionary)", "音素の近さ（辞書からの推定）"), recognition: L("Heard as Japanese", "日本語としての認識"), rhythm: L("Rhythm and length", "リズム・長さ"), pitch: L("Pitch", "抑揚"), familiarity: L("Familiar words", "単語の親しみやすさ"), readability: L("Easy to read aloud", "読みやすさ") });
+const ITEM = () => ({ phoneme: L("Sounds (estimated from a dictionary)", "音素の近さ（辞書からの推定）"), accent: L("High and low pitch", "日本語の高低アクセント"), rhythm: L("Beats and rhythm", "モーラと発話リズム"), intonation: L("Intonation of the whole phrase", "文章全体の抑揚"), recognition: L("Heard as Japanese", "日本語としての聞き取りやすさ"), readability: L("Easy to read as English (estimated)", "英単語の自然な読みやすさ（推定）") });
+const MODE = () => [["standard", L("Standard Japanese", "標準的な日本語")], ["kodan", L("Kōdan performer", "講談師の語り口")]];
+const mode = () => prefs.get("evalMode", "standard");
+/** 選んだ基準での項目別の値。音声で測っていないものは null（未評価） */
+const itemsOf = (c) => ({ phoneme: c.similarity ?? null, readability: c.readability ?? null, accent: null, rhythm: null, intonation: null, recognition: null, ...(c.measured?.[mode()] || {}) });
 
 function viewCreate() {
   const results = h("div.results"), msg = h("p.note", { role: "status" });
@@ -310,16 +324,17 @@ function viewCreate() {
     work.list.sort((a, b) => rank(b) - rank(a));
     return n;
   }
-  const rank = (c) => 30 * (c.similarity ?? 0) + 25 * (c.audioCheck ? Math.max(0, 1 - c.audioCheck.mer) : 0.5 * (c.similarity ?? 0));
+  // 音声まで測った候補を先に、その中では合計点の順。残りは音素と読みやすさの順
+  const rank = (c) => { const s = score(itemsOf(c), weights()); return (s.total ?? -100) * 10 + 30 * (c.similarity ?? 0) + 10 * (c.readability ?? 0); };
   function measured(text, method, { lexicon, matcher }) {
     const parts = parseGuide(text, lexicon), m = parts.length ? matcher.measure(parts, work.reading) : null;
-    return parts.length ? { parts, spans: m?.spans || null, similarity: m?.similarity ?? null, familiarity: familiarity(parts, lexicon), method } : null;
+    return parts.length ? { parts, spans: m?.spans || null, similarity: m?.similarity ?? null, readability: readability(parts, lexicon), method } : null;
   }
   const find = guarded(async () => {
     const eng = await prepare();
     if (!eng) return;
     const found = eng.matcher.search(work.reading, { count: Number(count.value), maxLevel: Number(level.value) });
-    const n = add(found.map((c) => ({ parts: c.parts, spans: c.spans, similarity: c.similarity, familiarity: familiarity(c.parts, eng.lexicon), method: "dictionary" })));
+    const n = add(found.map((c) => ({ parts: c.parts, spans: c.spans, similarity: c.similarity, readability: readability(c.parts, eng.lexicon), method: "dictionary" })));
     say(L(`Found ${found.length} readings, ${n} of them new.`, `${found.length}件見つかりました（新しいもの${n}件）。`));
     draw();
   });
@@ -375,7 +390,7 @@ function viewCreate() {
   });
 
   const toEntry = (c, status) => makeEntry({ japanese: work.japanese, kana: work.japanese && isKana(work.japanese) ? kanaOnly(work.japanese) : (entries.find((e) => e.japanese === work.japanese)?.kana || work.reading), reading: work.reading, englishMeaning: work.english, chineseMeaning: work.chinese,
-    parts: c.parts, spans: c.spans, scoreItems: { phoneme: c.similarity ?? null, familiarity: c.familiarity ?? null, recognition: c.audioCheck ? Math.max(0, 1 - c.audioCheck.mer) : null }, audioCheck: c.audioCheck || null, ratings: c.ratings || [], listeningTests: c.listeningTests || [], method: c.method, status, source: "Eye-Tie", id: c.entryId }, engine.lexicon);
+    parts: c.parts, spans: c.spans, scoreItems: itemsOf(c), evalMode: mode(), accentPattern: entries.find((e) => e.japanese === work.japanese && kanaOnly(e.reading) === work.reading)?.accentPattern, iterations: c.rounds || 0, audioCheck: c.audioCheck || null, ratings: c.ratings || [], listeningTests: c.listeningTests || [], method: c.method, status, source: "Eye-Tie", id: c.entryId }, engine.lexicon);
   const saved = (c) => entries.find((e) => e.japanese === work.japanese && kanaOnly(e.reading) === work.reading && guideKey(e.parts) === guideKey(c.parts));
   const save = guarded(async (c, status) => {
     sync();
@@ -405,8 +420,7 @@ function viewCreate() {
     play();
   }
   function row(c, i) {
-    const s = score({ phoneme: c.similarity, familiarity: c.familiarity, recognition: c.audioCheck ? Math.max(0, 1 - c.audioCheck.mer) : null }, weights());
-    const old = saved(c), items = { phoneme: c.similarity, recognition: c.audioCheck ? Math.max(0, 1 - c.audioCheck.mer) : null, rhythm: null, pitch: null, familiarity: c.familiarity, readability: null };
+    const items = itemsOf(c), s = score(items, weights()), old = saved(c);
     const rating = c.ratings?.at(-1)?.value;
     return h("li", {}, h("div.main", {}, guideView(c.parts, { tag: "span" }),
       h("div.row", {}, button(L("English voice", "英語の声"), guarded(() => sayEnglish(c.parts)), ".small"),
@@ -423,13 +437,15 @@ function viewCreate() {
         if (o) { await store.saveEntry({ ...o, ratings: [...o.ratings, c.ratings.at(-1)] }); await reload(); }
         draw();
       }), ".star", { "aria-label": L(`${v} of 5`, `5点中${v}点`) })))),
-    h("details", {}, h("summary", {}, s.total != null ? L(`Score ${s.total.toFixed(0)}`, `合計 ${s.total.toFixed(0)}点`) : L(`Measured so far: ${s.points.toFixed(0)} of ${s.measured} points`, `測定できた分：${s.measured}点中 ${s.points.toFixed(0)}点`)),
+    h("details", {}, h("summary", {}, s.total != null ? L(`Experimental score ${s.total.toFixed(0)} of 100`, `実験的な合計 ${s.total.toFixed(0)}点／100点`) : L(`Measured so far: ${s.points.toFixed(0)} of ${s.measured} points`, `測定できた分：${s.measured}点中 ${s.points.toFixed(0)}点`)),
       h("dl", {}, SCORE_ITEMS.flatMap((k) => [h("dt", {}, ITEM()[k]), h("dd", {}, items[k] == null ? L("Not measured", "未評価") : `${(items[k] * weights()[k]).toFixed(1)} / ${weights()[k]}`)])),
+      mode() === "kodan" && !c.measured?.kodan && h("p.note", {}, L("Kōdan scoring needs the performer's own recording. Nothing has been measured yet.", "講談師の語り口での評価には、ご本人の録音が必要です。まだ測定していません。")),
+      c.history?.length > 1 && h("p.note", {}, L(`Search: ${Math.round(c.history[0].best)} points at the start, ${Math.round(c.history.at(-1).best)} after ${c.rounds} rounds and ${c.tested} word sequences.`, `反復探索：開始時${Math.round(c.history[0].best)}点 → ${c.rounds}回・${c.tested}通りを試して${Math.round(c.history.at(-1).best)}点`)),
       c.audioCheck?.heard && h("p.note", { lang: "ja" }, L("Heard as: ", "聞こえ方："), c.audioCheck.heard.map((x) => x || "—").join("、"))));
   }
   function draw() {
     if (!work.list.length) return results.replaceChildren();
-    results.replaceChildren(h("div.row.spread", {}, h("h2", {}, L(`Candidates for ${work.japanese}`, `「${work.japanese}」の候補`)), button(L("Listening test", "聞き取りテスト"), guarded(blindTest))), h("ol.cands", {}, work.list.slice(0, 100).map(row)));
+    results.replaceChildren(segmented(L("Compare with", "評価の基準"), MODE(), mode(), (v) => { prefs.set("evalMode", v); add([]); draw(); }), h("div.row.spread", {}, h("h2", {}, L(`Candidates for ${work.japanese}`, `「${work.japanese}」の候補`)), button(L("Listening test", "聞き取りテスト"), guarded(blindTest))), h("ol.cands", {}, work.list.slice(0, 100).map(row)));
   }
   inJa.addEventListener("input", () => { inKana.value = ""; inEn.value = ""; inZh.value = ""; });
   if (work.list.length && !engine) work.list = [];
@@ -482,7 +498,7 @@ function viewDictionary() {
         const changed = v.soundGuide !== e.soundGuide || kanaOnly(v.reading) !== kanaOnly(e.reading);
         const m = changed ? matcher.measure(v.soundGuide, v.reading) : null;
         // 音が変わったら、前の測定結果は使えないので消す
-        const next = makeEntry({ ...e, ...v, parts: null, reading: kanaOnly(v.reading), status: status.value, humanVerified: verified.checked, ...(changed ? { spans: m?.spans || null, englishPhones: null, scoreItems: { phoneme: m?.similarity ?? null, familiarity: familiarity(parseGuide(v.soundGuide, lexicon), lexicon) }, audioCheck: null, ratings: [], listeningTests: [], method: "manual" } : {}) }, lexicon);
+        const next = makeEntry({ ...e, ...v, parts: null, romaji: kanaOnly(v.reading) === kanaOnly(e.reading) ? e.romaji : "", reading: kanaOnly(v.reading), status: status.value, humanVerified: verified.checked, ...(changed ? { spans: m?.spans || null, englishPhones: null, scoreItems: { phoneme: m?.similarity ?? null, readability: readability(parseGuide(v.soundGuide, lexicon), lexicon) }, audioCheck: null, ratings: [], listeningTests: [], method: "manual" } : {}) }, lexicon);
         await store.saveEntry(next); await reload(); draw(); toast(L("Saved.", "保存しました。"));
       }), ".primary"),
       button(L("Upload a model recording", "お手本の音声を選ぶ"), () => file.click()), file,
@@ -507,7 +523,7 @@ function viewDictionary() {
     if (clash && !confirm(L(`${clash} entries already exist. Replace them? Their current versions stay in the history.`, `${clash}件は、すでにあります。置きかえますか？今の内容は履歴に残ります。`))) return;
     for (const e of list) {
       const m = e.scoreItems.phoneme == null || !e.spans ? (await loadEngine()).matcher.measure(e.parts, e.reading) : null;
-      await store.saveEntry({ ...e, spans: e.spans || m?.spans || null, scoreItems: { ...e.scoreItems, phoneme: e.scoreItems.phoneme ?? m?.similarity ?? null, familiarity: e.scoreItems.familiarity ?? familiarity(e.parts, lexicon) } });
+      await store.saveEntry({ ...e, spans: e.spans || m?.spans || null, scoreItems: { ...e.scoreItems, phoneme: e.scoreItems.phoneme ?? m?.similarity ?? null, readability: e.scoreItems.readability ?? readability(e.parts, lexicon) } });
     }
     await reload(); draw(); toast(L(`Loaded ${list.length} entries.`, `${list.length}件を読み込みました。`));
   }) });
@@ -541,17 +557,24 @@ async function viewSettings() {
     h("section", {}, h("h2", {}, L("Your practice", "練習の記録")), h("p", {}, L(`Recorded: ${attempts.filter((a) => a.type === "record").length}. Checked with speech recognition: ${checks.length}.`, `録音した回数：${attempts.filter((a) => a.type === "record").length}回。音声認識で試した回数：${checks.length}回。`), checks.length ? L(` Average match: ${percent(1 - checks.reduce((a, c) => a + Math.min(1, c.mer), 0) / checks.length)}.`, `音の一致の平均：${percent(1 - checks.reduce((a, c) => a + Math.min(1, c.mer), 0) / checks.length)}。`) : "")),
     h("section", {}, h("h2", {}, L("This browser", "このブラウザで使えること")), h("dl", {}, h("dt", {}, L("Read aloud", "読み上げ")), h("dd", {}, sp.canSpeak ? yes : no), h("dt", {}, L("Speech recognition", "音声認識")), h("dd", {}, sp.canRecognize ? yes : no), h("dt", {}, L("Recording", "録音")), h("dd", {}, sp.canRecord ? yes : no), h("dt", {}, L("Built-in translation", "内蔵翻訳")), h("dd", {}, "Translator" in window ? yes : no))),
     h("section", {}, h("h2", {}, L("Score weights", "採点の配点")), h("div.cols.three", {}, SCORE_ITEMS.map((k) => field(ITEM()[k], h("input", { type: "number", min: 0, max: 100, value: weights()[k], onchange: (ev) => { prefs.set("weights", { ...weights(), [k]: Math.max(0, Math.min(100, Number(ev.target.value) || 0)) }); sum(); } })))), h("p.note", {}, L("Total: ", "合計："), total)),
+    h("section", {}, h("h2", {}, L("Test it with people", "人で確かめる")), h("p", {}, L("Record a first reading by an English speaker, and have a Japanese speaker write what they hear.", "英語話者の初見の音読を録音し、日本語話者に聞き取ってもらいます。")), h("div.row", {}, h("a.btn", { href: "#/test" }, L("Open the test", "検証ページを開く")))),
     h("section", {}, h("h2", {}, L("Where your data goes", "データの行き先")), h("ul", {}, [
       L("Phrases, ratings, practice history and recordings stay in this browser.", "フレーズ・評価・練習の記録・録音は、このブラウザの中だけにあります。"),
       L("Speech recognition is done by your browser. In Chrome, the audio goes to Google.", "音声認識はブラウザの機能です。Chromeでは音声がGoogleへ送られます。"),
       L("Some device voices are read by the browser maker's servers, which receive the text being read.", "端末の声によっては、読み上げる文字がブラウザの提供元へ送られます。"),
       L("For kanji, a reading dictionary is downloaded from jsDelivr. Your text isn't sent.", "漢字の読みには、jsDelivrから辞書を読み込みます。入力した文は送りません。")].map((t) => h("li", {}, t)))),
     h("section", {}, h("h2", {}, L("Not ready yet", "まだできないこと")), h("ul", {}, [
-      L("Scoring rhythm and pitch from sound. These always show as not measured.", "音声からのリズム・抑揚の採点（常に「未評価」と表示します）"),
-      L("Automatic improvement over many rounds inside the page", "ページ内での自動反復による改善"),
+      L("Measuring pitch, rhythm and recognition for phrases you make yourself. They show as not measured.", "自分で作ったフレーズのアクセント・リズム・抑揚・聞き取りの測定（「未評価」と表示します）"),
+      L("Running the automatic search inside the page. It runs on a computer, and the results are loaded here.", "ページ内での反復探索（手元のパソコンで動かし、結果だけをここに取り込みます）"),
+      L("Scoring against a kōdan performer, until a recording is provided", "講談師の語り口での評価（ご本人の録音を待っています）"),
       L("Scripts, PDF, Word and PowerPoint files, long recordings and kōdan mode", "台本・PDF・Word・PowerPoint・長い録音の読み込みと、講談モード"),
       L("Classroom research tools", "教育研究用の比較実験")].map((t) => h("li", {}, t)))),
     h("section", {}, h("h2", {}, L("Credits", "制作")), h("p", {}, L("Created and supervised by ", "開発・監修："), h("span", { translate: "no" }, L("Kyokudo Minamifuji", "旭堂南不二"))), h("p", {}, h("a", { href: BASE + "LICENSES.txt" }, L("Dictionaries and licences", "使用した辞書とライセンス"))))];
+}
+
+async function viewTest() {
+  const { viewFieldTest } = await import("./fieldtest.js");
+  return viewFieldTest({ h, button, field, select, guideView, L, sp, guarded, download, toast, lessons, version: starter?.version || "", leave: (f) => { leave = f; } });
 }
 
 /* ---------- 画面の切り替え ---------- */
@@ -559,7 +582,7 @@ let leave = null, turnNo = 0;
 async function route() {
   leave?.(); leave = null; sp.stopAudio();
   const my = ++turnNo, [, name = "", id] = location.hash.split("/");
-  const view = { "": viewHome, practice: viewPractice, create: viewCreate, dictionary: viewDictionary, settings: viewSettings }[name] || viewHome;
+  const view = { "": viewHome, practice: viewPractice, create: viewCreate, dictionary: viewDictionary, settings: viewSettings, test: viewTest }[name] || viewHome;
   const nodes = await view(id && decodeURIComponent(id));
   if (my !== turnNo) return;
   const main = $("#main");

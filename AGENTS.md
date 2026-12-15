@@ -119,6 +119,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - 2026-12-10 サイトに載せるメールは office@kyokudominamifuji.com（Cloudflare Email Routing で 373fuji@gmail.com へ転送。返信は Gmail から。署名「オフィス オンリースカイ　旭堂南不二：担当マネージャー　有賀あや」＋office@。電話・対面はあやみさん、メール文案・日程調整はアシスタント）
 - 2026-12-13 note（https://note.com/kyokudo373fuji）へのリンクを、トップ `/` `/en/` のフッター（© の右）と、プロフィール（THE STORYTELLER）の物語を結ぶ署名「一席一会。二つとない講談を。／旭堂南不二」の直下に置く（経歴を読み終えた人を本人の言葉へ案内する位置。オーナーが配置を一任）。表記は「noteで思いを読む ↗」（英：Read my stories on note ↗）。実装は src/note-link.js（seo-title-worker から最後のほうで呼ぶ）
 - 2026-12-15 新しい教材のブランドは「Eye-Tie（あいたい）」、英語表記「Eye-Tie」、キャッチコピー「Read English. Speak Japanese.」、URLは `/eye-tie/`。ハイフンを必ず入れ、日本語はひらがなの「あいたい」（漢字は使わない）。ロゴ・ページ・タイトル・OGP・教材で統一する
+- 2026-12-15 Eye-Tie の評価は100点：音素30・高低アクセント20・モーラとリズム15・抑揚10・聞き取りやすさ15・英単語の読みやすさ10。特別な指導なしに自然に読むだけで通じる候補を最優先。標準的な日本語と講談師の語り口は別々に評価する。最後は人（英語話者の初見の音読、日本語話者の聞き取り）で検証する
 
 ## 作業ルール
 

@@ -57,6 +57,15 @@ button.primary:hover,.btn.primary:hover{background:var(--ink);border-color:var(-
 .guide.big[data-size=l]{font-size:clamp(2.1rem,9.5vw,3.5rem)}
 .guide.big[data-size=xl]{font-size:clamp(1.8rem,7.6vw,2.75rem)}
 
+/* 声の高低の目印（必要な人だけが出す） */
+.w.hi{transform:translateY(-.2em)}
+.w.lo{transform:translateY(.1em) scale(.9);transform-origin:center bottom}
+.w.fall::after{content:"↘";font-size:.5em;color:var(--ai);vertical-align:.1em}
+.w.hold{margin-right:.16em}
+.agree{display:flex;gap:.6rem;align-items:center;min-height:44px}
+.agree input{flex:none}
+.phrases .guide,.main>.guide{max-width:100%}
+
 /* トップページ */
 .hero{display:grid;gap:1.1rem;justify-items:start;padding-top:1rem}
 .hero-logo{display:flex;font-size:clamp(4.4rem,25vw,10rem);letter-spacing:-.005em;line-height:1}
@@ -80,6 +89,7 @@ button.primary:hover,.btn.primary:hover{background:var(--ink);border-color:var(-
 
 /* 練習 */
 .v-practice{gap:1rem}
+.v-test .guide.big{min-height:9rem;align-content:center}
 .top{display:flex;align-items:center;gap:1rem}
 .top span{color:var(--soft);margin-right:auto}
 .card{display:grid;gap:1rem;align-content:center;min-height:17rem;background:var(--paper);text-align:center}

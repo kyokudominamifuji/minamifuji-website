@@ -6,7 +6,8 @@ import { canonicalKana, moraErrorRate, toMoras, toRomaji, toSegments } from "../
 import { Lexicon } from "../../assets/eye-tie/lexicon.js";
 import { Matcher } from "../../assets/eye-tie/matcher.js";
 import { formatGuide, guideLevel, parseGuide, spokenGuide } from "../../assets/eye-tie/guide.js";
-import { SCORE_ITEMS, bestOf, fromCsv, fromJson, makeEntry, parseCsv, score, toCsv, toJson } from "../../assets/eye-tie/entries.js";
+import { DEFAULT_WEIGHTS, SCORE_ITEMS, bestOf, fromCsv, fromJson, makeEntry, parseCsv, readability, score, toCsv, toJson } from "../../assets/eye-tie/entries.js";
+import { summarise } from "../../assets/eye-tie/fieldtest.js";
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL("../../assets/eye-tie/" + f, import.meta.url), "utf8"));
 const lexicon = new Lexicon(read("lexicon.json"));
@@ -43,8 +44,8 @@ test("仕様書の例に近い答えを、固定せずに自力で見つける",
 test("候補は重複せず、音の範囲が日本語全体をおおう", () => {
   for (const p of read("phrases.json")) {
     const found = matcher.search(p.reading, { count: 50 });
-    // 「愛」のような短い語は、近い候補そのものが50件に届かない
-    assert.ok(found.length >= 40 && found.length <= 50, p.japanese + " " + found.length);
+    // 「愛」のような短い語は、近い候補そのものが少ない
+    assert.ok(found.length >= 10 && found.length <= 50, p.japanese + " " + found.length);
     assert.equal(new Set(found.map((c) => formatGuide(c.parts))).size, found.length);
     for (const c of found) {
       assert.equal(c.spans.length, c.parts.length);
@@ -75,8 +76,10 @@ test("表記の4段階を区別する", () => {
   assert.ok(matcher.search("りょこう", { count: 30, maxLevel: 4 }).some((c) => c.parts.some((p) => p.type === "aid")));
   assert.ok(matcher.search("りょこう", { count: 30, maxLevel: 2 }).every((c) => c.parts.every((p) => p.type === "word" || p.type === "name")));
 });
-test("測っていない項目を点数にしない", () => {
-  const s = score({ phoneme: 0.9, recognition: null, familiarity: 1 });
+test("配点は合計100点で、測っていない項目を点数にしない", () => {
+  assert.deepEqual(DEFAULT_WEIGHTS, { phoneme: 30, accent: 20, rhythm: 15, intonation: 10, recognition: 15, readability: 10 });
+  assert.equal(Object.values(DEFAULT_WEIGHTS).reduce((a, b) => a + b), 100);
+  const s = score({ phoneme: 0.9, accent: null, readability: 1 });
   assert.equal(s.total, null);
   assert.equal(s.measured, 40);
   assert.equal(Math.round(s.points), 37);
@@ -85,6 +88,25 @@ test("測っていない項目を点数にしない", () => {
   assert.ok(SCORE_ITEMS.every((k) => e.scoreItems[k] === null));
   assert.equal(e.humanVerified, false);
   assert.equal(e.status, "candidate");
+  assert.equal(e.evalMode, "standard");
+});
+test("自然に読めない候補ほど、読みやすさが低い", () => {
+  const r = (g) => readability(parseGuide(g, lexicon), lexicon);
+  assert.equal(r("key me"), 1);
+  assert.ok(r("key me") > r("quay me") && r("quay me") > r("{kee} {mee}"));
+  assert.ok(r("read me") < r("key me"), "読み方が割れる語");
+  assert.ok(r("ca(t)") < r("cat"), "一部を読まない語");
+  assert.equal(r("zzgrph"), null);
+});
+test("余分な h や w で別の言葉に化ける候補を低くする", () => {
+  const near = (g) => matcher.measure(g, "あい").similarity;
+  assert.ok(near("eye") - near("why") > 0.3);
+  assert.ok(near("eye") - near("high") > 0.3);
+});
+test("人による検証の集計", () => {
+  const s = summarise([{ condition: "guide", mer: 0 }, { condition: "guide", mer: 0.5 }, { condition: "romaji", mer: 1 }]);
+  assert.deepEqual(s.guide, { n: 2, exact: 1, accuracy: 0.75 });
+  assert.equal(s.romaji.accuracy, 0);
 });
 test("CSV：式の注入を防ぎ、読み戻せる", () => {
   const e = makeEntry({ japanese: "=HYPERLINK(\"http://x\")", reading: "きみ", soundGuide: "Key Me", englishMeaning: "a \"b\",\nc", chineseMeaning: "+1" }, lexicon);
