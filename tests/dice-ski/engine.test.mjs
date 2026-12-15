@@ -1,15 +1,15 @@
-// node --test tests/eye-tie/*.test.mjs
+// node --test tests/dice-ski/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { canonicalKana, moraErrorRate, toMoras, toRomaji, toSegments } from "../../assets/eye-tie/japanese.js";
-import { Lexicon } from "../../assets/eye-tie/lexicon.js";
-import { Matcher } from "../../assets/eye-tie/matcher.js";
-import { formatGuide, guideLevel, parseGuide, spokenGuide } from "../../assets/eye-tie/guide.js";
-import { DEFAULT_WEIGHTS, SCORE_ITEMS, bestOf, fromCsv, fromJson, makeEntry, parseCsv, readability, score, toCsv, toJson } from "../../assets/eye-tie/entries.js";
-import { summarise } from "../../assets/eye-tie/fieldtest.js";
+import { canonicalKana, moraErrorRate, toMoras, toRomaji, toSegments } from "../../assets/dice-ski/japanese.js";
+import { Lexicon } from "../../assets/dice-ski/lexicon.js";
+import { Matcher } from "../../assets/dice-ski/matcher.js";
+import { formatGuide, guideLevel, parseGuide, spokenGuide } from "../../assets/dice-ski/guide.js";
+import { DEFAULT_WEIGHTS, SCORE_ITEMS, bestOf, fromCsv, fromJson, makeEntry, parseCsv, readability, score, toCsv, toJson } from "../../assets/dice-ski/entries.js";
+import { summarise } from "../../assets/dice-ski/fieldtest.js";
 
-const read = (f) => JSON.parse(fs.readFileSync(new URL("../../assets/eye-tie/" + f, import.meta.url), "utf8"));
+const read = (f) => JSON.parse(fs.readFileSync(new URL("../../assets/dice-ski/" + f, import.meta.url), "utf8"));
 const lexicon = new Lexicon(read("lexicon.json"));
 const matcher = new Matcher(lexicon);
 const sounds = (k) => toSegments(k).segments.map((s) => s.t).join(" ");
@@ -39,7 +39,9 @@ test("仕様書の例に近い答えを、固定せずに自力で見つける",
   assert.ok(top("すし").includes("sue she"));
   assert.ok(top("あい").includes("eye"));
   assert.ok(top("はい").includes("high"));
-  assert.ok(top("あいたい").includes("eye tie"), "ブランド名 Eye-Tie は「あいたい」の空耳になっている");
+  // ブランド名 Dice Ski と同じ音の並びが「だいすき」の候補に出る
+  assert.ok(top("だいすき").includes("dice key"));
+  assert.ok(matcher.measure("Dice Ski", "だいすき").similarity > 0.8);
 });
 test("候補は重複せず、音の範囲が日本語全体をおおう", () => {
   for (const p of read("phrases.json")) {

@@ -1,8 +1,8 @@
-// Eye-Tie（あいたい）の英単語辞書（assets/eye-tie/lexicon.json）を作り直すためのスクリプト。
+// Dice Ski（だいすき）の英単語辞書（assets/dice-ski/lexicon.json）を作り直すためのスクリプト。
 // 使い方（リポジトリの外に作業フォルダを作って実行する）:
 //   npm i cmu-pronouncing-dictionary@3.0.0 wordlist-english@1.2.1 naughty-words@1.2.0
-//   NODE_MODULES=/path/to/node_modules node tools/eye-tie/build-lexicon.mjs
-// 出典とライセンスは assets/eye-tie/LICENSES.txt を参照。
+//   NODE_MODULES=/path/to/node_modules node tools/dice-ski/build-lexicon.mjs
+// 出典とライセンスは assets/dice-ski/LICENSES.txt を参照。
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -78,6 +78,6 @@ for (const n of NAMES) {
 const taboo = ["F AH1 K", "SH IH1 T", "K AH1 N T", "B IH1 CH", "P EH1 N IH0 S", "D IH1 K HH EH1 D", "AE1 S HH OW1 L", "N IH1 G ER0"].map(encode);
 
 const out = { version: "2026-12-15", codes: CODES, taboo, tiers: Object.fromEntries(Object.entries(tiers).map(([t, l]) => [t, l.sort().join("\n")])) };
-const file = path.join(here, "../../assets/eye-tie/lexicon.json");
+const file = path.join(here, "../../assets/dice-ski/lexicon.json");
 fs.writeFileSync(file, JSON.stringify(out) + "\n");
 console.log(Object.fromEntries(Object.entries(tiers).map(([t, l]) => [t, l.length])), (fs.statSync(file).size / 1024).toFixed(0) + "KB");

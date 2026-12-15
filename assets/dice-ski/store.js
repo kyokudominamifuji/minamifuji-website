@@ -1,6 +1,6 @@
-// 端末内の保存（IndexedDB）。データベース名は "eye-tie"。
+// 端末内の保存（IndexedDB）。データベース名は "dice-ski"。
 // 授業字幕（classSubs.*）や講談字幕（kodanSubs.*）の localStorage には触らない。
-const DB = "eye-tie", VERSION = 1;
+const DB = "dice-ski", VERSION = 1;
 let opening;
 const wrap = (req) => new Promise((ok, ng) => { req.onsuccess = () => ok(req.result); req.onerror = () => ng(req.error); });
 function open() {
@@ -25,6 +25,23 @@ async function tx(store, mode, fn) {
     t.oncomplete = () => ok(out);
     t.onerror = t.onabort = () => ng(t.error);
   });
+}
+/** 旧名のページで保存したデータ（評価・採用・録音・設定）を、最初の1回だけ引き継ぐ。元のデータは消さない */
+const OLD_DB = "eye-tie", OLD_PREFIX = "eyeTie.";
+export async function adoptOldData() {
+  if (prefs.get("adopted", false)) return;
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith(OLD_PREFIX)) { const n = "diceSki." + k.slice(OLD_PREFIX.length); if (localStorage.getItem(n) == null) localStorage.setItem(n, localStorage.getItem(k)); }
+    if ((await indexedDB.databases?.())?.some((d) => d.name === OLD_DB)) {
+      const old = await wrap(indexedDB.open(OLD_DB));
+      for (const name of old.objectStoreNames) {
+        const rows = await wrap(old.transaction(name).objectStore(name).getAll());
+        await tx(name, "readwrite", (s) => { for (const r of rows) s.put(r); });
+      }
+      old.close();
+    }
+  } catch (e) { console.warn("adopt", e); }
+  prefs.set("adopted", true);
 }
 export const allEntries = () => tx("entries", "readonly", (s) => wrap(s.getAll()));
 export const getEntry = (id) => tx("entries", "readonly", (s) => wrap(s.get(id)));
@@ -53,6 +70,6 @@ export const deleteAudio = (entryId) => tx("audio", "readwrite", (s) => wrap(s.d
 
 /** 軽い設定だけ localStorage に置く。使えない環境でも動くようにする */
 export const prefs = {
-  get(k, d) { try { const v = localStorage.getItem("eyeTie." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem("eyeTie." + k, JSON.stringify(v)); } catch { /* 保存できなくても続ける */ } },
+  get(k, d) { try { const v = localStorage.getItem("diceSki." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("diceSki." + k, JSON.stringify(v)); } catch { /* 保存できなくても続ける */ } },
 };

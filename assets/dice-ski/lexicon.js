@@ -1,4 +1,4 @@
-// 英単語辞書の読み込みと検索。中身は tools/eye-tie/build-lexicon.mjs で作った lexicon.json。
+// 英単語辞書の読み込みと検索。中身は tools/dice-ski/build-lexicon.mjs で作った lexicon.json。
 export class Lexicon {
   constructor(data) {
     this.version = data.version;

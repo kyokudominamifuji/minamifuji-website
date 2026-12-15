@@ -1,13 +1,13 @@
 // 各フレーズの空耳候補の「山」をJSONで書き出す（optimize.py が反復探索の材料にする）。
-// node tools/eye-tie/candidates.mjs [候補数=600] [最大レベル=2] [en-US|en-GB|en-AU]
+// node tools/dice-ski/candidates.mjs [候補数=600] [最大レベル=2] [en-US|en-GB|en-AU]
 import fs from "node:fs";
-import { Lexicon } from "../../assets/eye-tie/lexicon.js";
-import { Matcher } from "../../assets/eye-tie/matcher.js";
-import { formatGuide, spokenGuide } from "../../assets/eye-tie/guide.js";
-import { readability } from "../../assets/eye-tie/entries.js";
-import { toRomaji, toMoras } from "../../assets/eye-tie/japanese.js";
+import { Lexicon } from "../../assets/dice-ski/lexicon.js";
+import { Matcher } from "../../assets/dice-ski/matcher.js";
+import { formatGuide, spokenGuide } from "../../assets/dice-ski/guide.js";
+import { readability } from "../../assets/dice-ski/entries.js";
+import { toRomaji, toMoras } from "../../assets/dice-ski/japanese.js";
 
-const read = (f) => JSON.parse(fs.readFileSync(new URL("../../assets/eye-tie/" + f, import.meta.url), "utf8"));
+const read = (f) => JSON.parse(fs.readFileSync(new URL("../../assets/dice-ski/" + f, import.meta.url), "utf8"));
 const [count = "600", level = "2", accent = "en-US"] = process.argv.slice(2);
 const lexicon = new Lexicon(read("lexicon.json"));
 const matcher = new Matcher(lexicon, accent);

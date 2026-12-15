@@ -1,13 +1,13 @@
-// 最初から入っている20フレーズの教材（assets/eye-tie/starter.json）を、反復探索の結果から作る。
-// node tools/eye-tie/build-starter.mjs
+// 最初から入っている20フレーズの教材（assets/dice-ski/starter.json）を、反復探索の結果から作る。
+// node tools/dice-ski/build-starter.mjs
 // 空耳表記は手で決めず、候補生成と音声の測定で選ばれたものを使う。
 import fs from "node:fs";
-import { Lexicon } from "../../assets/eye-tie/lexicon.js";
-import { Matcher } from "../../assets/eye-tie/matcher.js";
-import { parseGuide } from "../../assets/eye-tie/guide.js";
-import { makeEntry, readability } from "../../assets/eye-tie/entries.js";
+import { Lexicon } from "../../assets/dice-ski/lexicon.js";
+import { Matcher } from "../../assets/dice-ski/matcher.js";
+import { parseGuide } from "../../assets/dice-ski/guide.js";
+import { makeEntry, readability } from "../../assets/dice-ski/entries.js";
 
-const asset = (f) => new URL("../../assets/eye-tie/" + f, import.meta.url);
+const asset = (f) => new URL("../../assets/dice-ski/" + f, import.meta.url);
 const read = (u) => JSON.parse(fs.readFileSync(u, "utf8"));
 const result = (f) => { const u = new URL("results/" + f, import.meta.url); return fs.existsSync(u) ? read(u) : null; };
 const standard = result("standard.json"), kodan = result("kodan.json");
@@ -32,13 +32,13 @@ for (const p of read(asset("phrases.json"))) {
   });
   const c = tested[p.id][0];
   entries.push(makeEntry({
-    ...p, parts: c.parts, spans: c.spans, audioCheck: c.audioCheck, accentPattern: r.accentPattern, method: "dictionary", iterations: r.rounds, source: "Eye-Tie", rights: "Eye-Tie", status: "candidate",
+    ...p, parts: c.parts, spans: c.spans, audioCheck: c.audioCheck, accentPattern: r.accentPattern, method: "dictionary", iterations: r.rounds, source: "Dice Ski", rights: "Dice Ski", status: "candidate",
     scoreItems: { phoneme: c.similarity, readability: c.readability, ...c.measured.standard },
   }, lexicon));
 }
 const mean = (f) => { const v = standard.phrases.map(f).filter((x) => x != null); return v.length ? round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
 const group = (get) => ({ ...Object.fromEntries([...AUDIO, "phoneme", "readability"].map((k) => [k, mean((p) => get(p)?.holdout.items[k])])), total: mean((p) => get(p)?.holdout.total), second: mean((p) => get(p)?.second && 1 - get(p).second.reduce((a, x) => a + x.mer, 0) / get(p).second.length) });
 const check = { voices: standard.voices.holdout.length, phrases: standard.phrases.length, romaji: group((p) => p.romaji), dictionaryFirst: group((p) => p.dictionaryFirst), selected: group((p) => p.top[0]) };
-fs.writeFileSync(asset("starter.json"), JSON.stringify({ version: standard.date + "-2-" + standard.lexicon, date: standard.date, check, entries, tested }) + "\n");
+fs.writeFileSync(asset("starter.json"), JSON.stringify({ version: standard.date + "-3-" + standard.lexicon, date: standard.date, check, entries, tested }) + "\n");
 console.log(JSON.stringify(check, null, 1));
 console.log(entries.map((e) => `${e.japanese}  ${e.accentPattern}  ${e.soundGuide}  ${e.audioCheck.exact}/${e.audioCheck.voices}`).join("\n"));

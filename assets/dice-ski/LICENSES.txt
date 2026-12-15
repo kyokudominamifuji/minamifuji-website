@@ -1,4 +1,4 @@
-Eye-Tie（あいたい）: third-party material
+Dice Ski（だいすき）: third-party material
 
 1. CMU Pronouncing Dictionary (English pronunciations in lexicon.json)
    Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.

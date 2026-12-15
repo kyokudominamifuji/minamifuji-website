@@ -15,7 +15,7 @@ import upgradeHomepage from "./homepage-upgrade.js";
 import applyAgentRedesign from "./agent-redesign.js";
 import applyEnglishFinalPass from "./en-final-pass.js";
 import addNoteLinks from "./note-link.js";
-import { eyeTieResponse, EYE_TIE_PATHS } from "./eye-tie-page.js";
+import { diceSkiResponse, DICE_SKI_PATHS } from "./dice-ski-page.js";
 
 function ensureAssociationLink(html, path) {
   if (!["/", "/en", "/en/"].includes(path)) return html;
@@ -168,8 +168,8 @@ export default {
         "x-robots-tag": "noindex, nofollow, noarchive"
       } });
     }
-    // Eye-Tie（あいたい）: 英単語を読んで日本語を話す教材。字幕ツールとは独立したページ。
-    if (EYE_TIE_PATHS.includes(path)) return eyeTieResponse();
+    // Dice Ski（だいすき）: 英単語を読んで日本語を話す教材。字幕ツールとは独立したページ。
+    if (DICE_SKI_PATHS.includes(path)) return diceSkiResponse();
     // Classroom subtitles, phone edition + its translation API (Workers AI).
     if (path === "/subtitles/api/translate") return handleTranslate(request, env);
     if (path === "/subtitles/api/homophones") return handleHomophones(request, env);
