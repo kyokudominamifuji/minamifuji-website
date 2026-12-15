@@ -18,7 +18,7 @@
 | 項目 | 結果 |
 |---|---|
 | 再利用した既存の考え方 | 音声認識の接続とエラー対応（授業版 `startRec`）、Chrome内蔵翻訳（`ensureTranslator`）、CSV・ローカル保存、「お手持ちのAI」へのコピー＆貼り付け方式（/subtitles/en）、CDNからの必要時読み込み（PDF.js） |
-| Phase 3 で再利用できるもの | `matchScript` `localMatch` `locate` `align`（字での台本照合。外部通信なし）、`renderPrompter`、`splitLines`、`Sources`（PowerPoint・Word・PDF・テキスト）、プロジェクター画面。すべて存在と動作を確認済み |
+| Phase 3 で再利用できるもの | `matchScript` `localMatch` `locate` `align`（字での台本照合。外部通信なし）、`renderPrompter`、`splitLines`、`Sources`（PowerPoint・Word・PDF・テキスト）、プロジェクター画面。照合・プロンプター・言葉の表は動作まで確認、`Sources` とプロジェクター画面と `semanticMatch` はコードの確認のみ |
 | そのまま使えないもの | 各ツールは1ページ完結の文字列（`export default "…"`）で、関数を外から読み込めない。Phase 3 では `Sources` と照合部分を共通の部品として取り出す必要がある。`semanticMatch` は Workers AI を使うため費用がかかる |
 | 新しく作ったもの | 日本語の読み→音の変換、英単語辞書、候補の探索、評価、空耳辞書（IndexedDB）、練習画面、実音声テスト |
 | 技術的に難しい点 | ①Chromeの音声認識は認識前に「よくある言葉」へ補正するため、英語限定認識だけでは候補が偏る ②ブラウザの読み上げは波形を取り出せず、ページ内では音声の自動採点ができない ③1〜2拍の短い語は音声認識での採点が不安定 |
