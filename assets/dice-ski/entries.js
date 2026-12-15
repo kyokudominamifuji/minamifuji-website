@@ -116,7 +116,7 @@ export function fromCsv(csv, lexicon) {
     .filter((o) => o.japanese && o.soundGuide)
     .map((o) => makeEntry({ ...common(o), humanVerified: /^true$/i.test(o.humanVerified) }, lexicon));
 }
-export const toJson = (entries, attempts = []) => JSON.stringify({ format: "eye-tie-dictionary", formatVersion: 1, exportedAt: new Date().toISOString(), entries, attempts }, null, 1);
+export const toJson = (entries, attempts = []) => JSON.stringify({ format: "dice-ski-dictionary", formatVersion: 1, exportedAt: new Date().toISOString(), entries, attempts }, null, 1);
 export function fromJson(json, lexicon) {
   const d = JSON.parse(json), list = Array.isArray(d) ? d : d.entries;
   if (!Array.isArray(list)) throw new Error("entries");

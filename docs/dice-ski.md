@@ -1,17 +1,27 @@
-# Eye-Tie（あいたい）開発ドキュメント
+# Dice Ski（だいすき）開発ドキュメント
 
-**Read English. Speak Japanese.** / URL：`/eye-tie/`
+**Read English. Speak Japanese.** / URL：`/dice-ski/`
 
 英単語をそのまま読むと日本語に聞こえる「空耳英単語」で、日本語の発音を学ぶ教材。
 既存の字幕ツールとは独立したページで、保存データも分けてある。
 
-## ブランド表記（2026-12-15 オーナー決定）
+## ブランド表記（2026-12-16 オーナー決定）
 
-- 正式名称：**Eye-Tie（あいたい）**。英語表記：**Eye-Tie**。「Eye」と「Tie」の間に必ず半角ハイフンを入れる
-- 日本語はひらがなの「あいたい」。漢字は使わない
+- 正式名称：**Dice Ski（だいすき）**。英語表記：**Dice Ski**（2語、間は半角スペース、ハイフンなし）
+- 日本語はひらがなの「だいすき」。意味の説明には「大好き」を使ってよい。英語の意味は I love it
 - キャッチコピー：Read English. Speak Japanese.
-- 誤った表記は `tests/eye-tie/site.test.mjs` が自動で見つける
-- ロゴ：`assets/eye-tie/logo.svg`（白地用）、`logo-white.svg`（黒地用）、`icon.svg`（タブ用）、`og.png`（SNS用 1200×630）
+- 誤った表記は `tests/dice-ski/site.test.mjs` が自動で見つける
+- ロゴ：`assets/dice-ski/logo.svg`（白地用）、`logo-white.svg`（黒地用）、`icon.svg`（タブ用）、`og.png`（SNS用 1200×630）
+- 前の名前（Eye-Tie）は、英語でイタリア人への蔑称（Eyetie）にあたるため廃止。旧URL `/eye-tie/` は転送し、端末に保存したデータは自動で引き継ぐ
+- 「Dice Key」は DiceKeys という暗号鍵の製品があるので使わない
+- 日本・米国の商標データベースでの正式な検索と、英語話者の印象の確認は、まだ行っていない
+
+### ローマ字との比較（2026-12-16、英語の合成音声8人）
+
+| つづり | 認識1（ReazonSpeech） | 認識2（Whisper small） | 聞こえ方の例 |
+|---|---|---|---|
+| daisuki | 0/8 | 2/8 | 手席、杉、リスキー、ですき |
+| **Dice Ski** | **8/8** | **8/8** | 大好き |
 
 ## 調査報告（Phase 0）
 
@@ -28,27 +38,27 @@
 ### 仕様書から変えたこと
 
 - Phase 2 の「発音辞書による候補探索」を Phase 1 に前倒しした。音声認識だけでは候補が集まらず、マイクのない環境で何もできないため
-- 「実際に聞き取れるか」を確かめるため、Phase 2 の音声評価と反復探索（`tools/eye-tie/optimize.py`）も先に作った
+- 「実際に聞き取れるか」を確かめるため、Phase 2 の音声評価と反復探索（`tools/dice-ski/optimize.py`）も先に作った
 - 生成AIは、無料で費用の心配がない「質問文をコピーして、お手持ちのAIに聞く」方式にした
 
 ## 構成
 
 ```
-src/eye-tie-page.js          HTMLと応答ヘッダー（検索よけ・CSP・マイク許可）。公開時は HIDE_FROM_SEARCH を false に
-src/seo-title-worker.js      /eye-tie/ への振り分け（3行だけ追加）
-assets/eye-tie/
+src/dice-ski-page.js          HTMLと応答ヘッダー（検索よけ・CSP・マイク許可）。公開時は HIDE_FROM_SEARCH を false に
+src/seo-title-worker.js      /dice-ski/ への振り分け（3行だけ追加）
+assets/dice-ski/
   japanese.js   1 日本語入力：かな→モーラ・音の列、ローマ字、聞き取りの誤り率
   reading.js    1 漢字→発音のかな（kuromoji。必要なときだけ約17MBを読み込む）
   lexicon.js/json, matcher.js, guide.js   2 候補生成：英単語辞書、ビームサーチ、表記の4段階
   speech.js     3 音声：読み上げ・聞き取り・録音・内蔵翻訳
   entries.js    4 評価と辞書データの形、CSV・JSON
-  store.js      端末内の保存（IndexedDB「eye-tie」）
+  store.js      端末内の保存（IndexedDB「dice-ski」）
   app.js, app.css   5 画面
   fieldtest.js  人による検証（初見の音読と聞き取り）
   phrases.json  検証用20フレーズ（日本語・読み・訳。空耳表記は入れていない）
   starter.json  反復探索で選ばれた教材（自動生成）
-tools/eye-tie/  辞書・教材の作り直し、韻律の測定、反復探索（サイトには公開されない）
-tests/eye-tie/  自動テスト
+tools/dice-ski/  辞書・教材の作り直し、韻律の測定、反復探索（サイトには公開されない）
+tests/dice-ski/  自動テスト
 ```
 
 ### 候補生成のしくみ
@@ -79,7 +89,7 @@ tests/eye-tie/  自動テスト
 - 英語の声には、抑揚や速さの指定を与えない
 - 3拍以下の語は、認識モデルが知っている言葉へ直してしまうため、認識の結果は記録だけして選ぶときには使わない
 - 音素の近さが最良の候補から0.06以上離れたものは、韻律が良くても使わない（「愛」に why が選ばれるのを防ぐ）
-- 物差しの検査：`python3 tools/eye-tie/test_prosody.py`（正しい型は約+1、逆の型は大きく下がり、1オクターブ低い声でも点が変わらない）
+- 物差しの検査：`python3 tools/dice-ski/test_prosody.py`（正しい型は約+1、逆の型は大きく下がり、1オクターブ低い声でも点が変わらない）
 
 ### 評価モード
 
@@ -96,7 +106,7 @@ tests/eye-tie/  自動テスト
 2026-12-15 実施。英語の合成音声4人で測りながら最大10回反復し（20フレーズで計1027通り）、
 **選定に使っていない別の4人の声**で測り直した値。
 
-| 項目（0〜100%） | ローマ字 | Eye-Tie（探索前の1位） | **Eye-Tie（探索後）** |
+| 項目（0〜100%） | ローマ字 | Dice Ski（探索前の1位） | **Dice Ski（探索後）** |
 |---|---|---|---|
 | 高低アクセント | 42% | 43% | **49%** |
 | モーラと発話リズム | 70% | 64% | **64%** |
@@ -107,7 +117,7 @@ tests/eye-tie/  自動テスト
 
 フレーズごとの勝敗（探索後 対 ローマ字）：聞き取り 認識1で12勝3敗、認識2で10勝8敗。アクセント13勝3敗、抑揚14勝5敗、**リズム5勝14敗**。
 
-| 日本語 | 高低型 | Eye-Tie | 合計 | アクセント | リズム | 完全一致 | 探索 |
+| 日本語 | 高低型 | Dice Ski | 合計 | アクセント | リズム | 完全一致 | 探索 |
 |---|---|---|---|---|---|---|---|
 | 愛 | HL | eye | 73 | 58% | 56% | 0/4 | 0回・1通り |
 | はい | HL | high | 88 | 75% | 70% | 4/4 | 0回・1通り |
@@ -157,17 +167,17 @@ pip install "sherpa-onnx==1.12.40" pyopenjtalk-plus pyworld numba numpy soundfil
 #   tts-models/vits-piper-en_US-libritts_r-medium
 #   asr-models/sherpa-onnx-zipformer-ja-reazonspeech-2024-08-01
 #   asr-models/sherpa-onnx-whisper-small
-python3 tools/eye-tie/optimize.py --tts <フォルダ> --asr <フォルダ> --whisper <フォルダ> --out tools/eye-tie/results/standard.json
-node tools/eye-tie/build-starter.mjs
+python3 tools/dice-ski/optimize.py --tts <フォルダ> --asr <フォルダ> --whisper <フォルダ> --out tools/dice-ski/results/standard.json
+node tools/dice-ski/build-starter.mjs
 
 # 講談モード（録音を recordings/jp-000019.wav のように、フレーズIDの名前で置く）
-python3 tools/eye-tie/optimize.py --mode kodan --reference recordings … --out tools/eye-tie/results/kodan.json
+python3 tools/dice-ski/optimize.py --mode kodan --reference recordings … --out tools/dice-ski/results/kodan.json
 ```
 
 `--rounds`（反復回数）、`--patience`（改善なしで終了）、`--target`（目標点）で終了条件を変えられる。
 途中で止めても `--cache` のファイルから再開する。2コアのPCで、20フレーズ・最大10回の反復に約35分。
 
-## 人による検証（`/eye-tie/#/test`）
+## 人による検証（`/dice-ski/#/test`）
 
 1. 英語話者が、日本語を聞かずに英単語を1回だけ読む（同意の確認つき、匿名番号、提示順はばらばら）。ローマ字と半分ずつの比較もできる
 2. 保存したファイルを日本語話者に渡し、答えを隠したまま、聞こえたとおりに書いてもらう
@@ -178,8 +188,8 @@ python3 tools/eye-tie/optimize.py --mode kodan --reference recordings … --out 
 ## 確認のしかた
 
 ```
-node --test tests/eye-tie/*.test.mjs      # Node.js 22以上
-npx wrangler dev                          # http://localhost:8787/eye-tie/
+node --test tests/dice-ski/*.test.mjs      # Node.js 22以上
+npx wrangler dev                          # http://localhost:8787/dice-ski/
 ```
 
 マイク・音声認識・日本語と英語の声は、パソコンかAndroidの Chrome で確かめる。

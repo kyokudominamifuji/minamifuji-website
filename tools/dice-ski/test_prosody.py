@@ -1,4 +1,4 @@
-"""韻律の物差しの検査： python3 tools/eye-tie/test_prosody.py
+"""韻律の物差しの検査： python3 tools/dice-ski/test_prosody.py
 日本語の音に、正しい高低・逆の高低をのせた音声を作り、点数が正しく分かれるかを確かめる。"""
 import numpy as np
 import pyworld

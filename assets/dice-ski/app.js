@@ -4,7 +4,7 @@ import { DEFAULT_WEIGHTS, SCORE_ITEMS, averageRating, bestOf, fromCsv, fromJson,
 import * as store from "./store.js";
 import * as sp from "./speech.js";
 
-const BASE = "/eye-tie/";
+const BASE = "/dice-ski/";
 const { prefs } = store;
 let lang = prefs.get("lang", /^ja/.test(navigator.language) ? "ja" : "en");
 const L = (en, ja) => (lang === "ja" ? ja : en);
@@ -117,7 +117,7 @@ const sayEnglish = (parts, o = {}) => { const a = prefs.get("accent", "en-US"); 
 async function askSpeechNotice() {
   if (prefs.get("speechNotice", false)) return true;
   const d = h("dialog", {}, h("h2", {}, L("Before you use speech recognition", "音声認識を使う前に")),
-    h("p", {}, L("Your browser turns speech into text. In Chrome, what you say is sent to Google for this. Eye-Tie does not receive or store that audio.", "音声を文字にするのはブラウザの機能です。Chromeでは、話した音声が文字にするためにGoogleへ送られます。Eye-Tieがその音声を受け取ったり保存したりすることはありません。")),
+    h("p", {}, L("Your browser turns speech into text. In Chrome, what you say is sent to Google for this. Dice Ski does not receive or store that audio.", "音声を文字にするのはブラウザの機能です。Chromeでは、話した音声が文字にするためにGoogleへ送られます。Dice Skiがその音声を受け取ったり保存したりすることはありません。")),
     h("p", {}, L("Recording with Your turn is different: it stays on this device.", "「自分の番」の録音は別で、この端末の中だけに残ります。")),
     h("div.row", {}, button(L("Use speech recognition", "音声認識を使う"), () => d.close("ok"), ".primary"), button(L("Not now", "今は使わない"), () => d.close(""))));
   document.body.append(d);
@@ -129,11 +129,11 @@ async function askSpeechNotice() {
   return true;
 }
 const MIC_WAIT = () => L("Getting the microphone ready. If your browser asks, choose Allow.", "マイクを準備しています。許可を求められたら「許可」を選んでください。");
-const noRecognition = () => L("This browser has no speech recognition. Open Eye-Tie in Chrome on a computer or Android phone to use this.", "このブラウザは音声認識に対応していません。パソコンかAndroidのChromeでEye-Tieを開くと使えます。");
+const noRecognition = () => L("This browser has no speech recognition. Open Dice Ski in Chrome on a computer or Android phone to use this.", "このブラウザは音声認識に対応していません。パソコンかAndroidのChromeでDice Skiを開くと使えます。");
 
 /* ---------- トップページ ---------- */
-const BRAND = () => h("div.logo.hero-logo", { translate: "no", role: "img", "aria-label": "Eye-Tie（あいたい）" },
-  h("span.lw", {}, h("b", {}, "Eye"), ja("あい")), h("span.lh", {}, "-"), h("span.lw", {}, h("b", {}, "Tie"), ja("たい")));
+const BRAND = () => h("div.logo.hero-logo", { translate: "no", role: "img", "aria-label": "Dice Ski（だいすき）" },
+  h("span.lw", {}, h("b", {}, "Dice"), ja("だい")), h("i.tie", { "aria-hidden": "true" }), h("span.lw", {}, h("b", {}, "Ski"), ja("すき")));
 const percent = (x) => Math.round(x * 100) + "%";
 function evidence() {
   const s = starter?.check;
@@ -141,18 +141,27 @@ function evidence() {
   const bar = (label, v, cls) => h("div.bar" + cls, {}, h("span", {}, label), h("b", {}, percent(v)), h("i", {}, (() => { const x = h("em"); x.style.width = percent(v); return x; })()));
   return h("section.proof", {}, h("h2", {}, L("Does a Japanese ear catch it?", "日本語として聞き取れるか")),
     h("p", {}, L(`We had ${s.voices} computer-generated American voices read all ${s.phrases} phrases in their ordinary way, then asked Japanese speech recognition to write down what it heard. This is the share of Japanese sounds it got right.`, `アメリカ英語の合成音声${s.voices}人分に${s.phrases}フレーズをふつうに読ませ、日本語の音声認識に書き取らせました。正しく書き取られた音の割合です。`)),
-    bar(L("Reading romaji", "ローマ字を読んだ場合"), s.romaji.recognition, ""), bar(L("Reading Eye-Tie", "Eye-Tieを読んだ場合"), s.selected.recognition, ".on"),
-    h("p.note", {}, L(`An early test with software, not people. A second recogniser gave ${percent(s.selected.second)} for Eye-Tie and ${percent(s.romaji.second)} for romaji. Pitch is only slightly closer to Japanese than with romaji, and rhythm is not as close yet.`, `人ではなくソフトによる初期の測定です。別の音声認識ではEye-Tieが${percent(s.selected.second)}、ローマ字が${percent(s.romaji.second)}でした。高低アクセントの改善はまだわずかで、リズムはローマ字を読む場合に届いていません。`)),
+    bar(L("Reading romaji", "ローマ字を読んだ場合"), s.romaji.recognition, ""), bar(L("Reading Dice Ski", "Dice Skiを読んだ場合"), s.selected.recognition, ".on"),
+    h("p.note", {}, L(`An early test with software, not people. A second recogniser gave ${percent(s.selected.second)} for Dice Ski and ${percent(s.romaji.second)} for romaji. Pitch is only slightly closer to Japanese than with romaji, and rhythm is not as close yet.`, `人ではなくソフトによる初期の測定です。別の音声認識ではDice Skiが${percent(s.selected.second)}、ローマ字が${percent(s.romaji.second)}でした。高低アクセントの改善はまだわずかで、リズムはローマ字を読む場合に届いていません。`)),
     h("p", {}, h("a", { href: "#/test" }, L("Help us test it with real people", "人の声と耳で確かめる"))));
 }
 function viewHome() {
   const list = lessons();
   return [h("section.hero", {}, BRAND(),
     h("h1", { translate: "no", lang: "en" }, "Read English. Speak Japanese."),
-    lang === "ja" ? h("p.lead", {}, "Eyeとtieを続けて読むと、日本語の「あいたい」になります。知っている英単語を読むだけで、日本語が話せる教材です。")
-      : h("p.lead", {}, "Say our name aloud. You just said ", ja("あいたい"), ", Japanese for “I want to see you.”"),
+    lang === "ja" ? h("p.lead", {}, "DiceとSkiを続けて読むと、日本語の「だいすき（大好き）」になります。知っている英単語を読むだけで、日本語が話せる教材です。")
+      : h("p.lead", {}, "Say our name aloud. You just said ", ja("だいすき"), ", Japanese for “I love it.”"),
     h("div.row", {}, list[0] && h("a.btn.primary", { href: "#/practice/" + list[0].id }, L("Start with a first word", "最初の言葉から始める")),
-      button(L("Hear the Japanese", "日本語で聞く"), guarded(() => sp.speak("あいたい", { voiceURI: voicePref("ja-JP") }))))),
+      button(L("Compare the two voices", "日本語と英語で聞き比べる"), guarded(async () => {
+        if (!(await sp.speak("大好き", { voiceURI: voicePref("ja-JP") }))) return;
+        await new Promise((ok) => setTimeout(ok, 350));
+        await sayEnglish([{ text: "Dice" }, { text: "Ski" }]);
+      })))),
+  h("section.why", {}, h("h2", {}, L("Why not just read “daisuki”?", "ローマ字の「daisuki」ではいけないの？")),
+    h("p", {}, L("Because English readers say it their own way. We had 8 computer-generated American voices read both spellings to Japanese speech recognition.", "英語の読み方では、別の音になってしまうからです。アメリカ英語の合成音声8人分に両方のつづりを読ませ、日本語の音声認識に聞かせました。")),
+    h("div.versus", {}, h("div", {}, h("b", { lang: "en", translate: "no" }, "daisuki"), h("p", {}, L("Heard as ", "聞こえ方："), ja("手席・杉・リスキー")), h("strong", {}, L("0 of 8 right", "正解 8人中0人"))),
+      h("div.on", {}, h("b", { lang: "en", translate: "no" }, "Dice Ski"), h("p", {}, L("Heard as ", "聞こえ方："), ja("大好き")), h("strong", {}, L("8 of 8 right", "正解 8人中8人")))),
+    h("p.note", {}, L("A second recogniser: 2 of 8 for daisuki, 8 of 8 for Dice Ski. Software only, not yet tested with people.", "別の音声認識では、daisukiが8人中2人、Dice Skiが8人中8人。ソフトだけの測定で、人ではまだ試していません。"))),
   h("section", {}, h("h2", {}, L("Phrases", "フレーズ")), h("ul.phrases", {}, list.map((e) => h("li", {}, h("a", { href: "#/practice/" + e.id }, guideView(e.parts, { tag: "span" }), h("span.jp", { lang: "ja" }, e.japanese, lang === "ja" && e.kana !== e.japanese && h("small", {}, e.kana)), h("span.means", { lang: "en" }, e.englishMeaning)))))),
   evidence()];
 }
@@ -398,7 +407,7 @@ function viewCreate() {
   });
 
   const toEntry = (c, status) => makeEntry({ japanese: work.japanese, kana: work.japanese && isKana(work.japanese) ? kanaOnly(work.japanese) : (entries.find((e) => e.japanese === work.japanese)?.kana || work.reading), reading: work.reading, englishMeaning: work.english, chineseMeaning: work.chinese,
-    parts: c.parts, spans: c.spans, scoreItems: itemsOf(c), evalMode: mode(), accentPattern: entries.find((e) => e.japanese === work.japanese && kanaOnly(e.reading) === work.reading)?.accentPattern, iterations: c.rounds || 0, audioCheck: c.audioCheck || null, ratings: c.ratings || [], listeningTests: c.listeningTests || [], method: c.method, status, source: "Eye-Tie", id: c.entryId }, engine.lexicon);
+    parts: c.parts, spans: c.spans, scoreItems: itemsOf(c), evalMode: mode(), accentPattern: entries.find((e) => e.japanese === work.japanese && kanaOnly(e.reading) === work.reading)?.accentPattern, iterations: c.rounds || 0, audioCheck: c.audioCheck || null, ratings: c.ratings || [], listeningTests: c.listeningTests || [], method: c.method, status, source: "Dice Ski", id: c.entryId }, engine.lexicon);
   const saved = (c) => entries.find((e) => e.japanese === work.japanese && kanaOnly(e.reading) === work.reading && guideKey(e.parts) === guideKey(c.parts));
   const save = guarded(async (c, status) => {
     sync();
@@ -526,7 +535,7 @@ function viewDictionary() {
     if (!x) return;
     const { lexicon } = await loadEngine();
     let list;
-    try { list = (/\.csv$/i.test(x.name) ? fromCsv : fromJson)(await x.text(), lexicon); } catch (err) { console.warn(err); return toast(L("That file isn't an Eye-Tie dictionary.", "Eye-Tieの辞書ファイルではないようです。")); }
+    try { list = (/\.csv$/i.test(x.name) ? fromCsv : fromJson)(await x.text(), lexicon); } catch (err) { console.warn(err); return toast(L("That file isn't an Dice Ski dictionary.", "Dice Skiの辞書ファイルではないようです。")); }
     const clash = list.filter((e) => entries.some((o) => o.id === e.id)).length;
     if (clash && !confirm(L(`${clash} entries already exist. Replace them? Their current versions stay in the history.`, `${clash}件は、すでにあります。置きかえますか？今の内容は履歴に残ります。`))) return;
     for (const e of list) {
@@ -540,7 +549,7 @@ function viewDictionary() {
     h("div.tools", {}, field(L("Search", "検索"), h("input", { type: "search", value: dictState.q, oninput: (ev) => { dictState.q = ev.target.value; draw(); } })),
       field(L("Sort by", "並び順"), select([["updated", L("Newest", "新しい順")], ["match", L("Sound match", "音の近さ")], ["audio", L("Audio test", "音声テスト")], ["rating", L("Rating", "評価")], ["kana", L("Japanese order", "五十音")]], dictState.sort, (v) => { dictState.sort = v; draw(); })),
       field(L("Status", "状態"), select([["", L("All", "すべて")], ...Object.entries(STATUS())], dictState.status, (v) => { dictState.status = v; draw(); }))),
-    h("div.row", {}, button(L("Save as CSV", "CSVで保存"), () => download(`eye-tie_${stamp()}.csv`, toCsv(entries), "text/csv")), button(L("Back up as JSON", "JSONでバックアップ"), guarded(async () => download(`eye-tie_${stamp()}.json`, toJson(entries, await store.allAttempts()), "application/json"))), button(L("Load CSV or JSON", "CSV・JSONを読み込む"), () => file.click()), file),
+    h("div.row", {}, button(L("Save as CSV", "CSVで保存"), () => download(`dice-ski_${stamp()}.csv`, toCsv(entries), "text/csv")), button(L("Back up as JSON", "JSONでバックアップ"), guarded(async () => download(`dice-ski_${stamp()}.json`, toJson(entries, await store.allAttempts()), "application/json"))), button(L("Load CSV or JSON", "CSV・JSONを読み込む"), () => file.click()), file),
     h("p.note", {}, L("Everything is stored in this browser only. Back it up before clearing browser data. Recordings aren't included in backups.", "データはこのブラウザの中だけにあります。閲覧データを消す前にバックアップしてください。録音はバックアップに含まれません。")), body];
 }
 
@@ -609,7 +618,7 @@ function shell() {
 $("#lang").addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; prefs.set("lang", lang); shell(); route(); });
 window.addEventListener("hashchange", () => route().catch(problem));
 shell();
-try { await seed(); await reload(); } catch (e) {
+try { await store.adoptOldData(); await seed(); await reload(); } catch (e) {
   console.warn(e);
   // 保存が使えない環境（一部のプライベートブラウズ）でも、練習だけはできるようにする
   if (starter) { entries = starter.entries; toast(L("This browser isn't saving data, so changes won't be kept.", "このブラウザではデータを保存できません。変更は残りません。")); } else problem(e);

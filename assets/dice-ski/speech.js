@@ -1,4 +1,4 @@
-// 音声まわり（読み上げ・聞き取り・録音）。ブラウザの機能だけを使い、Eye-Tie のサーバーには音声を送らない。
+// 音声まわり（読み上げ・聞き取り・録音）。ブラウザの機能だけを使い、Dice Ski のサーバーには音声を送らない。
 export const canSpeak = "speechSynthesis" in window;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canRecognize = !!SR;

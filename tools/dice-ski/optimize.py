@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eye-Tie（あいたい） 反復探索（研究用バッチ・無料・すべて手元のPCで動く）。
+"""Dice Ski（だいすき） 反復探索（研究用バッチ・無料・すべて手元のPCで動く）。
 
 英単語の並びを変えながら、英語の声に普通に読ませ、日本語のお手本にいちばん近くなる並びを探す。
 声には抑揚や速さの指定を与えない。自然に読むだけで日本語に近づく候補だけが高い点になる。
@@ -14,7 +14,7 @@
 - 途中で止めても、--cache のファイルから続きを再開できる
 - --mode kodan ： 講談師の録音（--reference のフォルダに <フレーズID>.wav）をお手本にする
 
-準備と使い方は docs/eye-tie.md を参照。
+準備と使い方は docs/dice-ski.md を参照。
 """
 import argparse, json, pathlib, random, subprocess, sys, time
 import numpy as np
@@ -198,13 +198,13 @@ def main():
     ap.add_argument("--level", type=int, default=2)
     ap.add_argument("--only", help="フレーズIDをカンマ区切りで指定")
     ap.add_argument("--threads", type=int, default=2)
-    ap.add_argument("--cache", default="eye-tie-cache.jsonl")
+    ap.add_argument("--cache", default="dice-ski-cache.jsonl")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     if a.mode == "kodan" and not a.reference:
         sys.exit("講談モードには、講談師の録音が必要です（--reference）")
     ear = Ear(a)
-    plan = json.loads(subprocess.check_output(["node", str(ROOT / "tools/eye-tie/candidates.mjs"), str(a.pool), str(a.level)]))
+    plan = json.loads(subprocess.check_output(["node", str(ROOT / "tools/dice-ski/candidates.mjs"), str(a.pool), str(a.level)]))
     result, t0, hold = [], time.time(), a.holdout.split(",")
     for p in plan["phrases"]:
         if a.only and p["id"] not in a.only.split(","):
