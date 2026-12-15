@@ -86,6 +86,26 @@ button.primary:hover,.btn.primary:hover{background:var(--ink);border-color:var(-
 .versus>div{display:grid;gap:.2rem;padding:1rem 1.1rem;background:var(--wash)}
 .versus b{font-size:1.75rem;line-height:1.2}
 .versus .on{background:var(--ai);color:var(--on-ai)}
+/* 旅の10文：言いたいこと（英語）→ 読む英単語 → 日本語 */
+.trip,.use,.next,.more{display:grid;gap:.75rem}
+.scene h3{font-size:1.05rem;margin:.9rem 0 0;color:var(--ai)}
+.scene .phrases,.more .phrases{margin-top:.35rem}
+.say li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.5rem;border-bottom:1px solid var(--line)}
+.phrases.say a{grid-template-columns:minmax(0,1fr);gap:.1rem;border:0;padding:.8rem 0}
+.phrases.say .means{color:var(--soft)}
+.phrases.say .guide{font-size:1.5rem;padding-bottom:.12em}
+.phrases.say .jp{font-size:.95rem;color:var(--soft);text-align:left;max-width:none}
+.said{font-style:normal;color:var(--ai);font-weight:700;margin-left:.6rem}
+.hear{min-width:44px;padding:0;color:var(--ai);border-color:var(--ai);font-size:.95rem;flex:none}
+.use{padding:1.1rem;background:var(--wash)}
+.use ul{display:grid;gap:.5rem;margin-top:.5rem}
+.use li{display:flex;gap:.75rem;align-items:center}
+.use li small{display:block;color:var(--soft);font-size:.92rem}
+.use>button{justify-self:start}
+.next ul{display:grid;gap:.4rem;padding-left:1.2rem;list-style:disc}
+dialog.showcard{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;place-content:center;justify-items:center;text-align:center;gap:2rem}
+.showcard p{font-size:clamp(3rem,15vw,9rem);line-height:1.25;font-weight:700}
+.showcard small{font-size:1.25rem;color:var(--soft)}
 .proof{display:grid;gap:.9rem}
 .bar{display:grid;grid-template-columns:1fr auto;gap:.2rem .75rem}
 .bar i{grid-column:1/-1;height:.75rem;background:var(--wash)}

@@ -36,7 +36,7 @@ ${HIDE_FROM_SEARCH ? '<meta name="robots" content="noindex,nofollow,noarchive">\
 <body>
 <header>
 <a class="logo" href="#/" translate="no" aria-label="Dice Ski（だいすき）"><b>Dice</b> <b>Ski</b></a>
-<nav aria-label="Dice Ski"><a href="#/">Phrases</a><a href="#/create">Create</a><a href="#/dictionary">Dictionary</a><a href="#/settings">Settings</a></nav>
+<nav aria-label="Dice Ski"><a href="#/">Phrases</a><a class="tool" href="#/create" hidden>Create</a><a class="tool" href="#/dictionary" hidden>Dictionary</a><a href="#/settings">About</a></nav>
 <button type="button" id="lang" lang="ja">日本語</button>
 </header>
 <main id="main" class="v-home">
