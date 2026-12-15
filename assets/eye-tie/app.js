@@ -153,7 +153,7 @@ function viewHome() {
       : h("p.lead", {}, "Say our name aloud. You just said ", ja("あいたい"), ", Japanese for “I want to see you.”"),
     h("div.row", {}, list[0] && h("a.btn.primary", { href: "#/practice/" + list[0].id }, L("Start with a first word", "最初の言葉から始める")),
       button(L("Hear the Japanese", "日本語で聞く"), guarded(() => sp.speak("あいたい", { voiceURI: voicePref("ja-JP") }))))),
-  h("section", {}, h("h2", {}, L("Phrases", "フレーズ")), h("ul.phrases", {}, list.map((e) => h("li", {}, h("a", { href: "#/practice/" + e.id }, guideView(e.parts, { tag: "span" }), ja(e.japanese), h("small", {}, lang === "ja" ? e.kana : e.englishMeaning)))))),
+  h("section", {}, h("h2", {}, L("Phrases", "フレーズ")), h("ul.phrases", {}, list.map((e) => h("li", {}, h("a", { href: "#/practice/" + e.id }, guideView(e.parts, { tag: "span" }), h("span.jp", { lang: "ja" }, e.japanese, lang === "ja" && e.kana !== e.japanese && h("small", {}, e.kana)), h("span.means", { lang: "en" }, e.englishMeaning)))))),
   evidence()];
 }
 
@@ -166,7 +166,7 @@ async function viewPractice(id) {
   const list = lessons(), e = entries.find((x) => x.id === id) || list[0];
   if (!e) return [h("p", {}, L("There is nothing to practise yet. Make a phrase first.", "練習できるフレーズがまだありません。まず1つ作ってください。")), h("a.btn.primary", { href: "#/create" }, L("Create a phrase", "フレーズを作る"))];
   const at = list.findIndex((x) => x.id === e.id), audio = await store.getAudio(e.id);
-  let stage = 1, pitch = prefs.get("pitch", false), mine = null, recording = null, loop = 0, frame = 0;
+  let stage = 1, pitch = prefs.get("pitch", false), mine = null, recording = null, loop = 0, frame = 0, slow = false;
   const moras = toMoras(e.reading).length;
   const card = h("section.card"), after = h("div.after", { "aria-live": "polite" });
 
@@ -183,12 +183,14 @@ async function viewPractice(id) {
     tick();
   };
   const quiet = () => { cancelAnimationFrame(frame); card.querySelectorAll(".w.now").forEach((w) => w.classList.remove("now")); };
-  const model = async (rate = 1) => {
+  const model = async (rate = slow ? 0.6 : 1) => {
     const o = { rate, onStart: (s) => highlight(s, rate) };
     const r = audio ? await sp.playBlob(audio.blob, o) : await sayJapanese(e, o);
     quiet();
     return r;
   };
+  /** 英語の声が、英単語をふつうに読む */
+  const english = () => sayEnglish(e.parts, slow ? { rate: 0.6 } : {});
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
   const repeat = guarded(async (ev) => {
     const b = ev.currentTarget;
@@ -258,9 +260,12 @@ async function viewPractice(id) {
   leave = () => { loop = 0; quiet(); recording?.stop(); sp.stopAudio(); };
   return [h("div.top", {}, h("a", { href: "#/" }, L("All phrases", "フレーズ一覧")), at >= 0 && h("span", {}, `${at + 1} / ${list.length}`), document.fullscreenEnabled && button(L("Full screen", "全画面"), () => card.requestFullscreen().catch(() => {}), ".plain")),
     card,
-    h("div.play", {}, button(L("Hear Japanese", "日本語を聞く"), guarded(() => { loop = 0; return model(); }), ".primary.large"), button(L("Slow", "ゆっくり"), guarded(() => { loop = 0; return model(0.6); }), ".large"), button(L("Repeat 3 times", "3回くり返す"), repeat, ".large")),
-    h("p.note.center", {}, audio ? L("Model: a person's recording", "お手本：人の声の録音") : L("Model: your device's computer-generated Japanese voice", "お手本：この端末の日本語の合成音声")),
-    h("div.row.middle", {}, button(L("Hear an English voice read the words", "英単語を英語の声で聞く"), guarded(() => { loop = 0; return sayEnglish(e.parts); }), ".plain")),
+    h("div.play.voices", {},
+      button([h("small", {}, L("Japanese voice", "日本語の声")), ja(e.japanese)], guarded(() => { loop = 0; return model(); }), ".primary.large", { "aria-label": L("Japanese voice: ", "日本語の声：") + e.japanese }),
+      button([h("small", {}, L("English voice", "英語の声")), h("span", { lang: "en", translate: "no" }, e.parts.map((p) => cap(p.text)).join(" "))], guarded(() => { loop = 0; return english(); }), ".primary.large", { "aria-label": L("English voice: ", "英語の声：") + spokenGuide(e.parts) })),
+    h("div.play.three", {}, button(L("Both, one after the other", "続けて聞き比べる"), guarded(async () => { loop = 0; if (await model()) { await wait(350); await english(); } }), ".large"),
+      button(L("Slow", "ゆっくり"), (ev) => { slow = !slow; ev.currentTarget.setAttribute("aria-pressed", String(slow)); }, ".large.toggle", { "aria-pressed": "false" }), button(L("Repeat 3 times", "3回くり返す"), repeat, ".large")),
+    audio && h("p.note.center", {}, L("The Japanese voice is a person's recording.", "日本語の声は、人の声の録音です。")),
     h("div.play.two", {}, button(L("Your turn", "自分の番"), turn, ".large.turn"), button(L("Check my Japanese", "通じるか試す"), check, ".large", { id: "check" })),
     after,
     h("div.row.spread", {}, nav(-1), nav(1)),
