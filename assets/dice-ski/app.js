@@ -90,7 +90,7 @@ async function loadEngine(accent = prefs.get("accent", "en-US")) {
   return { lexicon: engine.lexicon, matcher: engine.matchers[accent] };
 }
 async function seed() {
-  starter = await json("starter.json");
+  [starter, travel] = await Promise.all([json("starter.json"), json("travel.json")]);
   const have = new Map((await store.allEntries()).map((e) => [e.id, e]));
   const removed = new Set(prefs.get("removedStarters", []));
   for (const e of starter.entries) {
@@ -136,34 +136,68 @@ const BRAND = () => h("div.logo.hero-logo", { translate: "no", role: "img", "ari
   h("span.lw", {}, h("b", {}, "Dice"), ja("だい")), h("i.tie", { "aria-hidden": "true" }), h("span.lw", {}, h("b", {}, "Ski"), ja("すき")));
 const percent = (x) => Math.round(x * 100) + "%";
 function evidence() {
-  const s = starter?.check;
+  const s = starter?.check?.trip;
   if (!s) return null;
-  const bar = (label, v, cls) => h("div.bar" + cls, {}, h("span", {}, label), h("b", {}, percent(v)), h("i", {}, (() => { const x = h("em"); x.style.width = percent(v); return x; })()));
+  const bar = (label, n, cls) => h("div.bar" + cls, {}, h("span", {}, label), h("b", {}, L(`${n} of ${s.readings}`, `${s.readings}回中${n}回`)), h("i", {}, (() => { const x = h("em"); x.style.width = percent(n / s.readings); return x; })()));
   return h("section.proof", {}, h("h2", {}, L("Does a Japanese ear catch it?", "日本語として聞き取れるか")),
-    h("p", {}, L(`We had ${s.voices} computer-generated American voices read all ${s.phrases} phrases in their ordinary way, then asked Japanese speech recognition to write down what it heard. This is the share of Japanese sounds it got right.`, `アメリカ英語の合成音声${s.voices}人分に${s.phrases}フレーズをふつうに読ませ、日本語の音声認識に書き取らせました。正しく書き取られた音の割合です。`)),
-    bar(L("Reading romaji", "ローマ字を読んだ場合"), s.romaji.recognition, ""), bar(L("Reading Dice Ski", "Dice Skiを読んだ場合"), s.selected.recognition, ".on"),
-    h("p.note", {}, L(`An early test with software, not people. A second recogniser gave ${percent(s.selected.second)} for Dice Ski and ${percent(s.romaji.second)} for romaji. Pitch is only slightly closer to Japanese than with romaji, and rhythm is not as close yet.`, `人ではなくソフトによる初期の測定です。別の音声認識ではDice Skiが${percent(s.selected.second)}、ローマ字が${percent(s.romaji.second)}でした。高低アクセントの改善はまだわずかで、リズムはローマ字を読む場合に届いていません。`)),
-    h("p", {}, h("a", { href: "#/test" }, L("Help us test it with real people", "人の声と耳で確かめる"))));
+    h("p", {}, L(`${s.voices} computer-generated American voices, none of them used to choose the words, read the ${s.phrases} travel phrases in their ordinary way. Japanese speech recognition wrote down what it heard. This is how often it got the whole phrase exactly right.`, `言葉選びには使っていないアメリカ英語の合成音声${s.voices}人分に、旅の${s.phrases}文をふつうに読ませ、日本語の音声認識に書き取らせました。文全体が完全に正しく聞き取られた回数です。`)),
+    bar(L("Reading romaji", "ローマ字を読んだ場合"), s.romaji, ""), bar(L("Reading Dice Ski", "Dice Skiを読んだ場合"), s.guide, ".on"),
+    h("p.note", {}, L(`A second, stricter recogniser: ${s.guideSecond} for Dice Ski, ${s.romajiSecond} for romaji. This is software listening to software. We're testing with real people next.`, `もっと厳しい別の音声認識では、Dice Skiが${s.guideSecond}回、ローマ字が${s.romajiSecond}回でした。ソフトの声をソフトが聞いた結果です。人による確認は、これから行います。`)),
+    h("p", {}, h("a", { href: "#/test" }, L("Lend us your voice for 3 minutes", "3分だけ、声を貸してください"))));
 }
-function viewHome() {
-  const list = lessons();
+/* ---------- 旅の10文 ---------- */
+let travel = { scenes: [], next: [] };
+const say2 = (o) => L(o.en, o.ja);
+const travelItems = () => travel.scenes.flatMap((s) => s.items);
+/** 旅の10文を、場面の順に。監修や採用で別の候補が選ばれていれば、それを出す */
+const travelLessons = () => { const all = lessons(), of = (id) => entries.find((e) => e.id === id); return travelItems().map((t) => all.find((e) => of(t.id) && phraseKey(e) === phraseKey(of(t.id)))).filter(Boolean); };
+const travelInfo = (e) => travelItems().find((t) => { const o = entries.find((x) => x.id === t.id); return o && phraseKey(o) === phraseKey(e); });
+/** 一度でも自分の声で言ってみたフレーズ */
+const spoken = async () => new Set((await store.allAttempts().catch(() => [])).map((a) => a.entryId));
+/** 日本語で言いたいことを、相手に見せる画面 */
+function showCard(e) {
+  const d = h("dialog.showcard", { "aria-label": L("Show this to someone", "相手に見せる") }, h("p", { lang: "ja" }, e.japanese), h("small", { lang: "en" }, e.englishMeaning), button(L("Close", "閉じる"), () => d.close()));
+  document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+}
+const playBoth = guarded(async (e) => { if (!(await sayJapanese(e))) return; await new Promise((ok) => setTimeout(ok, 350)); await sayEnglish(e.parts); });
+
+async function viewHome() {
+  const trip = travelLessons(), ids = new Set(trip.map((e) => e.id)), others = lessons().filter((e) => !ids.has(e.id)), done = await spoken();
+  const firstLeft = trip.find((e) => !done.has(e.id)) || trip[0], n = trip.filter((e) => done.has(e.id)).length;
+  const row = (e) => h("li", {}, h("a", { href: "#/practice/" + e.id }, h("span.means", { lang: "en" }, e.englishMeaning, done.has(e.id) && h("i.said", {}, L("said", "言えた"))), guideView(e.parts, { tag: "span" }), h("span.jp", { lang: "ja" }, e.japanese)),
+    button("▶", () => playBoth(e), ".hear", { "aria-label": L("Hear it: ", "聞く：") + e.englishMeaning }));
   return [h("section.hero", {}, BRAND(),
     h("h1", { translate: "no", lang: "en" }, "Read English. Speak Japanese."),
     lang === "ja" ? h("p.lead", {}, "DiceとSkiを続けて読むと、日本語の「だいすき（大好き）」になります。知っている英単語を読むだけで、日本語が話せる教材です。")
-      : h("p.lead", {}, "Say our name aloud. You just said ", ja("だいすき"), ", Japanese for “I love it.”"),
-    h("div.row", {}, list[0] && h("a.btn.primary", { href: "#/practice/" + list[0].id }, L("Start with a first word", "最初の言葉から始める")),
-      button(L("Compare the two voices", "日本語と英語で聞き比べる"), guarded(async () => {
+      : h("p.lead", {}, "Say our name aloud. You just said ", ja("だいすき"), ", Japanese for “I love it.” No alphabet, no grammar: just English words you already know."),
+    h("div.row", {}, firstLeft && h("a.btn.primary.large", { href: "#/practice/" + firstLeft.id }, n ? L("Carry on", "続きから") : L("Say my first phrase", "最初のひと言を言ってみる")),
+      button(L("Hear “Dice Ski”", "「Dice Ski」を聞く"), guarded(async () => {
         if (!(await sp.speak("大好き", { voiceURI: voicePref("ja-JP") }))) return;
         await new Promise((ok) => setTimeout(ok, 350));
         await sayEnglish([{ text: "Dice" }, { text: "Ski" }]);
-      })))),
+      }), ".large"))),
+  trip.length ? h("section.trip", {}, h("h2", {}, L("Your first day in Japan, in 10 phrases", "日本での最初の1日を、10のひと言で")),
+    h("p", {}, L("Find what you want to say. Read the big words aloud. That's the Japanese.", "言いたいことを選び、大きな英単語を声に出して読むだけ。それが日本語です。")),
+    n > 0 && h("p.note", {}, L(`You've said ${n} of ${trip.length} aloud.`, `${trip.length}文のうち${n}文を声に出しました。`), " ", h("a", { href: "#/finish" }, L("See your list", "まとめを見る"))),
+    travel.scenes.map((s) => h("div.scene", {}, h("h3", {}, say2(s.name)), h("ul.phrases.say", {}, trip.filter((e) => s.items.includes(travelInfo(e))).map(row))))) : null,
   h("section.why", {}, h("h2", {}, L("Why not just read “daisuki”?", "ローマ字の「daisuki」ではいけないの？")),
     h("p", {}, L("Because English readers say it their own way. We had 8 computer-generated American voices read both spellings to Japanese speech recognition.", "英語の読み方では、別の音になってしまうからです。アメリカ英語の合成音声8人分に両方のつづりを読ませ、日本語の音声認識に聞かせました。")),
     h("div.versus", {}, h("div", {}, h("b", { lang: "en", translate: "no" }, "daisuki"), h("p", {}, L("Heard as ", "聞こえ方："), ja("手席・杉・リスキー")), h("strong", {}, L("0 of 8 right", "正解 8人中0人"))),
       h("div.on", {}, h("b", { lang: "en", translate: "no" }, "Dice Ski"), h("p", {}, L("Heard as ", "聞こえ方："), ja("大好き")), h("strong", {}, L("8 of 8 right", "正解 8人中8人")))),
     h("p.note", {}, L("A second recogniser: 2 of 8 for daisuki, 8 of 8 for Dice Ski. Software only, not yet tested with people.", "別の音声認識では、daisukiが8人中2人、Dice Skiが8人中8人。ソフトだけの測定で、人ではまだ試していません。"))),
-  h("section", {}, h("h2", {}, L("Phrases", "フレーズ")), h("ul.phrases", {}, list.map((e) => h("li", {}, h("a", { href: "#/practice/" + e.id }, guideView(e.parts, { tag: "span" }), h("span.jp", { lang: "ja" }, e.japanese, lang === "ja" && e.kana !== e.japanese && h("small", {}, e.kana)), h("span.means", { lang: "en" }, e.englishMeaning)))))),
+  h("details.more", {}, h("summary", {}, L(`${others.length} more words to play with`, `ほかの${others.length}の言葉で遊ぶ`)), h("ul.phrases.say", {}, others.map(row))),
   evidence()];
+}
+
+/** 10文を終えたあとのまとめ */
+async function viewFinish() {
+  const trip = travelLessons(), done = await spoken(), n = trip.filter((e) => done.has(e.id)).length, left = trip.find((e) => !done.has(e.id));
+  return [h("section.form", {}, h("h1", {}, !left ? L(`You've said ${n} things in Japanese.`, `日本語を${n}個、声に出しました。`) : L(`${n} of ${trip.length} said aloud`, `${trip.length}文のうち${n}文を声に出しました`)),
+    h("p", {}, !left ? L("And you never had to read a single Japanese letter. Come back to this list on the trip.", "日本語の文字は、一つも読んでいません。旅先で、この一覧を開いてください。") : L("Say each one into the microphone once, and it's marked here.", "マイクに向かって一度言うと、ここに印が付きます。")),
+    left && h("div.row", {}, h("a.btn.primary.large", { href: "#/practice/" + left.id }, L("Say the next one", "次を言ってみる")))),
+  h("ul.phrases.say", {}, trip.map((e) => h("li", {}, h("a", { href: "#/practice/" + e.id }, h("span.means", { lang: "en" }, e.englishMeaning, done.has(e.id) && h("i.said", {}, L("said", "言えた"))), guideView(e.parts, { tag: "span" }), h("span.jp", { lang: "ja" }, e.japanese)), button("▶", () => playBoth(e), ".hear", { "aria-label": L("Hear it: ", "聞く：") + e.englishMeaning })))),
+  h("section.next", {}, h("h2", {}, L("What we're making next", "次に作っているもの")), h("p", {}, L("The full travel set, for the moments these 10 don't cover:", "この10文では足りない場面のための、旅行セットです。")), h("ul", {}, travel.next.map((x) => h("li", {}, say2(x)))),
+    h("p", {}, L("We only want to include phrases that Japanese listeners really understand. ", "日本人に本当に通じる文だけを入れたいと考えています。"), h("a", { href: "#/test" }, L("Lend us your voice for 3 minutes", "3分だけ、声を貸してください"))))];
 }
 
 /* ---------- 練習 ---------- */
@@ -172,7 +206,8 @@ const SHOW = () => [["japanese", L("Japanese", "日本語")], ["kana", L("Hiraga
 const showPref = () => ({ japanese: true, kana: false, romaji: false, guide: true, english: true, chinese: false, ...prefs.get("show", {}) });
 
 async function viewPractice(id) {
-  const list = lessons(), e = entries.find((x) => x.id === id) || list[0];
+  const e = entries.find((x) => x.id === id) || travelLessons()[0] || lessons()[0], info = e && travelInfo(e);
+  const trip = travelLessons(), list = info ? trip : lessons().filter((x) => !trip.includes(x));
   if (!e) return [h("p", {}, L("There is nothing to practise yet. Make a phrase first.", "練習できるフレーズがまだありません。まず1つ作ってください。")), h("a.btn.primary", { href: "#/create" }, L("Create a phrase", "フレーズを作る"))];
   const at = list.findIndex((x) => x.id === e.id), audio = await store.getAudio(e.id);
   let stage = 1, pitch = prefs.get("pitch", false), mine = null, recording = null, loop = 0, frame = 0, slow = false;
@@ -261,10 +296,17 @@ async function viewPractice(id) {
       h("div.lines", {}, on.japanese && ja(e.japanese, "p"), on.kana && h("p.kana", { lang: "ja" }, e.kana), on.romaji && h("p.romaji", { lang: "ja-Latn" }, e.romaji),
         on.guide && guideView(e.parts, { big: true, pitch: pitch ? pitchOf(e) : null }), pitch && on.guide && h("p.note", {}, pitchOf(e) ? L("Higher words: raise your voice a little. Lower words: let it drop. ↘ falls inside the word.", "上の語は声を少し高く、下の語は低く。↘ は語の途中で下げます。") : L("No pitch pattern for this phrase yet.", "このフレーズの高低は、まだ登録されていません。")), on.english && e.englishMeaning && h("p.meaning", { lang: "en" }, e.englishMeaning), on.chinese && e.chineseMeaning && h("p.meaning", { lang: "zh-Hant" }, e.chineseMeaning),
         stage >= 4 && h("p.meaning", {}, stage === 4 ? L("Listen, then say it.", "聞いてから、言ってみましょう。") : L("Say it from memory, then listen.", "思い出して言ってから、聞いて確かめましょう。"))),
-      h("p.note", {}, status));
+      info ? "" : h("p.note", {}, status));
+    proof.textContent = status;
   }
+  const proof = h("p.note");
   draw();
-  const nav = (d) => list.length > 1 && h("a.btn", { href: "#/practice/" + list[(at + d + list.length) % list.length].id }, d < 0 ? L("Previous", "前へ") : L("Next", "次へ"));
+  const scene = info && h("section.use", {},
+    h("p", {}, h("b", {}, L("When: ", "こんなとき：")), say2(info.when)), h("p", {}, h("b", {}, L("Tip: ", "コツ：")), say2(info.tip)),
+    info.hear.length ? h("div", {}, h("b", {}, L("You may hear", "こう返ってくるかも")), h("ul", {}, info.hear.map((r) => h("li", {}, button("▶", guarded(() => sp.speak(r.ja, { voiceURI: voicePref("ja-JP"), rate: slow ? 0.6 : 0.9 })), ".hear", { "aria-label": L("Hear it: ", "聞く：") + r.en }), h("span", {}, h("span", { lang: "en" }, r.en), " ", ja(r.ja, "small"), r.do && h("small", {}, say2(r.do))))))) : null,
+    button(L("Show it on my phone instead", "言わずに、画面を見せる"), () => showCard(e)));
+  const last = info && at === list.length - 1;
+  const nav = (d) => d > 0 && last ? h("a.btn.primary", { href: "#/finish" }, L("Finish", "まとめへ")) : list.length > 1 && h("a.btn" + (d > 0 ? ".primary" : ""), { href: "#/practice/" + list[(at + d + list.length) % list.length].id }, d < 0 ? L("Previous", "前へ") : L("Next", "次へ"));
   const boxes = h("div.checks", {}, SHOW().map(([k, t]) => h("label", {}, h("input", { type: "checkbox", checked: showPref()[k], onchange: (ev) => { prefs.set("show", { ...showPref(), [k]: ev.target.checked }); draw(); } }), t)));
   leave = () => { loop = 0; quiet(); recording?.stop(); sp.stopAudio(); };
   return [h("div.top", {}, h("a", { href: "#/" }, L("All phrases", "フレーズ一覧")), at >= 0 && h("span", {}, `${at + 1} / ${list.length}`), document.fullscreenEnabled && button(L("Full screen", "全画面"), () => card.requestFullscreen().catch(() => {}), ".plain")),
@@ -277,7 +319,9 @@ async function viewPractice(id) {
     audio && h("p.note.center", {}, L("The Japanese voice is a person's recording.", "日本語の声は、人の声の録音です。")),
     h("div.play.two", {}, button(L("Your turn", "自分の番"), turn, ".large.turn"), button(L("Check my Japanese", "通じるか試す"), check, ".large", { id: "check" })),
     after,
+    scene,
     h("div.row.spread", {}, nav(-1), nav(1)),
+    info && h("details", {}, h("summary", {}, L("How well does this one work?", "この読み方は、どのくらい通じる？")), proof),
     h("label.agree", {}, h("input", { type: "checkbox", checked: pitch, onchange: (ev) => { pitch = ev.target.checked; prefs.set("pitch", pitch); draw(); } }), L("Show when to raise and lower your voice", "声の高低の目印を出す")),
     h("details", {}, h("summary", {}, L("Hide the help, step by step", "少しずつ隠して覚える")), segmented(L("Show", "表示"), STAGES(), 1, (v) => { stage = v; draw(); }), h("p.note", {}, L("Choose what appears at the first step:", "最初の段階で表示するもの：")), boxes)];
 }
@@ -568,11 +612,13 @@ async function viewSettings() {
   const total = h("b");
   const sum = () => { total.textContent = Object.values(weights()).reduce((a, b) => a + b, 0); };
   sum();
+  const toolBox = h("input", { type: "checkbox", checked: toolsOn(), onchange: (ev) => { prefs.set("tools", ev.target.checked); document.querySelectorAll("nav a.tool").forEach((a) => { a.hidden = !ev.target.checked; }); } });
   const yes = L("Available", "使えます"), no = L("Not in this browser", "このブラウザでは使えません");
   return [h("h1", {}, L("Settings and about", "設定と説明")),
     h("section", {}, h("h2", {}, L("Voices", "声")), voicesBox),
     h("section", {}, h("h2", {}, L("Your practice", "練習の記録")), h("p", {}, L(`Recorded: ${attempts.filter((a) => a.type === "record").length}. Checked with speech recognition: ${checks.length}.`, `録音した回数：${attempts.filter((a) => a.type === "record").length}回。音声認識で試した回数：${checks.length}回。`), checks.length ? L(` Average match: ${percent(1 - checks.reduce((a, c) => a + Math.min(1, c.mer), 0) / checks.length)}.`, `音の一致の平均：${percent(1 - checks.reduce((a, c) => a + Math.min(1, c.mer), 0) / checks.length)}。`) : "")),
     h("section", {}, h("h2", {}, L("This browser", "このブラウザで使えること")), h("dl", {}, h("dt", {}, L("Read aloud", "読み上げ")), h("dd", {}, sp.canSpeak ? yes : no), h("dt", {}, L("Speech recognition", "音声認識")), h("dd", {}, sp.canRecognize ? yes : no), h("dt", {}, L("Recording", "録音")), h("dd", {}, sp.canRecord ? yes : no), h("dt", {}, L("Built-in translation", "内蔵翻訳")), h("dd", {}, "Translator" in window ? yes : no))),
+    h("section", {}, h("h2", {}, L("For people who make phrases", "教材を作る人へ")), h("label.agree", {}, toolBox, L("Show Create and Dictionary in the menu", "メニューに「作る」と「辞書」を出す"))),
     h("section", {}, h("h2", {}, L("Score weights", "採点の配点")), h("div.cols.three", {}, SCORE_ITEMS.map((k) => field(ITEM()[k], h("input", { type: "number", min: 0, max: 100, value: weights()[k], onchange: (ev) => { prefs.set("weights", { ...weights(), [k]: Math.max(0, Math.min(100, Number(ev.target.value) || 0)) }); sum(); } })))), h("p.note", {}, L("Total: ", "合計："), total)),
     h("section", {}, h("h2", {}, L("Test it with people", "人で確かめる")), h("p", {}, L("Record a first reading by an English speaker, and have a Japanese speaker write what they hear.", "英語話者の初見の音読を録音し、日本語話者に聞き取ってもらいます。")), h("div.row", {}, h("a.btn", { href: "#/test" }, L("Open the test", "検証ページを開く")))),
     h("section", {}, h("h2", {}, L("Where your data goes", "データの行き先")), h("ul", {}, [
@@ -596,21 +642,24 @@ async function viewTest() {
 
 /* ---------- 画面の切り替え ---------- */
 let leave = null, turnNo = 0;
+/** 教材を作る道具は、学ぶ人の邪魔にならないように隠しておく。日本語表示では初めから出す */
+const toolsOn = () => prefs.get("tools", lang === "ja");
 async function route() {
   leave?.(); leave = null; sp.stopAudio();
   const my = ++turnNo, [, name = "", id] = location.hash.split("/");
-  const view = { "": viewHome, practice: viewPractice, create: viewCreate, dictionary: viewDictionary, settings: viewSettings, test: viewTest }[name] || viewHome;
+  const view = { "": viewHome, practice: viewPractice, create: viewCreate, dictionary: viewDictionary, settings: viewSettings, test: viewTest, finish: viewFinish }[name] || viewHome;
   const nodes = await view(id && decodeURIComponent(id));
   if (my !== turnNo) return;
   const main = $("#main");
   main.className = "v-" + (name || "home");
   main.replaceChildren(...nodes.filter(Boolean));
-  document.querySelectorAll("nav a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#/" + (name === "practice" ? "" : name)));
+  document.querySelectorAll("nav a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#/" + (["practice", "finish", "test"].includes(name) ? "" : name)));
+  document.querySelectorAll("nav a.tool").forEach((a) => { a.hidden = !toolsOn(); });
   window.scrollTo(0, 0);
 }
 function shell() {
   document.documentElement.lang = lang;
-  const names = { "#/": L("Phrases", "フレーズ"), "#/create": L("Create", "作る"), "#/dictionary": L("Dictionary", "辞書"), "#/settings": L("Settings", "設定") };
+  const names = { "#/": L("Phrases", "フレーズ"), "#/create": L("Create", "作る"), "#/dictionary": L("Dictionary", "辞書"), "#/settings": L("About", "設定と説明") };
   document.querySelectorAll("nav a").forEach((a) => { a.textContent = names[a.getAttribute("href")]; });
   $("#lang").textContent = lang === "ja" ? "English" : "日本語";
   $("#lang").lang = lang === "ja" ? "en" : "ja";

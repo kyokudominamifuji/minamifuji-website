@@ -31,3 +31,25 @@ test("ほかのツールの保存データに触らない", () => {
 test("APIキーや有料の翻訳APIを使っていない", () => {
   for (const f of FILES) assert.ok(!/(api[_-]?key|\/subtitles\/api\/|sk-[a-z0-9]{10})/i.test(text(f)), f);
 });
+test("旅の10文：すべて教材にあり、使い方が日英でそろっている", () => {
+  const j = (f) => JSON.parse(text("assets/dice-ski/" + f)), travel = j("travel.json"), starter = j("starter.json");
+  const items = travel.scenes.flatMap((s) => s.items);
+  assert.equal(items.length, 10);
+  assert.equal(new Set(items.map((i) => i.id)).size, 10);
+  const both = (o) => assert.ok(o.en && o.ja, JSON.stringify(o));
+  for (const i of items) {
+    const e = starter.entries.find((x) => x.id === i.id);
+    assert.ok(e, i.id);
+    assert.ok(e.spans.length === e.parts.length && e.accentPattern && e.scoreItems.recognition != null, i.id);
+    both(i.when); both(i.tip);
+    for (const h of i.hear) { both(h); if (h.do) both(h.do); }
+  }
+  travel.scenes.forEach((s) => both(s.name));
+  travel.next.forEach(both);
+  // 通じることや合格を、確かめていないのに約束しない。値段や発売日も、決まるまで書かない
+  assert.ok(!/guarantee|will understand you|100%|\$\d|USD/i.test(text("assets/dice-ski/travel.json") + text("assets/dice-ski/app.js")));
+});
+test("画面のプログラムに文法の誤りがない", async () => {
+  const { execFileSync } = await import("node:child_process");
+  for (const f of FILES.filter((x) => x.endsWith(".js"))) execFileSync(process.execPath, ["--input-type=module", "--check"], { input: text(f), stdio: ["pipe", "ignore", "pipe"] });
+});

@@ -196,6 +196,8 @@ def main():
     ap.add_argument("--patience", type=int, default=10, help="これだけ改善がなければ終わる")
     ap.add_argument("--target", type=float, default=95, help="この点に届いたら終わる")
     ap.add_argument("--level", type=int, default=2)
+    ap.add_argument("--pick", choices=["total", "heard"], default="total", help="heard：合計点の上位から、2つの音声認識にいちばん正しく聞き取られたものを選ぶ（実用フレーズ向け）")
+    ap.add_argument("--finalists", type=int, default=14, help="--pick heard で比べる上位の数")
     ap.add_argument("--only", help="フレーズIDをカンマ区切りで指定")
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--cache", default="dice-ski-cache.jsonl")
@@ -203,6 +205,8 @@ def main():
     a = ap.parse_args()
     if a.mode == "kodan" and not a.reference:
         sys.exit("講談モードには、講談師の録音が必要です（--reference）")
+    if a.pick == "heard" and not a.whisper:
+        sys.exit("--pick heard には --whisper が必要です")
     ear = Ear(a)
     plan = json.loads(subprocess.check_output(["node", str(ROOT / "tools/dice-ski/candidates.mjs"), str(a.pool), str(a.level)]))
     result, t0, hold = [], time.time(), a.holdout.split(",")
@@ -232,14 +236,21 @@ def main():
                     x["heard"] = kana(x["text"])
                     x["mer"] = round(mer(p["reading"], x["heard"]), 4)
             return r
-        top = [final(d, i == 0) for i, d in enumerate(ranked[:5])]
+        if a.pick == "heard":
+            # 旅先でまず大切なのは通じること。選定用の話者だけを使い、2つの認識の平均で並べ直す（同点なら合計点の順）
+            def heard(d):
+                v = a.speakers.split(",")
+                second = [1 - mer(p["reading"], kana(ear.hear("whisper-small", x, d["c"]["spoken"]))) for x in v]
+                return (mean(d["rows"], "recognition") + float(np.mean(second))) / 2
+            ranked = sorted(ranked[:a.finalists], key=lambda d: (-round(heard(d), 3), -d["fit"]))
+        top = [final(d, a.pick == "heard" or i == 0) for i, d in enumerate(ranked[:5])]
         first = p["candidates"][0]["guide"]
         fd = next((d for d in ranked if d["c"]["guide"] == first), None)
         romaji = final({"c": {"guide": p["romaji"], "spoken": p["romaji"], "phoneme": None, "readability": None}, "rows": ear.test(p, p["romaji"], a.speakers.split(",")), "fit": 0}, True)
         result.append({"id": p["id"], "japanese": p["japanese"], "reading": p["reading"], "moras": p["moras"], "accentPattern": p.get("accent") or pattern, "accentSource": "supervisor" if p.get("accent") else "Open JTalk (automatic)",
                        "rounds": len(history) - 1, "tested": history[-1]["tested"], "stopped": reason, "history": history, "top": top, "dictionaryFirst": fd and final(fd, True), "romaji": romaji})
         pathlib.Path(a.out).write_text(json.dumps({"date": time.strftime("%Y-%m-%d"), "mode": a.mode, "lexicon": plan["lexicon"], "accent": plan["accent"], "weights": WEIGHTS,
-            "settings": {k: getattr(a, k) for k in ("pool", "floor", "first", "rounds", "batch", "patience", "target", "level")},
+            "settings": {k: getattr(a, k) for k in ("pick", "finalists", "pool", "floor", "first", "rounds", "batch", "patience", "target", "level")},
             "voices": {"model": "vits-piper-en_US-libritts_r-medium", "selection": a.speakers.split(","), "holdout": hold},
             "reference": "performer recording" if a.mode == "kodan" else "accent dictionary (Open JTalk) with timing from its synthetic voice",
             "recognizers": ["sherpa-onnx-zipformer-ja-reazonspeech-2024-08-01"] + (["sherpa-onnx-whisper-small (int8)"] if a.whisper else []),

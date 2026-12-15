@@ -1,0 +1,26 @@
+{
+ "scenes": [
+  {"name": {"en": "In a shop", "ja": "お店で"}, "items": [
+   {"id": "jp-000014", "when": {"en": "You need staff, or you want to get past someone.", "ja": "店員を呼ぶとき、人の前を通るとき。"}, "tip": {"en": "Raise one hand a little. It also works as “sorry”.", "ja": "片手を少し上げて。軽い「ごめんなさい」にもなります。"}, "hear": [{"ja": "はい", "en": "Yes?"}]},
+   {"id": "jp-000023", "when": {"en": "You've found what you want to buy or eat.", "ja": "買いたい物、食べたい物が決まったとき。"}, "tip": {"en": "Point at the thing or the menu while you say it.", "ja": "品物やメニューを指差しながら。"}, "hear": [{"ja": "おひとつですか？", "en": "Just one?", "do": {"en": "Hold up fingers for how many.", "ja": "指で数を見せる。"}}]},
+   {"id": "jp-000022", "when": {"en": "There's no price tag, or you can't read it.", "ja": "値札がないとき、読めないとき。"}, "tip": {"en": "Numbers are fast in Japanese. Offer your phone's calculator so they can type the price.", "ja": "数字は早口です。スマホの電卓を出して、打ってもらいましょう。"}, "hear": [{"ja": "千円です", "en": "It's 1,000 yen."}]},
+   {"id": "jp-000015", "when": {"en": "You hand over your card, your basket or your order.", "ja": "カードやかごを渡すとき、注文を終えるとき。"}, "tip": {"en": "Give or point, then say it. It turns almost any gesture into a polite request.", "ja": "渡すか指差してから言います。身ぶりがていねいなお願いになります。"}, "hear": [{"ja": "かしこまりました", "en": "Certainly."}, {"ja": "少々お待ちください", "en": "One moment, please."}]},
+   {"id": "jp-000021", "when": {"en": "You're offered a bag, a receipt or more food, and you don't want it.", "ja": "袋やレシート、おかわりを断るとき。"}, "tip": {"en": "Wave your hand gently from side to side, so it's clear you mean “no, thanks”.", "ja": "手を軽く横に振ると、「いりません」だと伝わります。"}, "hear": [{"ja": "袋はご利用ですか？", "en": "Would you like a bag?", "do": {"en": "This is when you say it.", "ja": "こう聞かれたら言います。"}}]}
+  ]},
+  {"name": {"en": "At the table", "ja": "食事で"}, "items": [
+   {"id": "jp-000016", "when": {"en": "The first bite is good. Tell the person who made it.", "ja": "ひと口目がおいしかったとき。作った人に。"}, "tip": {"en": "Say it with a smile. At a small counter, the chef will hear you.", "ja": "笑顔で。カウンターなら、料理人に届きます。"}, "hear": [{"ja": "ありがとうございます", "en": "Thank you very much."}]},
+   {"id": "jp-000012", "when": {"en": "Someone helps you, serves you or holds a door.", "ja": "助けてもらったとき、料理が来たとき。"}, "tip": {"en": "This is the friendly form. A small nod makes it polite.", "ja": "親しみのある言い方です。軽く会釈すると、ていねいになります。"}, "hear": [{"ja": "どういたしまして", "en": "You're welcome."}]}
+  ]},
+  {"name": {"en": "When you're lost for words", "ja": "言葉に困ったら"}, "items": [
+   {"id": "jp-000024", "when": {"en": "Someone answers in fast Japanese.", "ja": "早口の日本語で返されたとき。"}, "tip": {"en": "Most people will switch to gestures, pictures or simple English.", "ja": "身ぶりや絵、やさしい英語に切りかえてくれることが多いです。"}, "hear": []},
+   {"id": "jp-000025", "when": {"en": "You almost caught it and want to hear it again.", "ja": "もう一度聞きたいとき。"}, "tip": {"en": "Hold up one finger. You can also hand over your phone with a translation app open.", "ja": "指を1本立てて。翻訳アプリを開いて渡すのも手です。"}, "hear": []},
+   {"id": "jp-000002", "when": {"en": "Someone asks you a question and the answer is yes.", "ja": "聞かれたことに「はい」と答えるとき。"}, "tip": {"en": "Nod once as you say it.", "ja": "一度うなずきながら。"}, "hear": []}
+  ]}
+ ],
+ "next": [
+  {"en": "Ordering: without wasabi, one more, the bill", "ja": "注文：わさびなしで、おかわり、お会計"},
+  {"en": "Getting around: toilets, stations, taxis", "ja": "移動：トイレ、駅、タクシー"},
+  {"en": "Shopping: cards, tax-free, other sizes", "ja": "買い物：カード、免税、サイズ違い"},
+  {"en": "Cards to show for allergies and emergencies, where sound alone isn't safe", "ja": "アレルギーや緊急のときに見せるカード（音だけでは危ないもの）"}
+ ]
+}

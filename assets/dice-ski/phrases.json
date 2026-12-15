@@ -18,5 +18,10 @@
   {"id": "jp-000017", "japanese": "日本が好きです", "kana": "にほんがすきです", "reading": "にほんがすきです", "romaji": "Nihon ga suki desu", "englishMeaning": "I like Japan", "chineseMeaning": "我喜歡日本"},
   {"id": "jp-000018", "japanese": "私の名前は南不二です", "kana": "わたしのなまえはみなみふじです", "reading": "わたしのなまえわみなみふじです", "romaji": "watashi no namae wa Minamifuji desu", "englishMeaning": "My name is Minamifuji", "chineseMeaning": "我的名字是南不二"},
   {"id": "jp-000019", "japanese": "時は天正十年", "kana": "ときはてんしょうじゅうねん", "reading": "ときわてんしょーじゅーねん", "romaji": "toki wa Tenshō jūnen", "englishMeaning": "The year is Tenshō 10 (1582)", "chineseMeaning": "時為天正十年"},
-  {"id": "jp-000020", "japanese": "徳川家康", "kana": "とくがわいえやす", "reading": "とくがわいえやす", "romaji": "Tokugawa Ieyasu", "englishMeaning": "Tokugawa Ieyasu", "chineseMeaning": "德川家康"}
+  {"id": "jp-000020", "japanese": "徳川家康", "kana": "とくがわいえやす", "reading": "とくがわいえやす", "romaji": "Tokugawa Ieyasu", "englishMeaning": "Tokugawa Ieyasu", "chineseMeaning": "德川家康"},
+  {"id": "jp-000021", "japanese": "大丈夫です", "kana": "だいじょうぶです", "reading": "だいじょーぶです", "romaji": "daijōbu desu", "englishMeaning": "I'm fine, thanks", "chineseMeaning": "不用了，謝謝"},
+  {"id": "jp-000022", "japanese": "いくらですか", "kana": "いくらですか", "reading": "いくらですか", "romaji": "ikura desu ka", "englishMeaning": "How much is it?", "chineseMeaning": "多少錢？"},
+  {"id": "jp-000023", "japanese": "これください", "kana": "これください", "reading": "これください", "romaji": "kore kudasai", "englishMeaning": "This one, please", "chineseMeaning": "請給我這個"},
+  {"id": "jp-000024", "japanese": "わかりません", "kana": "わかりません", "reading": "わかりません", "romaji": "wakarimasen", "englishMeaning": "I don't understand", "chineseMeaning": "我不懂"},
+  {"id": "jp-000025", "japanese": "もう一度お願いします", "kana": "もういちどおねがいします", "reading": "もーいちどおねがいします", "romaji": "mō ichido onegaishimasu", "englishMeaning": "One more time, please", "chineseMeaning": "請再說一次"}
 ]
