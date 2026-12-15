@@ -1,0 +1,22 @@
+[
+  {"id": "jp-000001", "japanese": "愛", "kana": "あい", "reading": "あい", "englishMeaning": "Love", "chineseMeaning": "愛"},
+  {"id": "jp-000002", "japanese": "はい", "kana": "はい", "reading": "はい", "englishMeaning": "Yes", "chineseMeaning": "是"},
+  {"id": "jp-000003", "japanese": "君", "kana": "きみ", "reading": "きみ", "englishMeaning": "You (casual)", "chineseMeaning": "你"},
+  {"id": "jp-000004", "japanese": "寿司", "kana": "すし", "reading": "すし", "englishMeaning": "Sushi", "chineseMeaning": "壽司"},
+  {"id": "jp-000005", "japanese": "猫", "kana": "ねこ", "reading": "ねこ", "englishMeaning": "Cat", "chineseMeaning": "貓"},
+  {"id": "jp-000006", "japanese": "駅", "kana": "えき", "reading": "えき", "englishMeaning": "Train station", "chineseMeaning": "車站"},
+  {"id": "jp-000007", "japanese": "雨", "kana": "あめ", "reading": "あめ", "englishMeaning": "Rain", "chineseMeaning": "雨"},
+  {"id": "jp-000008", "japanese": "お寺", "kana": "おてら", "reading": "おてら", "englishMeaning": "Temple", "chineseMeaning": "寺廟"},
+  {"id": "jp-000009", "japanese": "神社", "kana": "じんじゃ", "reading": "じんじゃ", "englishMeaning": "Shrine", "chineseMeaning": "神社"},
+  {"id": "jp-000010", "japanese": "おはよう", "kana": "おはよう", "reading": "おはよー", "englishMeaning": "Good morning", "chineseMeaning": "早安"},
+  {"id": "jp-000011", "japanese": "こんにちは", "kana": "こんにちは", "reading": "こんにちわ", "englishMeaning": "Hello", "chineseMeaning": "你好"},
+  {"id": "jp-000012", "japanese": "ありがとう", "kana": "ありがとう", "reading": "ありがとー", "englishMeaning": "Thank you", "chineseMeaning": "謝謝"},
+  {"id": "jp-000013", "japanese": "さようなら", "kana": "さようなら", "reading": "さよーなら", "englishMeaning": "Goodbye", "chineseMeaning": "再見"},
+  {"id": "jp-000014", "japanese": "すみません", "kana": "すみません", "reading": "すみません", "englishMeaning": "Excuse me / I'm sorry", "chineseMeaning": "不好意思"},
+  {"id": "jp-000015", "japanese": "お願いします", "kana": "おねがいします", "reading": "おねがいします", "englishMeaning": "Please", "chineseMeaning": "拜託了"},
+  {"id": "jp-000016", "japanese": "おいしいです", "kana": "おいしいです", "reading": "おいしーです", "englishMeaning": "It's delicious", "chineseMeaning": "很好吃"},
+  {"id": "jp-000017", "japanese": "日本が好きです", "kana": "にほんがすきです", "reading": "にほんがすきです", "englishMeaning": "I like Japan", "chineseMeaning": "我喜歡日本"},
+  {"id": "jp-000018", "japanese": "私の名前は南不二です", "kana": "わたしのなまえはみなみふじです", "reading": "わたしのなまえわみなみふじです", "englishMeaning": "My name is Minamifuji", "chineseMeaning": "我的名字是南不二"},
+  {"id": "jp-000019", "japanese": "時は天正十年", "kana": "ときはてんしょうじゅうねん", "reading": "ときわてんしょーじゅーねん", "englishMeaning": "The year is Tenshō 10 (1582)", "chineseMeaning": "時為天正十年"},
+  {"id": "jp-000020", "japanese": "徳川家康", "kana": "とくがわいえやす", "reading": "とくがわいえやす", "englishMeaning": "Tokugawa Ieyasu", "chineseMeaning": "德川家康"}
+]

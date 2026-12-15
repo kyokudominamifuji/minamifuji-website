@@ -1,0 +1,58 @@
+// 端末内の保存（IndexedDB）。データベース名は "eye-tie"。
+// 授業字幕（classSubs.*）や講談字幕（kodanSubs.*）の localStorage には触らない。
+const DB = "eye-tie", VERSION = 1;
+let opening;
+const wrap = (req) => new Promise((ok, ng) => { req.onsuccess = () => ok(req.result); req.onerror = () => ng(req.error); });
+function open() {
+  return (opening ||= new Promise((ok, ng) => {
+    const req = indexedDB.open(DB, VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      db.createObjectStore("entries", { keyPath: "id" });
+      db.createObjectStore("attempts", { keyPath: "id", autoIncrement: true }).createIndex("entry", "entryId");
+      db.createObjectStore("audio", { keyPath: "entryId" });
+    };
+    req.onsuccess = () => ok(req.result);
+    req.onerror = () => { opening = null; ng(req.error); };
+  }));
+}
+async function tx(store, mode, fn) {
+  const db = await open();
+  return new Promise((ok, ng) => {
+    const t = db.transaction(store, mode);
+    let out;
+    Promise.resolve(fn(t.objectStore(store))).then((v) => { out = v; }, ng);
+    t.oncomplete = () => ok(out);
+    t.onerror = t.onabort = () => ng(t.error);
+  });
+}
+export const allEntries = () => tx("entries", "readonly", (s) => wrap(s.getAll()));
+export const getEntry = (id) => tx("entries", "readonly", (s) => wrap(s.get(id)));
+/** 保存するたびに版を1つ上げ、直前の内容を20版まで残す */
+export async function saveEntry(entry, { keepVersion = false } = {}) {
+  const before = await getEntry(entry.id);
+  const now = new Date().toISOString();
+  const next = { ...entry, createdAt: entry.createdAt || now, updatedAt: keepVersion ? entry.updatedAt || now : now };
+  if (!keepVersion) {
+    next.version = (before?.version || 0) + 1;
+    const { history = [], ...snapshot } = before || {};
+    next.history = before ? [...history, snapshot].slice(-20) : [];
+  }
+  await tx("entries", "readwrite", (s) => wrap(s.put(next)));
+  return next;
+}
+export async function deleteEntry(id) {
+  await tx("entries", "readwrite", (s) => wrap(s.delete(id)));
+  await tx("audio", "readwrite", (s) => wrap(s.delete(id)));
+}
+export const addAttempt = (a) => tx("attempts", "readwrite", (s) => wrap(s.add({ ...a, at: new Date().toISOString() })));
+export const allAttempts = () => tx("attempts", "readonly", (s) => wrap(s.getAll()));
+export const getAudio = (entryId) => tx("audio", "readonly", (s) => wrap(s.get(entryId)));
+export const saveAudio = (entryId, blob, name) => tx("audio", "readwrite", (s) => wrap(s.put({ entryId, blob, name, at: new Date().toISOString() })));
+export const deleteAudio = (entryId) => tx("audio", "readwrite", (s) => wrap(s.delete(entryId)));
+
+/** 軽い設定だけ localStorage に置く。使えない環境でも動くようにする */
+export const prefs = {
+  get(k, d) { try { const v = localStorage.getItem("eyeTie." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("eyeTie." + k, JSON.stringify(v)); } catch { /* 保存できなくても続ける */ } },
+};
