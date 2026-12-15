@@ -55,11 +55,12 @@ export function playBlob(blob, { rate = 1, onStart } = {}) {
 }
 
 /** 1回だけ聞き取る。{result: Promise<[{text, confidence}]>, stop()} */
-export function listen({ lang, alternatives = 5, onInterim } = {}) {
+export function listen({ lang, alternatives = 5, onInterim, onReady } = {}) {
   const r = new SR();
   Object.assign(r, { lang, maxAlternatives: alternatives, interimResults: true, continuous: false });
   const result = new Promise((ok, ng) => {
     let found = [];
+    r.onaudiostart = () => onReady?.(); // マイクの許可が出て、実際に聞き始めたとき
     r.onresult = (e) => {
       const res = e.results[e.results.length - 1];
       if (res.isFinal) found = [...res].map((a) => ({ text: a.transcript.trim(), confidence: a.confidence || null })).filter((a) => a.text);

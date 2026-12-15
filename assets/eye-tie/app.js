@@ -128,6 +128,7 @@ async function askSpeechNotice() {
   prefs.set("speechNotice", true);
   return true;
 }
+const MIC_WAIT = () => L("Getting the microphone ready. If your browser asks, choose Allow.", "マイクを準備しています。許可を求められたら「許可」を選んでください。");
 const noRecognition = () => L("This browser has no speech recognition. Open Eye-Tie in Chrome on a computer or Android phone to use this.", "このブラウザは音声認識に対応していません。パソコンかAndroidのChromeでEye-Tieを開くと使えます。");
 
 /* ---------- トップページ ---------- */
@@ -223,9 +224,9 @@ async function viewPractice(id) {
     const b = ev.currentTarget || $("#check");
     sp.stopAudio();
     b.disabled = true;
-    after.replaceChildren(h("p", {}, L("Listening. Read the words aloud.", "聞いています。声に出して読んでください。")));
+    after.replaceChildren(h("p", {}, MIC_WAIT()));
     let found;
-    try { found = await sp.listen({ lang: "ja-JP" }).result; } finally { b.disabled = false; after.replaceChildren(); }
+    try { found = await sp.listen({ lang: "ja-JP", onReady: () => after.replaceChildren(h("p", {}, L("Listening. Read the words aloud.", "聞いています。声に出して読んでください。"))) }).result; } finally { b.disabled = false; after.replaceChildren(); }
     if (!found.length) return after.replaceChildren(h("p", {}, L("Nothing was heard. Move closer to the microphone and try again.", "聞き取れませんでした。マイクに近づいて、もう一度お試しください。")));
     const heard = found[0].text;
     let kana = heard === e.japanese ? e.reading : isKana(heard) ? kanaOnly(heard) : null;
@@ -257,8 +258,9 @@ async function viewPractice(id) {
   leave = () => { loop = 0; quiet(); recording?.stop(); sp.stopAudio(); };
   return [h("div.top", {}, h("a", { href: "#/" }, L("All phrases", "フレーズ一覧")), at >= 0 && h("span", {}, `${at + 1} / ${list.length}`), document.fullscreenEnabled && button(L("Full screen", "全画面"), () => card.requestFullscreen().catch(() => {}), ".plain")),
     card,
-    h("div.play", {}, button(L("Listen", "聞く"), guarded(() => { loop = 0; return model(); }), ".primary.large"), button(L("Slow", "ゆっくり"), guarded(() => { loop = 0; return model(0.6); }), ".large"), button(L("Repeat 3 times", "3回くり返す"), repeat, ".large")),
-    h("p.note.center", {}, audio ? L("Model: a person's recording", "お手本：人の声の録音") : L("Model: your device's computer-generated voice", "お手本：この端末の合成音声")),
+    h("div.play", {}, button(L("Hear Japanese", "日本語を聞く"), guarded(() => { loop = 0; return model(); }), ".primary.large"), button(L("Slow", "ゆっくり"), guarded(() => { loop = 0; return model(0.6); }), ".large"), button(L("Repeat 3 times", "3回くり返す"), repeat, ".large")),
+    h("p.note.center", {}, audio ? L("Model: a person's recording", "お手本：人の声の録音") : L("Model: your device's computer-generated Japanese voice", "お手本：この端末の日本語の合成音声")),
+    h("div.row.middle", {}, button(L("Hear an English voice read the words", "英単語を英語の声で聞く"), guarded(() => { loop = 0; return sayEnglish(e.parts); }), ".plain")),
     h("div.play.two", {}, button(L("Your turn", "自分の番"), turn, ".large.turn"), button(L("Check my Japanese", "通じるか試す"), check, ".large", { id: "check" })),
     after,
     h("div.row.spread", {}, nav(-1), nav(1)),
@@ -345,9 +347,10 @@ function viewCreate() {
     if (!sp.canRecognize) return say(noRecognition());
     if (!(await askSpeechNotice())) return;
     b.disabled = true;
-    say(L(`Say “${work.japanese}” in Japanese. It is being heard as English.`, `「${work.japanese}」と日本語で言ってください。英語として聞き取ります。`));
+    say(MIC_WAIT());
+    const ready = () => say(L(`Say “${work.japanese}” in Japanese. It is being heard as English.`, `「${work.japanese}」と日本語で言ってください。英語として聞き取ります。`));
     try {
-      const found = await sp.listen({ lang: accent.value, alternatives: 10, onInterim: (t) => say("… " + t) }).result;
+      const found = await sp.listen({ lang: accent.value, alternatives: 10, onReady: ready, onInterim: (t) => say("… " + t) }).result;
       const list = found.map((f) => measured(f.text, "speech", eng)).filter(Boolean);
       add(list);
       say(found.length ? L("Heard as English: ", "英語として聞こえた言葉：") + found.map((f) => f.text).join(" / ") : L("No English words were heard. Try again, or use Find English words.", "英語としては聞き取れませんでした。もう一度試すか、「英単語をさがす」を使ってください。"));
@@ -358,8 +361,8 @@ function viewCreate() {
     if (!sp.canRecognize) return say(noRecognition());
     if (!(await askSpeechNotice())) return;
     const b = ev.currentTarget || ev.target;
-    b.disabled = true; say(L("Listening for Japanese…", "日本語を聞いています…"));
-    try { const f = await sp.listen({ lang: "ja-JP", onInterim: (t) => { inJa.value = t; } }).result; if (f[0]) { inJa.value = f[0].text; inKana.value = ""; say(""); } else say(L("Nothing was heard.", "聞き取れませんでした。")); } finally { b.disabled = false; }
+    b.disabled = true; say(MIC_WAIT());
+    try { const f = await sp.listen({ lang: "ja-JP", onReady: () => say(L("Listening for Japanese…", "日本語を聞いています…")), onInterim: (t) => { inJa.value = t; } }).result; if (f[0]) { inJa.value = f[0].text; inKana.value = ""; say(""); } else say(L("Nothing was heard.", "聞き取れませんでした。")); } finally { b.disabled = false; }
   });
   const meanings = guarded(async () => {
     sync();

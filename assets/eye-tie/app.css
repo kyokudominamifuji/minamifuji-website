@@ -42,6 +42,7 @@ button.primary:hover,.btn.primary:hover{background:var(--ink);border-color:var(-
 .danger{border-color:var(--rec);color:var(--rec)}
 .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .spread{justify-content:space-between}
+.middle{justify-content:center}
 
 /* 空耳ガイド：語と語を弧でつなぐ（切らずに読む印） */
 .guide{display:inline-flex;flex-wrap:wrap;align-items:baseline;font-weight:700;line-height:1.25;row-gap:.2em}
