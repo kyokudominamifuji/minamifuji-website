@@ -8,9 +8,9 @@
 import { approvedVideos, videoCard, videoJsonLd, VIDEO_STYLE, VIDEO_SCRIPT } from "./videos.js";
 import { NAME_NOTRANSLATE_SCRIPT } from "./name-notranslate.js";
 import { BOOKING_FORM_ATTRS } from "./booking-form.js";
+import EVENTS from "./events.json";
 
 const ORIGIN = "https://kyokudominamifuji.com";
-const EVENTS_URL = "https://raw.githubusercontent.com/kyokudominamifuji/minamifuji-website/main/src/events.json";
 const GA_MEASUREMENT_ID = "G-YECMYPV67K";
 
 // 例: { src: "/images/english-kodan/2026-11-21-fuji-to-ao.webp", alt_ja: "…", alt_en: "…", width: 1600, height: 1067 }
@@ -165,10 +165,7 @@ const T = {
 
 async function loadSubtitledEvents() {
   try {
-    const minute = Math.floor(Date.now() / 60000);
-    const res = await fetch(`${EVENTS_URL}?v=${minute}`, { headers: { "cache-control": "no-cache" } });
-    if (!res.ok) return [];
-    const events = await res.json();
+    const events = EVENTS;
     if (!Array.isArray(events)) return [];
     return events.filter(e => e && e.subtitles_en === true && e.date && e.status !== "hidden" && e.status !== "draft");
   } catch {

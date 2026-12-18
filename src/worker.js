@@ -1,7 +1,8 @@
 import site from "./index.js";
 import { BOOKING_FORM_ATTRS, bookingFormPlanAttrs } from "./booking-form.js";
+// 公演データはデプロイ時に同梱する（main へ push すると自動デプロイで反映）。
+import EVENTS from "./events.json";
 
-const EVENTS_URL = "https://raw.githubusercontent.com/kyokudominamifuji/minamifuji-website/main/src/events.json";
 
 function esc(value = "") {
   return String(value)
@@ -367,13 +368,7 @@ function eventJsonLd(e, lang = "ja") {
 
 async function eventsMarkup(lang = "ja") {
   try {
-    const minute = Math.floor(Date.now() / 60000);
-    const res = await fetch(`${EVENTS_URL}?v=${minute}`, {
-      headers: { "cache-control": "no-cache" }
-    });
-    if (!res.ok) return { upcoming: noUpcomingEventMarkup(true), past: "", jsonLd: "" };
-
-    const events = await res.json();
+    const events = EVENTS;
     if (!Array.isArray(events)) return { upcoming: noUpcomingEventMarkup(true), past: "", jsonLd: "" };
 
     const today = tokyoToday();
