@@ -203,6 +203,19 @@ python3 tools/dice-ski/optimize.py --mode kodan --reference recordings … --out
 - ページには値段・発売日・保証の言葉を書かない（決まるまで）
 - 「作る」「辞書」は学ぶ人の邪魔になるため、英語表示ではメニューから隠した（設定で出せる。日本語表示では初めから出る）
 
+## 有料版の鍵（Gumroad ライセンスキー、2026-12-18）
+
+- 値段（オーナー決定）：定価27ドル、発売記念は1月15日まで30%引きの19ドル。1月16日からは実際に27ドルで売る。ページやアプリには、販売開始まで値段を書かない
+- 有料の中身は `assets/dice-ski/pro/` に置く。`wrangler.jsonc` の `run_worker_first` で、ここへのアクセスは必ず Worker（`src/dice-ski-unlock.js`）を通る
+- 購入者は `/dice-ski/unlock/` でキーを入れる → Worker が Gumroad の `licenses/verify` に聞く → 有効なら署名付きの合鍵（HttpOnly Cookie）を渡す
+- 1つのキーで5台まで。返金・チャージバック・異議申し立てのキーは開かない。開けたあとも7日ごとに聞き直し、返金されていたら閉じる。Gumroad に届かないときは買った人を締め出さない
+- API：`GET /dice-ski/api/status`、`POST /dice-ski/api/unlock`（`{"key":"..."}`）、`POST /dice-ski/api/lock`（この端末の合鍵を消す）
+- **本人が Cloudflare に1回設定するもの**（設定するまでは「準備中」と返し、何も開かない）
+  - `GUMROAD_PRODUCT_ID`：Gumroad の商品ID（商品の編集画面、ライセンスキー欄）
+  - `DICE_SKI_SECRET`：合鍵の署名用。32文字以上のランダムな文字列を **Secret** として設定（`npx wrangler secret put DICE_SKI_SECRET` か Cloudflare の画面）
+- 確認用の `assets/dice-ski/pro/check.json` は、鍵のある人にだけ `{"ok": true}` が見える
+- アプリ本体（`app.js`）から有料の文を読み込む部分は、録音がそろってから足す
+
 ## 人による検証（`/dice-ski/#/test`）
 
 1. 英語話者が、日本語を聞かずに英単語を1回だけ読む（同意の確認つき、匿名番号、提示順はばらばら）。ローマ字と半分ずつの比較もできる
