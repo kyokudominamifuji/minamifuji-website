@@ -5,5 +5,10 @@
   "workers_dev": false,
   "ai": { "binding": "AI" },
   // 画像などの静的ファイルは assets/ から直接配信する（例: assets/images/... → /images/...）
-  "assets": { "directory": "./assets" }
+  // /dice-ski/pro/ は Dice Ski の有料版。必ず Worker を通し、ライセンスキーのない人には渡さない
+  "assets": {
+    "directory": "./assets",
+    "binding": "ASSETS",
+    "run_worker_first": ["/dice-ski/pro/*"]
+  }
 }
