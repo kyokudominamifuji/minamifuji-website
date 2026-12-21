@@ -34,6 +34,7 @@
 - `flyers/2026-11-01-futari-kai-front.png` / `-back.png` — 11/1 特別公演
 - `flyers/2026-11-21-fuji-to-ao-kodanseki.jpeg` — 第10回・第11回 富士と碧講談席
 - `flyers/2026-12-05-gannoji-kodankai.jpeg` — 第41回 願王寺講談会
+- `flyers/2026-12-27-immersive-kodan.jpeg` — イマーシブ講談 初公演
 - `flyers/2027-01-09-nagoya-kodankai.jpeg` — 新春 第53回 名古屋講談会
 - `flyers/2027-02-06-gannoji-kodankai.jpeg` — 第42回 願王寺講談会
 - `media/2026-04-meikan-cover.webp` — 『東西寄席演芸家名鑑3』の表紙（本人撮影・文字入れなし）
