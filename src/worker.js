@@ -83,7 +83,11 @@ function renderEvent(e) {
     : "";
 
   const detailLink = e.detail_url
-    ? `<a class="event-detail-link" href="${esc(e.detail_url)}" data-ja="${esc(e.detail_label_ja || "公演詳細を見る →")}" data-en="${esc(e.detail_label_en || "Event details →")}">${esc(e.detail_label_ja || "公演詳細を見る →")}</a>`
+    ? `<a class="event-detail-link" href="${esc(e.detail_url)}"${/^https?:/.test(e.detail_url) ? ' target="_blank" rel="noopener noreferrer"' : ""} data-ja="${esc(e.detail_label_ja || "公演詳細を見る →")}" data-en="${esc(e.detail_label_en || "Event details →")}">${esc(e.detail_label_ja || "公演詳細を見る →")}</a>`
+    : "";
+  // 任意のひとこと（note_ja / note_en）。\n で改行する
+  const note = e.note_ja
+    ? `<p class="event-note" data-ja="${esc(e.note_ja)}" data-en="${esc(e.note_en || e.note_ja)}">${esc(e.note_ja).replaceAll("\n", "<br>")}</p>`
     : "";
   const flyerSrc = e.flyer_url;
   const flyer = flyerSrc
@@ -104,6 +108,7 @@ function renderEvent(e) {
           ${e.subtitles_en ? `<a class="event-subtitles" href="/english-kodan" data-ja="英語字幕あり" data-en="English subtitles">英語字幕あり</a>` : ""}
           <h3 data-ja="${esc(e.title_ja)}" data-en="${esc(e.title_en || e.title_ja)}">${esc(e.title_ja)}</h3>
           <p class="tagline" data-ja="${esc(e.tagline_ja)}" data-en="${esc(e.tagline_en || e.tagline_ja)}">${esc(e.tagline_ja)}</p>
+          ${note}
           <div class="facts">
             <div class="fact"><small data-ja="会場" data-en="VENUE">会場</small><b data-ja="${esc(e.venue_ja)}" data-en="${esc(e.venue_en || e.venue_ja)}">${esc(e.venue_ja)}</b></div>
             <div class="fact"><small data-ja="時間" data-en="TIME">時間</small><b data-ja="${esc(e.time_ja)}" data-en="${esc(e.time_en || e.time_ja)}">${esc(e.time_ja)}</b></div>
@@ -507,6 +512,14 @@ export default {
     column-gap: 30px;
     align-items: start;
     min-width: 0;
+  }
+  .event[data-featured="true"] > div:nth-child(2):not(:has(.event-flyer-link)) {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .event-note {
+    margin: 0 0 20px;
+    font-size: .95rem;
+    line-height: 1.9;
   }
   .event[data-featured="true"] > div:nth-child(2) > :not(.event-flyer-link) {
     grid-column: 1;
