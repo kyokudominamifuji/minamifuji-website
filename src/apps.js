@@ -26,8 +26,8 @@ export const APPS = [
   },
   {
     mark: "礼", ja: "ありがとうシャワー", en: "Arigatō Shower",
-    body_ja: "名前を入れると、その名を何度も呼びながら、ありがとうが溢れます。大切な人にも贈れます。",
-    body_en: "Enter a name, and the screen overflows with thank-yous that call it again and again. You can send one to someone, too.",
+    body_ja: "名前を入れると、その名を何度も呼びながら、ありがとうと、前向きな言霊が溢れます。大切な人にも贈れます。",
+    body_en: "Enter a name, and the screen overflows with thank-yous and words of good fortune, calling it again and again. You can send one to someone, too.",
     for_ja: "スマホでもパソコンでも", for_en: "Phone or computer",
     href: "/games/arigato",
     story_head_ja: "言葉には、魂が宿る。", story_head_en: "Words have a soul.",
