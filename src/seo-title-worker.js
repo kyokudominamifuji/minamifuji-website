@@ -1,5 +1,6 @@
 import { englishKodanResponse, ENGLISH_KODAN_PATHS } from "./english-kodan-page.js";
 import { eventPageResponse, EVENT_PAGES } from "./event-page.js";
+import { publicSubtitlesResponse, PUBLIC_SUBTITLES_PATH } from "./public-subtitles.js";
 import polishHomepage from "./homepage-polish.js";
 import igaSubtitlesHtml from "./iga-subtitles.js";
 import classSubtitlesHtml from "./class-subtitles.js";
@@ -195,6 +196,8 @@ export default {
         "x-robots-tag": "noindex, nofollow, noarchive"
       } });
     }
+    // ライブ字幕の一般公開版。サイトのAIは使わない。
+    if (path === PUBLIC_SUBTITLES_PATH || path === PUBLIC_SUBTITLES_PATH + "/") return publicSubtitlesResponse();
     // Paper-answer edition: an independent game with its own local save key.
     if (path === "/games/tono-paper" || path === "/games/tono-paper/" || path === "/games/tono-paper/index.html") {
       return new Response(paperGameHtml, { status: 200, headers: {
