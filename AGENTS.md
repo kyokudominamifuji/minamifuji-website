@@ -15,7 +15,7 @@ Codex と Claude が共通で読む引き継ぎメモ。作業の前に必ず読
 それ以外は次の順にWorkerが重なってHTMLを書き換えていく（下が元のHTML）:
 
 ```
-seo-title-worker → seo-worker → profile-photo-worker → site-worker → challenge-worker
+seo-title-worker → seo-worker → profile-photo-worker → site-worker
 → final-polish-worker → repertoire-worker → copy-worker → kodan-copy-worker
 → type-worker → brand-worker → worker → index.js（元のHTML）
 ```
@@ -37,6 +37,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 | `/events/2026-11-01` | seo-title-worker.js（`novemberArchivePage`） | 11/1 特別公演の記録（終了）。印刷済みQRの遷移先なのでURLは変えない。brand-worker.js / type-worker.js に残る旧ページ・旧チラシのコードは使われていない |
 | `/events/YYYY-MM-DD` `/en/events/YYYY-MM-DD` | event-page.js | 公演ごとの専用ページ（日英）。events.json に `page` がある公演だけ自動で作る。公演日を過ぎると「終了しました」の記録になり、予約欄が消える |
 | `/english-kodan` `/en/english-kodan` | english-kodan-page.js | 英語字幕講談の特設ページ（日英）。seo-title-worker から直接返す。字幕ツールへのリンクは載せない。料金・所要時間は本人確認まで載せない。写真は `PHOTOS` に追加 |
+| `/apps` `/en/apps` | apps.js（`appsPageResponse`） | 南不二のウェブアプリの一覧（日英）。Instagramの動画・プロフィールから開いてもらう短いURL。トップの `#apps` と同じ `APPS` から作る |
 | `/robots.txt` `/sitemap.xml` | seo-worker.js | |
 | `/games/tono` | tono-game.js | 殿のお気持ち（大喜利）。**1.9MBあるので丸ごと読まない** |
 | `/games/tono-paper` | tono-paper-game.js | 紙で回答版。金屏風のデザイン（2026-12-25）。3〜8人で遊べる。お題は200問。毎回3つのうち1つは必ず「歴史と講談」（40問）から出すが、画面に分野名は出さない（2026-12-25 オーナー）。**殿が喜ぶ答えを考えるゲームで、大喜利ではない**（2026-12-25 オーナー）。お題は「殿はどうされたらうれしい？」のように殿の気持ちを聞き、名詞ひとつで終わらない形にする。ボケや失敗談を求めない。紹介文に「大喜利」と書かない。画像は `assets/images/games/tono/`、フォントは `assets/fonts/`（使う文字だけに絞ってあるので、筆文字の見出しを変えるときは文字を足して作り直す。筆文字の数字「1」は「7」に見えるので使わない） |
@@ -78,9 +79,9 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
   `category: "english"` の動画は /english-kodan にも出る
 - 押すまで YouTube を読み込まない（自動再生なし）。再生は GA の `video_play` イベントで数える
 
-## 自作アプリのコーナー
+## ウェブアプリのコーナー
 
-- トップページ `#apps`（「主催者の方へ」の下）とヘッダーのメニュー。`src/apps.js` の `APPS` に1件足せば増える
+- トップページ `#apps`（演目の下、メディア掲載の上）と専用ページ `/apps`。上からすぐ行けるよう、ヘッダー（スマホは赤いボタン）とヒーローのボタンから `/apps` へつなぐ。`src/apps.js` の `APPS` に1件足せば増える
 - 載せるのは公開してよいものだけ。三宅組専用・`/subtitles/` 以下・公開前の Dice Ski は載せない
 - 「殿のお気持ち」は紙で答える版（`/games/tono-paper`）だけを載せる（2026-12-25 オーナー決定）
 - 「言霊時雨」（ことだましぐれ。`/games/arigato`。2026-12-25 に「ありがとうシャワー」から改名。贈ったリンクが切れないよう、URLは変えない）の方針（2026-12-25 オーナー）：言葉が画面いっぱいに溢れること、入力した名前をたくさん呼ぶことが一番大事。言葉の種類は多く（武家言葉・江戸っ子・講談の口上・方言・ふだんの言葉）。「絶対うまくいく」「運がいい」のような前向きな言葉も、3回に1回は中央に出す。入力は名前だけ、アプリ内に解説や本人の写真は置かない。言霊の説明は、トップページのアプリのコーナー（リンクの前）に載せる。贈るリンクは `#gift=1&to=相手`。言葉を足すときは `assets/fonts/arigato-yuji-boku.woff2` に字があるか確かめる
@@ -133,7 +134,9 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - 2026-12-15 Dice Ski の評価は100点：音素30・高低アクセント20・モーラとリズム15・抑揚10・聞き取りやすさ15・英単語の読みやすさ10。特別な指導なしに自然に読むだけで通じる候補を最優先。標準的な日本語と講談師の語り口は別々に評価する。最後は人（英語話者の初見の音読、日本語話者の聞き取り）で検証する
 - 2026-12-16 Dice Ski の無料版は「日本での最初の1日を10のひと言で」。旅行者が買いたくなる流れ（言いたいこと→英単語を読む→言えた→次が欲しい）にする。人で確かめるまで「通じる」と約束しない
 - 2026-12-25 授業ライブ字幕を、講談風デザインの一般公開版にして出す。講談専用にはせず、授業・会議・観光案内にも使える言い方にする（オーナー決定）
-- 2026-12-25 トップページに「南不二の自作アプリ」コーナーを作り、これからアプリを増やしていく（オーナー決定。実装は src/apps.js）
+- 2026-12-25 トップページに「南不二のウェブアプリ」コーナーを作り、これからアプリを増やしていく（オーナー決定。実装は src/apps.js）
+- 2026-12-25 「アプリ」だけだとインストールが要ると思われるので、「ウェブアプリ」「インストールなしで、すぐ遊べる」と書く。上からすぐ行けるボタンをつける（オーナー）
+- 2026-12-25 「南不二の挑戦」の欄は外した（オーナー決定）
 
 ## 作業ルール
 

@@ -49,8 +49,7 @@ function threePillarEnhancements(html, path) {
 
   // An evergreen navigation item must never be coupled to a single show's booking form.
   // Per-event booking links still live exclusively in the upcoming performance cards.
-  // 「活動を見る」は南不二の挑戦（音楽・三味線・世界へ）の欄へ
-  const fanTarget = html.includes('id="challenge"') ? "#challenge" : "#about";
+  const fanTarget = "#about";
   const threeCards = en ? [
     {no:"01", eyebrow:"WATCH", title:"Experience a live performance", copy:"See upcoming dates, venues, and how to book. Your first Kōdan is welcome.", url:"#stage", label:"View performances"},
     {no:"02", eyebrow:"INVITE", title:"Bring Kōdan to your venue", copy:"For cultural events, schools, organizations, workshops, and collaborations.", url:"#invite", label:"Performance inquiries"},
