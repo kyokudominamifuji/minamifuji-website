@@ -367,6 +367,14 @@ function eventJsonLd(e, lang = "ja") {
       url: /^https?:/.test(e.reservation_url || "") ? e.reservation_url : `${SITE_ORIGIN}/#stage`,
       validFrom: "2026-01-01T00:00:00+09:00"
     };
+  } else if (/^\s*(?:観覧|入場|参加|木戸銭)?\s*無料/.test(e.price_ja || "")) {
+    data.offers = {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "JPY",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_ORIGIN}${en ? "/en/" : "/"}`
+    };
   }
   return data;
 }
