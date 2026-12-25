@@ -1,4 +1,5 @@
 import { englishKodanResponse, ENGLISH_KODAN_PATHS } from "./english-kodan-page.js";
+import { eventPageResponse, EVENT_PAGES } from "./event-page.js";
 import polishHomepage from "./homepage-polish.js";
 import igaSubtitlesHtml from "./iga-subtitles.js";
 import classSubtitlesHtml from "./class-subtitles.js";
@@ -83,9 +84,9 @@ header{background:#201e1a;color:#fff;padding:18px 24px}header a{color:inherit;te
 
 // ---------------------------------------------------------------------------
 // 存在するページの一覧。ここに無いURLは「ページが見つかりません（404）」になる。
-// 新しいページ（例: /events/2027-01-23）を追加したら、ここにも追記すること。
+// 新しいページを追加したら、ここにも追記すること。
 // 画像などの静的ファイルは assets/ から Cloudflare が直接配信するので不要。
-// ゲーム・字幕ページは下の fetch() 内で個別に処理しているので不要。
+// ゲーム・字幕ページと公演の専用ページ（event-page.js）は下の fetch() 内で個別に処理しているので不要。
 // ---------------------------------------------------------------------------
 const KNOWN_PAGES = new Set([
   "/",
@@ -232,6 +233,9 @@ export default {
     if ([...ENGLISH_KODAN_PATHS.ja, ...ENGLISH_KODAN_PATHS.en].includes(path)) {
       return englishKodanResponse(path);
     }
+    // 公演ごとの専用ページ（日英）。events.json に page がある公演だけ。
+    const eventPage = eventPageResponse(path);
+    if (eventPage) return eventPage;
     // 旧URL /index.html はトップページへ転送。
     if (path === "/index.html") return Response.redirect(new URL("/", request.url).toString(), 301);
     if (path === "/en/index.html") return Response.redirect(new URL("/en/", request.url).toString(), 301);
@@ -268,6 +272,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/en" || url.pathname.startsWith("/en/")) {
       html = html.replaceAll('href="/english-kodan"', 'href="/en/english-kodan"');
+      for (const e of EVENT_PAGES) html = html.replaceAll(`href="${e.detail_url}"`, `href="/en${e.detail_url}"`);
       html = html.replace(
         '>鍵盤に命を吹き込んだ男たち</h4>',
         '>The Men Who Breathed Life into the Keys</h4>'

@@ -268,8 +268,28 @@
     "reservation_url": "mailto:nagoyakoudan@gmail.com?subject=%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%BA%8C%E5%9B%9E%E3%83%BB%E5%90%8D%E5%8F%A4%E5%B1%8B%20%E9%A1%98%E7%8E%8B%E5%AF%BA%E8%AC%9B%E8%AB%87%E4%BC%9A%20%E4%BA%88%E7%B4%84",
     "reservation_label_ja": "ご予約・お問い合わせ（メール）↗ ／ TEL 090-7914-4476（SMS可）",
     "reservation_label_en": "Booking inquiry (email) ↗ / Tel +81-90-7914-4476 (SMS OK)",
+    "detail_url": "/events/2027-02-06",
+    "page": {
+      "updated": "2026-12-25",
+      "heading_ja": "第42回 名古屋 願王寺講談会",
+      "heading_en": "42nd Nagoya Gannōji Kōdan Performance",
+      "lead_ja": "名古屋駅から歩いて3分の願王寺で、講談師5人が語りを披露します。旭堂南不二の演目は『源平盛衰記・那須余一』です。",
+      "lead_en": "Five kōdan storytellers perform at Gannōji, a 3-minute walk from Nagoya Station. Kyokudo Minamifuji performs Nasu no Yoichi, from the Genpei Seisuiki. The stories are told in Japanese.",
+      "story_heading_ja": "那須余一とは",
+      "story_heading_en": "The story of Nasu no Yoichi",
+      "story_ja": "源平の屋島の戦い。平家の小舟に掲げられた扇の的を、源氏方の若き弓の名手・那須余一が狙います。揺れる波、吹く風、見守る両軍。一本の矢にすべてを懸ける名場面です。",
+      "story_en": "The Battle of Yashima, late 12th century. The Heike raise a fan on a small boat as a target, and Nasu no Yoichi, a young archer of the Genji, takes aim. Waves, wind, and two armies watching: everything rests on a single arrow.",
+      "postal_code": "453-0015",
+      "phone": "090-7914-4476",
+      "phone_note_ja": "SMSでも受け付けています",
+      "phone_note_en": "text messages welcome",
+      "organizer_ja": "上方講談協会",
+      "organizer_en": "Kamigata Kōdan Association",
+      "contact_ja": "上方講談協会 名古屋支部",
+      "contact_en": "Kamigata Kōdan Association, Nagoya branch"
+    },
     "flyer_url": "/images/flyers/2027-02-06-gannoji-kodankai.jpeg",
-    "program_ja": "旭堂南不二『源平盛衰記・那須余一』／ 旭堂南文字『無筆の出世』／ 旭堂南山『寛永三馬術・梅花の誉れ』／ 中入り ／ 旭堂南生『大久保彦左衛門の外交』／ 旭堂南左衛門『明智光秀の眉間割り』",
-    "program_en": "Kyokudo Minamifuji — Genpei Seisuiki: Nasu no Yoichi / Kyokudo Nanmoji — Muhitsu no Shusse (The Illiterate Man's Rise) / Kyokudo Nanzan — Kan'ei Sanbajutsu: Baika no Homare / Intermission / Kyokudo Nansei — The Diplomacy of Ōkubo Hikozaemon / Kyokudo Nanzaemon — Akechi Mitsuhide no Miken-wari"
+    "program_ja": "旭堂南不二『源平盛衰記・那須余一』／ 旭堂南生『大久保彦左衛門の外交』／ 旭堂南山『寛永三馬術・梅花の誉れ』／ 中入り ／ 旭堂南文字『無筆の出世』／ 旭堂南左衛門『明智光秀の眉間割り』",
+    "program_en": "Kyokudo Minamifuji — Genpei Seisuiki: Nasu no Yoichi / Kyokudo Nansei — The Diplomacy of Ōkubo Hikozaemon / Kyokudo Nanzan — Kan'ei Sanbajutsu: Baika no Homare / Intermission / Kyokudo Nanmoji — Muhitsu no Shusse (The Illiterate Man's Rise) / Kyokudo Nanzaemon — Akechi Mitsuhide no Miken-wari"
   }
 ]
