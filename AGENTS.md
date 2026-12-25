@@ -45,6 +45,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 | `/dice-ski/` | dice-ski-page.js ＋ `assets/dice-ski/` | **Dice Ski（だいすき）**：英単語を読んで日本語を話す教材。公開前のため検索よけ（`HIDE_FROM_SEARCH`）。有料APIは使わない。説明・テスト・作り直し方は `docs/dice-ski.md` |
 | `/subtitles/iga` | iga-subtitles.js | 講談ライブ字幕スタジオ（本人用）。**非公開のまま** |
 | `/subtitles/class` `/subtitles/m` | class-subtitles*.js | 授業ライブ字幕（PC版・スマホ版） |
+| `/live-subtitles` | public-subtitles.js | **ライブ字幕の一般公開版**（講談風デザイン、日英中、パソコン版Chrome専用）。中身は class-subtitles.js を読み替えて使う。**サイトのAI（Workers AI）は呼ばない**ので翻訳費用は出ない。`/subtitles/class` の文言を変えたら public-subtitles.js の `SWAPS` も確認 |
 | `/subtitles/kodan` | kodan-subtitles.js | 講談ライブ字幕（練習モードつき）。①台本→②練習（台本と字幕を比べてまちがいを自動で見つける）→③本番 |
 | `/subtitles/en` | kodan-en-subtitles.js | 講談 英語字幕（英語のみ・シンプル版）。ライブ翻訳（Chrome内蔵）が基本。台本は用語集として使い、人名・地名などの聞き間違い（同音異義語）を台本の表記に直し、台本の英語で訳す。日本語の同時表示あり。**サイトのAI（Workers AI）は使わない**：用語集はChrome内蔵AI（Prompt API）か、利用者自身のAIへのコピー＆貼り付けで作る |
 | `/subtitles/api/translate` | subtitle-translate-api.js | Workers AI で翻訳。**利用回数に応じて費用がかかる** |
@@ -124,6 +125,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - 2026-12-16 教材のブランドは「Dice Ski（だいすき）」、英語表記「Dice Ski」（2語、ハイフンなし）、キャッチコピー「Read English. Speak Japanese.」、URLは `/dice-ski/`。日本語はひらがなの「だいすき」。前の名前（Eye-Tie）は英語でイタリア人への蔑称にあたるため廃止し、旧URLも削除。どこにも使わない
 - 2026-12-15 Dice Ski の評価は100点：音素30・高低アクセント20・モーラとリズム15・抑揚10・聞き取りやすさ15・英単語の読みやすさ10。特別な指導なしに自然に読むだけで通じる候補を最優先。標準的な日本語と講談師の語り口は別々に評価する。最後は人（英語話者の初見の音読、日本語話者の聞き取り）で検証する
 - 2026-12-16 Dice Ski の無料版は「日本での最初の1日を10のひと言で」。旅行者が買いたくなる流れ（言いたいこと→英単語を読む→言えた→次が欲しい）にする。人で確かめるまで「通じる」と約束しない
+- 2026-12-25 授業ライブ字幕を、講談風デザインの一般公開版にして出す。講談専用にはせず、授業・会議・観光案内にも使える言い方にする（オーナー決定）
 
 ## 作業ルール
 
