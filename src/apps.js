@@ -25,8 +25,8 @@ export const APPS = [
     href: "/games/tono-paper"
   },
   {
-    mark: "礼", ja: "ありがとうシャワー", en: "Arigatō Shower",
-    body_ja: "名前を入れると、その名を何度も呼びながら、ありがとうと、前向きな言霊が溢れます。大切な人にも贈れます。",
+    mark: "言", ja: "言霊時雨（ことだましぐれ）", en: "Kotodama Shigure — A Shower of Kind Words",
+    body_ja: "名前を入れると、その名を何度も呼びながら、ありがとうと、前向きな言霊が降りそそぎます。大切な人にも贈れます。",
     body_en: "Enter a name, and the screen overflows with thank-yous and words of good fortune, calling it again and again. You can send one to someone, too.",
     for_ja: "スマホでもパソコンでも", for_en: "Phone or computer",
     href: "/games/arigato",
