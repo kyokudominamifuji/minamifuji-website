@@ -18,8 +18,8 @@ export const APPS = [
   },
   {
     mark: "殿", ja: "殿のお気持ち", en: "Tono no Okimochi",
-    body_ja: "殿の選んだお題に、家臣が紙で答える。殿のお気に入りには小判が1枚。講談風の大喜利ゲームです。",
-    body_en: "The lord picks a question; his retainers write their answers on paper, and his favorite wins a gold coin. A kōdan-style party game.",
+    body_ja: "殿が喜ぶのは、どんな答え？ 殿の気持ちを思い浮かべて、家臣が紙に書く。お気に入りの答えには小判が1枚。",
+    body_en: "What answer would please the lord? Retainers imagine how he feels and write it on paper. His favorite wins a gold coin.",
     for_ja: "スマホ1台と紙・ペン、4〜6人", for_en: "4–6 players, one phone, paper and pens",
     href: "/games/tono-paper"
   },
