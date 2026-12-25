@@ -20,7 +20,7 @@ export const APPS = [
     mark: "殿", ja: "殿のお気持ち", en: "Tono no Okimochi",
     body_ja: "殿が喜ぶのは、どんな答え？ 殿の気持ちを思い浮かべて、家臣が紙に書く。お気に入りの答えには小判が1枚。",
     body_en: "What answer would please the lord? Retainers imagine how he feels and write it on paper. His favorite wins a gold coin.",
-    for_ja: "スマホ1台と紙・ペン、4〜6人", for_en: "4–6 players, one phone, paper and pens",
+    for_ja: "スマホ1台と紙・ペン、3〜8人", for_en: "3–8 players, one phone, paper and pens",
     href: "/games/tono-paper"
   },
   {

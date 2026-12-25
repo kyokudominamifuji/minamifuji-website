@@ -39,7 +39,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 | `/english-kodan` `/en/english-kodan` | english-kodan-page.js | 英語字幕講談の特設ページ（日英）。seo-title-worker から直接返す。字幕ツールへのリンクは載せない。料金・所要時間は本人確認まで載せない。写真は `PHOTOS` に追加 |
 | `/robots.txt` `/sitemap.xml` | seo-worker.js | |
 | `/games/tono` | tono-game.js | 殿のお気持ち（大喜利）。**1.9MBあるので丸ごと読まない** |
-| `/games/tono-paper` | tono-paper-game.js | 紙で回答版。金屏風のデザイン（2026-12-25）。お題は200問。毎回3つのうち1つは必ず「歴史と講談」（40問）から出す。**殿が喜ぶ答えを考えるゲームで、大喜利ではない**（2026-12-25 オーナー）。お題は「殿はどうされたらうれしい？」のように殿の気持ちを聞き、名詞ひとつで終わらない形にする。ボケや失敗談を求めない。紹介文に「大喜利」と書かない。画像は `assets/images/games/tono/`、フォントは `assets/fonts/`（使う文字だけに絞ってあるので、筆文字の見出しを変えるときは文字を足して作り直す。筆文字の数字「1」は「7」に見えるので使わない） |
+| `/games/tono-paper` | tono-paper-game.js | 紙で回答版。金屏風のデザイン（2026-12-25）。3〜8人で遊べる。お題は200問。毎回3つのうち1つは必ず「歴史と講談」（40問）から出すが、画面に分野名は出さない（2026-12-25 オーナー）。**殿が喜ぶ答えを考えるゲームで、大喜利ではない**（2026-12-25 オーナー）。お題は「殿はどうされたらうれしい？」のように殿の気持ちを聞き、名詞ひとつで終わらない形にする。ボケや失敗談を求めない。紹介文に「大喜利」と書かない。画像は `assets/images/games/tono/`、フォントは `assets/fonts/`（使う文字だけに絞ってあるので、筆文字の見出しを変えるときは文字を足して作り直す。筆文字の数字「1」は「7」に見えるので使わない） |
 | `/games/arigato` | arigato-game.js | ありがとうシャワー |
 | `/games/miyake` | miyake-game.js | 三宅組専用。**非公開のまま** |
 | `/dice-ski/` | dice-ski-page.js ＋ `assets/dice-ski/` | **Dice Ski（だいすき）**：英単語を読んで日本語を話す教材。公開前のため検索よけ（`HIDE_FROM_SEARCH`）。有料APIは使わない。説明・テスト・作り直し方は `docs/dice-ski.md` |
