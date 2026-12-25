@@ -2,7 +2,6 @@
 //
 // - 演目一覧：作品群（太閤記など）ごとに折りたたむ（見出しと紹介文だけ見せ、タップで開く）
 // - プロフィール：経歴の物語は見せ、「古典講談では…」以降の活動紹介を「続きを読む」で折りたたむ
-// - 「南不二の挑戦」を、お問い合わせ（最後の呼びかけ）の前へ移す
 // - 見出しの改行位置（日本語の文節で折り返す）・余白・公演カード・出演依頼プランの見た目
 // 文言は増やさない。新しく出す言葉には data-ja / data-en を付ける（英語ページは en-final-pass.js が英語にする）。
 
@@ -34,14 +33,6 @@ function collapseProfile(html) {
     out = out.replace(lastKeep, lastKeep + more);
     return out + sig;
   });
-}
-
-function moveChallenge(html) {
-  const challenge = html.match(/<section id="challenge"[\s\S]*?<\/section>/)?.[0];
-  if (!challenge || !html.includes('<section class="mf-media" id="media">')) return html;
-  return html
-    .replace(challenge, "")
-    .replace('<section class="mf-media" id="media">', () => challenge + '\n<section class="mf-media" id="media">');
 }
 
 const STYLE = `<style id="mf-homepage-polish">
@@ -107,6 +98,5 @@ export default function polishHomepage(html, path) {
   if (!TOP_PAGES.includes(path) || html.includes('id="mf-homepage-polish"')) return html;
   html = collapseRepertoire(html);
   html = collapseProfile(html);
-  html = moveChallenge(html);
   return html.replace("</head>", () => STYLE + "\n</head>");
 }

@@ -1,4 +1,4 @@
-import site from "./challenge-worker.js";
+import site from "./final-polish-worker.js";
 
 export default {
   async fetch(request, env, ctx) {

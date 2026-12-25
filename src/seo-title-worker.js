@@ -17,7 +17,7 @@ import upgradeHomepage from "./homepage-upgrade.js";
 import applyAgentRedesign from "./agent-redesign.js";
 import applyEnglishFinalPass from "./en-final-pass.js";
 import addNoteLinks from "./note-link.js";
-import addAppsCorner from "./apps.js";
+import addAppsCorner, { appsPageResponse } from "./apps.js";
 import { diceSkiResponse, DICE_SKI_PATHS } from "./dice-ski-page.js";
 
 function ensureAssociationLink(html, path) {
@@ -237,6 +237,9 @@ export default {
     if ([...ENGLISH_KODAN_PATHS.ja, ...ENGLISH_KODAN_PATHS.en].includes(path)) {
       return englishKodanResponse(path);
     }
+    // ウェブアプリの一覧ページ（日英）。
+    const appsPage = appsPageResponse(path);
+    if (appsPage) return appsPage;
     // 公演ごとの専用ページ（日英）。events.json に page がある公演だけ。
     const eventPage = eventPageResponse(path);
     if (eventPage) return eventPage;
