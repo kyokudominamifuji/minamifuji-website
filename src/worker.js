@@ -265,7 +265,7 @@ function isListed(e) {
   return e && e.status !== "hidden" && e.status !== "draft" && e.date;
 }
 
-function minamifujiPiece(e) {
+export function minamifujiPiece(e) {
   const ja = (String(e.program_ja || "").match(/旭堂\s*南不二\s*『([^』]+)』/) || [])[1]
     || (String(e.tagline_ja || "").match(/旭堂\s*南不二\s*『([^』]+)』/) || [])[1] || "";
   const en = (String(e.program_en || "").match(/Kyokudo Minamifuji\s+—\s+([^/]+?)\s*(?:\/|$)/) || [])[1]
@@ -333,8 +333,10 @@ function startTime(e) {
   return m ? `${e.date}T${m[1].padStart(2, "0")}:${m[2]}:00+09:00` : e.date;
 }
 
-function eventJsonLd(e, lang = "ja") {
+export function eventJsonLd(e, lang = "ja") {
   const en = lang === "en";
+  // 専用ページ（events.json の page）がある公演は、そのURLを公演データのURLにする
+  const pageUrl = e.page && e.detail_url ? `${SITE_ORIGIN}${en ? "/en" : ""}${e.detail_url}` : "";
   const [venueName, ...rest] = String((en && e.venue_en) || e.venue_ja || "").split(/\s*·\s*/);
   const address = rest.join(" ").replace(/（[^）]*）/g, "").trim();
   const price = (String(e.price_ja || "").match(/([\d,]+)\s*円/) || [])[1];
@@ -355,7 +357,7 @@ function eventJsonLd(e, lang = "ja") {
       ? [e.category_en, e.tagline_en, e.time_en, e.price_en].filter(Boolean).join(" / ")
       : [e.category_ja, e.tagline_ja || (piece.ja ? `旭堂南不二『${piece.ja}』` : ""), e.time_ja, e.price_ja].filter(Boolean).join(" ／ "),
     performer: { "@type": "Person", name: en ? "Kyokudo Minamifuji" : "旭堂南不二", alternateName: en ? "旭堂南不二" : "Kyokudo Minamifuji", url: `${SITE_ORIGIN}/` },
-    url: `${SITE_ORIGIN}${en ? "/en/" : "/"}#stage`,
+    url: pageUrl || `${SITE_ORIGIN}${en ? "/en/" : "/"}#stage`,
     inLanguage: lang
   };
   data.image = [new URL(e.flyer_url || "/images/og/minamifuji-og.jpg", SITE_ORIGIN).href];
@@ -364,7 +366,7 @@ function eventJsonLd(e, lang = "ja") {
       "@type": "Offer",
       price: price.replace(/,/g, ""),
       priceCurrency: "JPY",
-      url: /^https?:/.test(e.reservation_url || "") ? e.reservation_url : `${SITE_ORIGIN}/#stage`,
+      url: /^https?:/.test(e.reservation_url || "") ? e.reservation_url : pageUrl || `${SITE_ORIGIN}/#stage`,
       validFrom: "2026-01-01T00:00:00+09:00"
     };
   } else if (/^\s*(?:観覧|入場|参加|木戸銭)?\s*無料/.test(e.price_ja || "")) {

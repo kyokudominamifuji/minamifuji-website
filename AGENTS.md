@@ -35,6 +35,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 |---|---|---|
 | `/` `/en/` | Worker の重ね構成 | トップページ。写真の「高座の風景」（#scenes）は src/gallery.js |
 | `/events/2026-11-01` | seo-title-worker.js（`novemberArchivePage`） | 11/1 特別公演の記録（終了）。印刷済みQRの遷移先なのでURLは変えない。brand-worker.js / type-worker.js に残る旧ページ・旧チラシのコードは使われていない |
+| `/events/YYYY-MM-DD` `/en/events/YYYY-MM-DD` | event-page.js | 公演ごとの専用ページ（日英）。events.json に `page` がある公演だけ自動で作る。公演日を過ぎると「終了しました」の記録になり、予約欄が消える |
 | `/english-kodan` `/en/english-kodan` | english-kodan-page.js | 英語字幕講談の特設ページ（日英）。seo-title-worker から直接返す。字幕ツールへのリンクは載せない。料金・所要時間は本人確認まで載せない。写真は `PHOTOS` に追加 |
 | `/robots.txt` `/sitemap.xml` | seo-worker.js | |
 | `/games/tono` | tono-game.js | 殿のお気持ち（大喜利）。**1.9MBあるので丸ごと読まない** |
@@ -65,6 +66,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - 任意の項目: `detail_url`（詳細ページへのリンク。外部URLは新しいタブで開く。文言は `detail_label_ja` / `detail_label_en`）、
   `note_ja` / `note_en`（キャッチの下に出すひとこと。`\n` で改行）、`featured: true`（目立つ枠で表示）、
   `subtitles_en: true`（英語字幕あり。公演カードにバッジが付き、/english-kodan に表示される）
+- 専用ページを作る公演は、`detail_url` を `/events/YYYY-MM-DD` にして `page`（見出し・紹介文・主催・電話など。例は 2027-02-06）を書く。サイトマップにも自動で載る
 - 特定の公演IDをコードに直接書かない。必要な違いは events.json の項目で表す
 
 ## 動画
