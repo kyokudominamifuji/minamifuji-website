@@ -61,7 +61,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
   main にマージすれば自動デプロイ（Workers Builds）で反映される。raw.githubusercontent.com からは読まない（リポジトリを非公開にしても動くように）
 - チラシ画像は `assets/images/flyers/YYYY-MM-DD-公演名.jpeg` に置き、`flyer_url` は `/images/flyers/...` と書く
 - 終わった公演は自動で「これまでの公演」（`#archive`、年ごと・新しい順）に移る。載せたくない公演は `"archive": false`
-- これからの公演は Google 検索向けの公演データ（schema.org Event）を自動で出す。日時は `time_ja` の「○○:○○開演」、料金は `price_ja` の最初の「○円」から読む
+- これからの公演は Google 検索向けの公演データ（schema.org Event）を自動で出す。日時は `time_ja` の「○○:○○開演」、料金は `price_ja` の最初の「○円」から読む（トップページでは「観覧無料」などで始まる公演は0円として出す）
 - 任意の項目: `detail_url`（詳細ページへのリンク。外部URLは新しいタブで開く。文言は `detail_label_ja` / `detail_label_en`）、
   `note_ja` / `note_en`（キャッチの下に出すひとこと。`\n` で改行）、`featured: true`（目立つ枠で表示）、
   `subtitles_en: true`（英語字幕あり。公演カードにバッジが付き、/english-kodan に表示される）
