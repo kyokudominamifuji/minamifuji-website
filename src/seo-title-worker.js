@@ -17,6 +17,7 @@ import upgradeHomepage from "./homepage-upgrade.js";
 import applyAgentRedesign from "./agent-redesign.js";
 import applyEnglishFinalPass from "./en-final-pass.js";
 import addNoteLinks from "./note-link.js";
+import addAppsCorner from "./apps.js";
 import { diceSkiResponse, DICE_SKI_PATHS } from "./dice-ski-page.js";
 
 function ensureAssociationLink(html, path) {
@@ -261,6 +262,7 @@ export default {
     html = polishHomepage(html, path);
     html = applyAgentRedesign(html, path);
     html = addNoteLinks(html, path);
+    html = addAppsCorner(html, path);
 
     html = html.replace(
       /<h4 data-ja="鍵盤に命をかけた男たち" data-en="Men Who Gave Their Lives to the Keys">[\s\S]*?<\/h4>/,
