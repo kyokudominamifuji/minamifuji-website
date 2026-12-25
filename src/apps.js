@@ -25,8 +25,8 @@ export const APPS = [
   },
   {
     mark: "礼", ja: "ありがとうシャワー", en: "Arigatō Shower",
-    body_ja: "名前を入れると、ありがとうと褒め言葉が次々と降ってくる。誰かに贈ることもできます。",
-    body_en: "Enter a name and thank-yous and compliments come raining down. You can send one to someone, too.",
+    body_ja: "「有り難き幸せ！」「感謝つかまつる！」 名前を入れると、講談調のありがとうが降ってきます。大切な人にも贈れます。",
+    body_en: "Enter a name and samurai-style thank-yous come raining down, brush-written on paper strips. You can send a shower to someone, too.",
     for_ja: "スマホでもパソコンでも", for_en: "Phone or computer",
     href: "/games/arigato"
   }

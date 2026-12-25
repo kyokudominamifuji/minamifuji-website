@@ -83,6 +83,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 - トップページ `#apps`（「主催者の方へ」の下）とヘッダーのメニュー。`src/apps.js` の `APPS` に1件足せば増える
 - 載せるのは公開してよいものだけ。三宅組専用・`/subtitles/` 以下・公開前の Dice Ski は載せない
 - 「殿のお気持ち」は紙で答える版（`/games/tono-paper`）だけを載せる（2026-12-25 オーナー決定）
+- 「ありがとうシャワー」（`/games/arigato`）は講談版・言霊（2026-12-25 オーナー）。「有り難き幸せ」「感謝つかまつる」のような講談調の言葉が短冊になって降る。贈るリンクは `#gift=1&to=相手&from=贈り主&msg=ひとこと`（前の版の to だけのリンクも開ける）。言葉を足すときは `assets/fonts/arigato-yuji-boku.woff2` に字があるか確かめる
 
 ## 画像
 

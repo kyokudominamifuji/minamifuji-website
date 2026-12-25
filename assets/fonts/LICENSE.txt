@@ -1,5 +1,5 @@
 このフォルダーのフォントは SIL Open Font License 1.1 で配布されているものを、使う文字だけに絞ったものです。
-tono-yuji-boku.woff2 = Yuji Boku / tono-shippori-mincho.woff2 = Shippori Mincho B1
+tono-yuji-boku.woff2, arigato-yuji-boku.woff2 = Yuji Boku / tono-shippori-mincho.woff2 = Shippori Mincho B1
 
 Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)
 
