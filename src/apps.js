@@ -18,11 +18,10 @@ export const APPS = [
   },
   {
     mark: "殿", ja: "殿のお気持ち", en: "Tono no Okimochi",
-    body_ja: "殿の気まぐれなお題に、家臣が答える。講談風の大喜利ゲームです。",
-    body_en: "The lord sets a whimsical question; his retainers compete with witty answers. A kōdan-style party game.",
-    for_ja: "スマホ1台で4〜6人", for_en: "4–6 players, one phone",
-    href: "/games/tono",
-    more: { href: "/games/tono-paper", ja: "紙で答える版", en: "Pen-and-paper version" }
+    body_ja: "殿の選んだお題に、家臣が紙で答える。殿のお気に入りには小判が1枚。講談風の大喜利ゲームです。",
+    body_en: "The lord picks a question; his retainers write their answers on paper, and his favorite wins a gold coin. A kōdan-style party game.",
+    for_ja: "スマホ1台と紙・ペン、4〜6人", for_en: "4–6 players, one phone, paper and pens",
+    href: "/games/tono-paper"
   },
   {
     mark: "礼", ja: "ありがとうシャワー", en: "Arigatō Shower",

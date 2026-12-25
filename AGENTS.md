@@ -82,6 +82,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker → cha
 
 - トップページ `#apps`（「主催者の方へ」の下）とヘッダーのメニュー。`src/apps.js` の `APPS` に1件足せば増える
 - 載せるのは公開してよいものだけ。三宅組専用・`/subtitles/` 以下・公開前の Dice Ski は載せない
+- 「殿のお気持ち」は紙で答える版（`/games/tono-paper`）だけを載せる（2026-12-25 オーナー決定）
 
 ## 画像
 
