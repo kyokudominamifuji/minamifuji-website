@@ -17,16 +17,28 @@ export const APPS = [
   {
     mark: "殿", ja: "殿のお気持ち", en: "Tono no Okimochi",
     body_ja: "殿が喜ぶのは、どんな答え？ 殿の気持ちを思い浮かべて、家臣が紙に書く。お気に入りの答えには小判が1枚。",
-    body_en: "What answer would please the lord? Retainers imagine how he feels and write it on paper. His favorite wins a gold coin.",
+    body_en: "What answer would please the lord? Retainers imagine how the lord feels and write it on paper. The lord's favorite wins a gold coin.",
     for_ja: "スマホ1台と紙・ペン、3〜8人", for_en: "3–8 players, one phone, paper and pens",
-    href: "/games/tono-paper", href_en: "/en/games/tono-paper", open_ja: "すぐ遊ぶ →", open_en: "Play now →"
+    href: "/games/tono-paper", href_en: "/en/games/tono-paper", open_ja: "すぐ遊ぶ →", open_en: "Play now →",
+    story_head_ja: "殿の心を、つかめるか。", story_head_en: "Can you win the lord's heart?",
+    story: [
+      ["殿の役は順番に交代。ほかのみんなは家臣になって、「殿は、どうされたらうれしい？」というお題に、殿の気持ちを思い浮かべながら、紙に答えを書いて差し出します。", "Players take turns as the lord, and everyone else serves as a retainer. A question appears: what would make the lord happy? Each retainer imagines how the lord feels, writes an answer on paper and presents it."],
+      ["正解はありません。殿は答えに順位をつけ、下位から理由を添えて発表。いちばん心に響いた答えの家臣に、小判が1枚。相手の気持ちを考えるほど、その人のことがよくわかってきます。", "There is no right answer. The lord ranks the papers and explains why, from last place up. The retainer with the favorite answer wins a gold coin. The more you think about how someone feels, the better you get to know them."],
+      ["那須与一の扇の的や忠臣蔵など、講談でおなじみの名場面のお題も。スマホ1台と紙とペンがあれば、家族でも、教室でも、宴会でも遊べます。", "Some questions come from famous kōdan scenes, like the archer Nasu no Yoichi and the Forty-Seven Ronin. All you need is one phone, paper and pens, for family, friends, classrooms or parties."]
+    ]
   },
   {
     mark: "訳", ja: "ライブ字幕", en: "Live Subtitles",
     body_ja: "話した言葉が、その場で日本語・英語・中国語の字幕に。講談、授業、会議、観光案内に。",
     body_en: "Speak, and subtitles appear in Japanese, English and Chinese. For shows, classes, meetings and tours.",
     for_ja: "パソコンのGoogle Chrome専用", for_en: "Google Chrome on a computer only",
-    href: "/live-subtitles", href_en: "/en/live-subtitles", open_ja: "すぐ使う →", open_en: "Use it now →"
+    href: "/live-subtitles", href_en: "/en/live-subtitles", open_ja: "すぐ使う →", open_en: "Use it now →",
+    story_head_ja: "言葉の壁を、字幕で越える。", story_head_en: "Subtitles that cross the language barrier.",
+    story: [
+      ["話した言葉が、その場で日本語・英語・中国語の字幕になって、スクリーンに映ります。海外のお客様も、日本のお客様も、同じ瞬間に笑えるように。", "As you speak, your words appear on screen as subtitles in Japanese, English and Chinese, so guests from abroad and from Japan can laugh at the very same moment."],
+      ["もとは、講談師・旭堂南不二が、英語字幕の講談と大学の授業のために作った道具です。台本やスライドを読み込んでおけば、人の名前や専門の言葉もまちがえにくくなります。", "Kōdan storyteller Kyokudo Minamifuji first built it for subtitled kōdan shows and university classes. Load your script or slides beforehand, and names and special terms come out right more often."],
+      ["翻訳はパソコンの Google Chrome の中で行うので、無料。登録もインストールもいりません。講談、授業、会議、観光案内に。", "Translation runs inside Google Chrome on your computer, so it's free. No sign-up, no install. For storytelling, classes, meetings and guided tours."]
+    ]
   },
   {
     mark: "言", ja: "言霊時雨（ことだましぐれ）", en: "Kotodama Shigure — A Shower of Kind Words",
