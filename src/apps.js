@@ -5,7 +5,7 @@
 //   ja / en    名前
 //   body_*     ひとこと紹介（1〜2文）
 //   for_*      使う機器・人数など
-//   href       開くページ
+//   href       開くページ（href_en は英語ページから開く英語版。2026-12-26 追加）
 //   open_*     ボタンの言葉
 //   story      任意。リンクの前に読ませる長めの説明 [[日本語, 英語], …]。見出しは story_head_ja / story_head_en。カードは横いっぱいになる
 //   more       任意。もうひとつのリンク { href, ja, en }
@@ -19,21 +19,21 @@ export const APPS = [
     body_ja: "殿が喜ぶのは、どんな答え？ 殿の気持ちを思い浮かべて、家臣が紙に書く。お気に入りの答えには小判が1枚。",
     body_en: "What answer would please the lord? Retainers imagine how he feels and write it on paper. His favorite wins a gold coin.",
     for_ja: "スマホ1台と紙・ペン、3〜8人", for_en: "3–8 players, one phone, paper and pens",
-    href: "/games/tono-paper", open_ja: "すぐ遊ぶ →", open_en: "Play now →"
+    href: "/games/tono-paper", href_en: "/en/games/tono-paper", open_ja: "すぐ遊ぶ →", open_en: "Play now →"
   },
   {
     mark: "訳", ja: "ライブ字幕", en: "Live Subtitles",
     body_ja: "話した言葉が、その場で日本語・英語・中国語の字幕に。講談、授業、会議、観光案内に。",
     body_en: "Speak, and subtitles appear in Japanese, English and Chinese. For shows, classes, meetings and tours.",
     for_ja: "パソコンのGoogle Chrome専用", for_en: "Google Chrome on a computer only",
-    href: "/live-subtitles", open_ja: "すぐ使う →", open_en: "Use it now →"
+    href: "/live-subtitles", href_en: "/en/live-subtitles", open_ja: "すぐ使う →", open_en: "Use it now →"
   },
   {
     mark: "言", ja: "言霊時雨（ことだましぐれ）", en: "Kotodama Shigure — A Shower of Kind Words",
     body_ja: "名前を入れると、その名を何度も呼びながら、ありがとうと、前向きな言霊が降りそそぎます。大切な人にも贈れます。",
     body_en: "Enter a name, and the screen overflows with thank-yous and words of good fortune, calling it again and again. You can send one to someone, too.",
     for_ja: "スマホでもパソコンでも", for_en: "Phone or computer",
-    href: "/games/arigato", open_ja: "すぐ浴びる →", open_en: "Try it now →",
+    href: "/games/arigato", href_en: "/en/games/kotodama", open_ja: "すぐ浴びる →", open_en: "Try it now →",
     story_head_ja: "言葉には、魂が宿る。", story_head_en: "Words have a soul.",
     story: [
       ["古来、日本では、言葉に宿る不思議な力を「言霊」と呼びました。声に出した言葉は、やがてまことになる。そう信じられてきたのです。", "Since ancient times, the Japanese have called the mysterious power within words kotodama. Words spoken aloud, they believed, would one day come true."],
@@ -54,14 +54,14 @@ function section(en, h = "h2") {
           ${a.story ? `<div class="mf-app-story">${t(en, a.story_head_ja, a.story_head_en, "h4")}${a.story.map(([ja, eng]) => t(en, ja, eng, "p")).join("")}</div>` : ""}
           ${t(en, a.body_ja, a.body_en, "p")}
           ${t(en, a.for_ja, a.for_en, "small")}
-          <div class="mf-app-links">${t(en, a.open_ja, a.open_en, "a", ` href="${esc(a.href)}" data-app="${esc(a.href)}" aria-label="${esc(en ? "Open " + a.en : a.ja + "を開く")}" data-en-aria-label="${esc("Open " + a.en)}"`)}${a.more ? t(en, a.more.ja, a.more.en, "a", ` class="mf-app-more" href="${esc(a.more.href)}" data-app="${esc(a.more.href)}"`) : ""}</div>
+          <div class="mf-app-links">${t(en, a.open_ja, a.open_en, "a", ` href="${esc(en && a.href_en ? a.href_en : a.href)}" data-app="${esc(en && a.href_en ? a.href_en : a.href)}" aria-label="${esc(en ? "Open " + a.en : a.ja + "を開く")}" data-en-aria-label="${esc("Open " + a.en)}"`)}${a.more ? t(en, a.more.ja, a.more.en, "a", ` class="mf-app-more" href="${esc(a.more.href)}" data-app="${esc(a.more.href)}"`) : ""}</div>
         </div>
       </li>`).join("\n      ");
   return `<section class="mf-apps" id="apps" aria-labelledby="mf-apps-title"><div class="wrap">
     <div class="eyebrow">APPS</div>
     ${t(en, "南不二のウェブアプリ", "Web Apps by Minamifuji", h, ' id="mf-apps-title"')}
     ${t(en, "インストールなしで、すぐ遊べる。", "No install. Just open and play.", "p", ' class="mf-apps-catch"')}
-    ${t(en, "どれも無料、登録もいりません。ページを開けば、その場で始まります。", "All free, no sign-up. Open the page and start. The apps are in Japanese.", "p", ' class="mf-apps-lead"')}
+    ${t(en, "どれも無料、登録もいりません。ページを開けば、その場で始まります。", "All free, no sign-up. Open the page and start.", "p", ' class="mf-apps-lead"')}
     <ul class="mf-app-list">
       ${cards}
     </ul>

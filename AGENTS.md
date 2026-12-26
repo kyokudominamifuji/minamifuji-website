@@ -41,12 +41,14 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker
 | `/robots.txt` `/sitemap.xml` | seo-worker.js | |
 | `/games/tono` | tono-game.js | 殿のお気持ち（大喜利）。**1.9MBあるので丸ごと読まない** |
 | `/games/tono-paper` | tono-paper-game.js | 紙で回答版。金屏風のデザイン（2026-12-25）。3〜8人で遊べる。お題は200問。毎回3つのうち1つは必ず「歴史と講談」（40問）から出すが、画面に分野名は出さない（2026-12-25 オーナー）。**殿が喜ぶ答えを考えるゲームで、大喜利ではない**（2026-12-25 オーナー）。お題は「殿はどうされたらうれしい？」のように殿の気持ちを聞き、名詞ひとつで終わらない形にする。ボケや失敗談を求めない。紹介文に「大喜利」と書かない。画像は `assets/images/games/tono/`、フォントは `assets/fonts/`（使う文字だけに絞ってあるので、筆文字の見出しを変えるときは文字を足して作り直す。筆文字の数字「1」は「7」に見えるので使わない） |
-| `/games/arigato` | arigato-game.js | ありがとうシャワー |
+| `/games/arigato` | arigato-game.js | 言霊時雨（ことだましぐれ。旧ありがとうシャワー） |
+| `/en/games/tono-paper` | tono-paper-en.js ＋ data/tono-questions-en.js | 殿のお気持ち（紙で回答版）の英語版。日本語版の文言を置き換えて作る（日本語版を直せば入る）。お題は同じ id の英語。日本語版にお題を足したら英語も足す |
+| `/en/games/kotodama` | kotodama-en.js | 言霊時雨の英語版。名前を何度も呼ぶ・侍言葉の感謝と前向きな言葉。日本語版の文言を置き換えて作る |
 | `/games/miyake` | miyake-game.js | 三宅組専用。**非公開のまま** |
 | `/dice-ski/` | dice-ski-page.js ＋ `assets/dice-ski/` | **Dice Ski（だいすき）**：英単語を読んで日本語を話す教材。公開前のため検索よけ（`HIDE_FROM_SEARCH`）。有料APIは使わない。説明・テスト・作り直し方は `docs/dice-ski.md` |
 | `/subtitles/iga` | iga-subtitles.js | 講談ライブ字幕スタジオ（本人用）。**非公開のまま** |
 | `/subtitles/class` `/subtitles/m` | class-subtitles*.js | 授業ライブ字幕（PC版・スマホ版） |
-| `/live-subtitles` | public-subtitles.js | **ライブ字幕の一般公開版**（講談風デザイン、日英中、パソコン版Chrome専用）。中身は class-subtitles.js を読み替えて使う。**サイトのAI（Workers AI）は呼ばない**ので翻訳費用は出ない。`/subtitles/class` の文言を変えたら public-subtitles.js の `SWAPS` も確認 |
+| `/live-subtitles` `/en/live-subtitles` | public-subtitles.js ＋ live-subtitles-en.js（英語の言葉） | **ライブ字幕の一般公開版**（講談風デザイン、日英中、パソコン版Chrome専用）。中身は class-subtitles.js を読み替えて使う。**サイトのAI（Workers AI）は呼ばない**ので翻訳費用は出ない。`/subtitles/class` の文言を変えたら public-subtitles.js の `SWAPS` も確認 |
 | `/subtitles/kodan` | kodan-subtitles.js | 講談ライブ字幕（練習モードつき）。①台本→②練習（台本と字幕を比べてまちがいを自動で見つける）→③本番 |
 | `/subtitles/en` | kodan-en-subtitles.js | 講談 英語字幕（英語のみ・シンプル版）。ライブ翻訳（Chrome内蔵）が基本。台本は用語集として使い、人名・地名などの聞き間違い（同音異義語）を台本の表記に直し、台本の英語で訳す。日本語の同時表示あり。**サイトのAI（Workers AI）は使わない**：用語集はChrome内蔵AI（Prompt API）か、利用者自身のAIへのコピー＆貼り付けで作る |
 | `/subtitles/api/translate` | subtitle-translate-api.js | Workers AI で翻訳。**利用回数に応じて費用がかかる** |
@@ -54,6 +56,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker
 | `/subtitles/api/script` | subtitle-translate-api.js | 講談の台本を行ごとに英訳・中訳、あらすじ作成（台本読込時のみ。本番中は使わない） |
 | `/subtitles/api/match` | subtitle-translate-api.js | 語った文と台本の行の意味の近さ（bge-m3）。講談字幕の本番で、字で照合できなかった文だけ呼ぶ |
 
+- 英語版のウェブアプリは日本語版の文言の置き換えで作っている。日本語版の文言を変えたら `node --test tests/apps/apps.test.mjs` で置き換えが外れていないか確かめる
 - **新しいページを追加したら、`src/seo-title-worker.js` の `KNOWN_PAGES` にも追加する**（追加しないと404になる）。
   ゲーム・字幕のように fetch() の先頭で個別に返すページは不要
 - 存在しないURLは404ページ、`/index.html` は `/` へ301転送
@@ -137,6 +140,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker
 - 2026-12-25 トップページに「南不二のウェブアプリ」コーナーを作り、これからアプリを増やしていく（オーナー決定。実装は src/apps.js）
 - 2026-12-25 「アプリ」だけだとインストールが要ると思われるので、「ウェブアプリ」「インストールなしで、すぐ遊べる」と書く。上からすぐ行けるボタンをつける（オーナー）
 - 2026-12-25 「南不二の挑戦」の欄は外した（オーナー決定）
+- 2026-12-26 ウェブアプリ3つ（殿のお気持ち・ライブ字幕・言霊時雨）の英語版を公開。トップを /en に切り替えてアプリを開くと英語版が開く形（オーナー承認）。ライブ字幕は日英とも新しいデザイン。サイトに「新デザイン」などの表記は入れない
 
 ## 作業ルール
 

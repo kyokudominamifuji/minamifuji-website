@@ -178,7 +178,10 @@ export default {
   <url><loc>${ORIGIN}/en/english-kodan</loc><lastmod>2026-12-10</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/english-kodan" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/english-kodan" /></url>
   <url><loc>${ORIGIN}/apps</loc><lastmod>2026-12-25</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/apps" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/apps" /></url>
   <url><loc>${ORIGIN}/en/apps</loc><lastmod>2026-12-25</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/apps" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/apps" /></url>
-  <url><loc>${ORIGIN}/live-subtitles</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>${ORIGIN}/live-subtitles</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/live-subtitles" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/live-subtitles" /></url>
+  <url><loc>${ORIGIN}/en/live-subtitles</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/live-subtitles" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/live-subtitles" /></url>
+  <url><loc>${ORIGIN}/en/games/tono-paper</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>${ORIGIN}/en/games/kotodama</loc><lastmod>2026-12-26</lastmod></url>
 ${eventSitemapEntries()}</urlset>`;
       return new Response(xml, { headers: { "content-type": "application/xml; charset=UTF-8", "cache-control": "public, max-age=3600" } });
     }

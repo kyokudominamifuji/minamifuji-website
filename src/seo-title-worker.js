@@ -1,6 +1,6 @@
 import { englishKodanResponse, ENGLISH_KODAN_PATHS } from "./english-kodan-page.js";
 import { eventPageResponse, EVENT_PAGES } from "./event-page.js";
-import { publicSubtitlesResponse, PUBLIC_SUBTITLES_PATH } from "./public-subtitles.js";
+import { publicSubtitlesResponse, PUBLIC_SUBTITLES_PATH, PUBLIC_SUBTITLES_EN_PATH } from "./public-subtitles.js";
 import polishHomepage from "./homepage-polish.js";
 import igaSubtitlesHtml from "./iga-subtitles.js";
 import classSubtitlesHtml from "./class-subtitles.js";
@@ -12,6 +12,8 @@ import site from "./seo-worker.js";
 import gameHtml from "./tono-game.js";
 import paperGameHtml from "./tono-paper-game.js";
 import arigatoHtml from "./arigato-game.js";
+import { tonoPaperEnResponse, TONO_PAPER_EN_PATH } from "./tono-paper-en.js";
+import { kotodamaEnResponse, KOTODAMA_EN_PATH } from "./kotodama-en.js";
 import miyakeHtml from "./miyake-game.js";
 import upgradeHomepage from "./homepage-upgrade.js";
 import applyAgentRedesign from "./agent-redesign.js";
@@ -199,6 +201,7 @@ export default {
     }
     // ライブ字幕の一般公開版。サイトのAIは使わない。
     if (path === PUBLIC_SUBTITLES_PATH || path === PUBLIC_SUBTITLES_PATH + "/") return publicSubtitlesResponse();
+    if (path === PUBLIC_SUBTITLES_EN_PATH || path === PUBLIC_SUBTITLES_EN_PATH + "/") return publicSubtitlesResponse("en");
     // Paper-answer edition: an independent game with its own local save key.
     if (path === "/games/tono-paper" || path === "/games/tono-paper/" || path === "/games/tono-paper/index.html") {
       return new Response(paperGameHtml, { status: 200, headers: {
@@ -207,6 +210,9 @@ export default {
         "x-content-type-options": "nosniff"
       } });
     }
+    // 英語版のウェブアプリ（日本語版をもとに英語にしたもの）
+    if (path === TONO_PAPER_EN_PATH || path === TONO_PAPER_EN_PATH + "/") return tonoPaperEnResponse();
+    if (path === KOTODAMA_EN_PATH || path === KOTODAMA_EN_PATH + "/") return kotodamaEnResponse();
     if (path === "/games/tono" || path === "/games/tono/") {
       return new Response(gameHtml, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store, max-age=0, must-revalidate", "x-content-type-options": "nosniff" } });
     }
