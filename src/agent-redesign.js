@@ -73,19 +73,19 @@ function trustBar(en) {
 
 function offerSection(en) {
   const cards = [
-    { no: "01", ja: "笑える講談", eng: "Kōdan that makes you laugh",
-      bodyJa: "漫才で磨いた「間」で、初めての方も笑って聴ける古典講談を。",
-      bodyEn: "Classic tales, told with timing honed on the comedy stage — easy to enjoy, even for first-timers.",
+    { no: "01", ja: "楽しめる講談", eng: "Kōdan to enjoy",
+      bodyJa: "初めてでも、物語の世界にすっと入っていける古典講談。",
+      bodyEn: "Classic tales you can step right into, even if it's your first time.",
       forJa: "講談会・地域の催し・宿泊施設", forEn: "Kōdan nights, community events, hotels",
       href: "#plan-classic", linkJa: "このプランを見る", linkEn: "See this plan" },
     { no: "02", ja: "英語字幕講談", eng: "Kōdan with English subtitles",
-      bodyJa: "語りは日本語、字幕は英語。海外の方も日本の方も、同じ場面で笑い、胸を熱くする。",
-      bodyEn: "Told in Japanese with English subtitles, so guests from abroad and from Japan laugh and feel at the very same moment.",
+      bodyJa: "語りは日本語、字幕は英語。海外の方も日本の方も、同じ場面で心が動く。",
+      bodyEn: "Told in Japanese with English subtitles, so guests from abroad and from Japan are moved at the very same moment.",
       forJa: "宿泊施設・観光施設・国際交流", forEn: "Hotels, tourist sites, international exchange",
       href: en ? "/en/english-kodan" : "/english-kodan", linkJa: "英語字幕講談について", linkEn: "About subtitled kōdan" },
-    { no: "03", ja: "教える講談", eng: "Kōdan that teaches",
-      bodyJa: "大学で講談を教える講談師が、「語る力」「伝える力」を授業と研修に。",
-      bodyEn: "A storyteller who teaches kōdan at university brings the power of speaking and storytelling to classrooms and workplaces.",
+    { no: "03", ja: "学べる講談", eng: "Kōdan to learn from",
+      bodyJa: "「語る力」「伝える力」が身につく授業と研修。講師は、大学で講談を教える講談師です。",
+      bodyEn: "Classes and workshops where you build the power to speak and tell a story, led by a storyteller who teaches kōdan at university.",
       forJa: "学校・大学・企業研修・講演", forEn: "Schools, universities, corporate training, talks",
       href: "#plan-school", linkJa: "このプランを見る", linkEn: "See this plan" }
   ];
@@ -98,7 +98,7 @@ function offerSection(en) {
     "</article>").join("");
   return '<section class="mf-three-paths" id="mf-three-paths" aria-labelledby="mf-paths-title"><div class="wrap">' +
     '<div class="mf-path-intro"><div><span class="mf-path-eyebrow">WHAT WE OFFER</span>' +
-    t(en, "笑わせて、教えて、語る。", "Laugh. Learn. Listen.", "h2", ' id="mf-paths-title"') + "</div>" +
+    t(en, "楽しめて、学べて、心が動く。", "Enjoy. Learn. Be moved.", "h2", ' id="mf-paths-title"') + "</div>" +
     t(en, "漫才、落語の見習い、教壇、起業。回り道で身につけたすべてを、一席に。",
       "Comedy, a rakugo apprenticeship, teaching, business — every detour, poured into one performance.", "p") +
     `</div><div class="mf-path-grid">${cardsMarkup}</div></div></section>`;
