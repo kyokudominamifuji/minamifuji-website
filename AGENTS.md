@@ -45,7 +45,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker
 | `/en/games/tono-paper` | tono-paper-en.js ＋ data/tono-questions-en.js | 殿のお気持ち（紙で回答版）の英語版。日本語版の文言を置き換えて作る（日本語版を直せば入る）。お題は同じ id の英語。日本語版にお題を足したら英語も足す |
 | `/en/games/kotodama` | kotodama-en.js | 言霊時雨の英語版。名前を何度も呼ぶ・侍言葉の感謝と前向きな言葉。日本語版の文言を置き換えて作る |
 | `/games/miyake` | miyake-game.js | 三宅組専用。**非公開のまま** |
-| `/dice-ski/` | dice-ski-page.js ＋ `assets/dice-ski/` | **Dice Ski（だいすき）**：英単語を読んで日本語を話す教材。公開前のため検索よけ（`HIDE_FROM_SEARCH`）。有料APIは使わない。説明・テスト・作り直し方は `docs/dice-ski.md` |
+| `/dice-ski/` | dice-ski-page.js ＋ `assets/dice-ski/` | **Dice Ski（だいすき）**：英単語を読んで日本語を話す教材。公開前のため検索よけ（`HIDE_FROM_SEARCH`）。有料APIは使わない。説明・テスト・作り直し方は `docs/dice-ski.md`。有料版は `/dice-ski/unlock/` で Gumroad のライセンスキーを入れると `/dice-ski/pro/` が開く（dice-ski-unlock.js） |
 | `/subtitles/iga` | iga-subtitles.js | 講談ライブ字幕スタジオ（本人用）。**非公開のまま** |
 | `/subtitles/class` `/subtitles/m` | class-subtitles*.js | 授業ライブ字幕（PC版・スマホ版） |
 | `/live-subtitles` `/en/live-subtitles` | public-subtitles.js ＋ live-subtitles-en.js（英語の言葉） | **ライブ字幕の一般公開版**（講談風デザイン、日英中、パソコン版Chrome専用）。中身は class-subtitles.js を読み替えて使う。**サイトのAI（Workers AI）は呼ばない**ので翻訳費用は出ない。`/subtitles/class` の文言を変えたら public-subtitles.js の `SWAPS` も確認 |

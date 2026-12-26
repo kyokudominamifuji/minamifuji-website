@@ -21,6 +21,7 @@ import applyEnglishFinalPass from "./en-final-pass.js";
 import addNoteLinks from "./note-link.js";
 import addAppsCorner, { appsPageResponse } from "./apps.js";
 import { diceSkiResponse, DICE_SKI_PATHS } from "./dice-ski-page.js";
+import { handleDiceSkiApi, handleDiceSkiPro, diceSkiUnlockPageResponse, DICE_SKI_UNLOCK_PATHS, DICE_SKI_API_PREFIX, DICE_SKI_PRO_PREFIX } from "./dice-ski-unlock.js";
 
 function ensureAssociationLink(html, path) {
   if (!["/", "/en", "/en/"].includes(path)) return html;
@@ -175,6 +176,10 @@ export default {
     }
     // Dice Ski（だいすき）: 英単語を読んで日本語を話す教材。字幕ツールとは独立したページ。
     if (DICE_SKI_PATHS.includes(path)) return diceSkiResponse();
+    // 有料版：Gumroad のライセンスキーで開ける（説明は src/dice-ski-unlock.js）
+    if (DICE_SKI_UNLOCK_PATHS.includes(path)) return diceSkiUnlockPageResponse();
+    if (path.startsWith(DICE_SKI_API_PREFIX)) return handleDiceSkiApi(request, env);
+    if (path.startsWith(DICE_SKI_PRO_PREFIX)) return handleDiceSkiPro(request, env);
     // Classroom subtitles, phone edition + its translation API (Workers AI).
     if (path === "/subtitles/api/translate") return handleTranslate(request, env);
     if (path === "/subtitles/api/homophones") return handleHomophones(request, env);

@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-18",
+ "japaneseVoice": "Open JTalk via pyopenjtalk-plus 0.4.1.post11 (mei_normal)",
+ "englishEar": "OpenAI Whisper base.en via sherpa-onnx 1.12.40 (int8), language=en",
+ "phrases": [
+  {
+   "id": "jp-000014",
+   "japanese": "すみません",
+   "diceSki": "sue me ma sin",
+   "heard": [
+    {
+     "speed": 1.0,
+     "text": "Sumimasu!"
+    },
+    {
+     "speed": 0.85,
+     "text": "Sumima said"
+    }
+   ]
+  },
+  {
+   "id": "jp-000023",
+   "japanese": "これください",
+   "diceSki": "caw let cooed ah sigh",
+   "heard": [
+    {
+     "speed": 1.0,
+     "text": "(speaking in foreign language)"
+    },
+    {
+     "speed": 0.85,
+     "text": "(speaking in foreign language)"
+    }
+   ]
+  },
+  {
+   "id": "jp-000022",
+   "japanese": "いくらですか",
+   "diceSki": "eke raw desk ah",
+   "heard": [
+    {
+     "speed": 1.0,
+     "text": "I could have this car"
+    },
+    {
+     "speed": 0.85,
+     "text": "Is it good or not?"
+    }
+   ]
+  },
+  {
+   "id": "jp-000015",
+   "japanese": "お願いします",
+   "diceSki": "own eh guy see mass",
+   "heard": [
+    {
+     "speed": 1.0,
+     "text": "(speaking in foreign language)"
+    },
+    {
+     "speed": 0.85,
+     "text": "Oh, now you guys see me?"
+    }
+   ]
+  },
+  {
+   "id": "jp-000021",
+   "japanese": "大丈夫です",
+   "diceSki": "dyed jaw booed ace",
+   "heard": [
+    {
+     "speed": 1.0,
+     "text": "Night job with this!"
+    },
+    {
+     "speed": 0.85,
+     "text": "Die job with this!"
+    }
+   ]
+  },
+  {
+   "id": "jp-000016",
+   "japanese": "おいしいです",
+   "diceSki": "oh sheathe ace",
+   "heard": [
+    {
+     "speed": 1.0,
+     "text": "Oh you see this?"
+    },
+    {
+     "speed": 0.85,
+     "text": "Oh you see this?"
+    }
+   ]
+  },
+  {
+   "id": "jp-000012",
+   "japanese": "ありがとう",
+   "diceSki": "ah dig ah toe",
+   "heard": [
+    {
+     "speed": 1.0,
+     "text": "Arigato!"
+    },
+    {
+     "speed": 0.85,
+     "text": "Arritato!"
+    }
+   ]
+  },
+  {
+   "id": "jp-000024",
+   "japanese": "わかりません",
+   "diceSki": "wok ah Dee ma same",
+   "heard": [
+    {
+     "speed": 1.0,
+     "text": "Makari Masen"
+    },
+    {
+     "speed": 0.85,
+     "text": "Makari Masai"
+    }
+   ]
+  },
+  {
+   "id": "jp-000025",
+   "japanese": "もう一度お願いします",
+   "diceSki": "Moe itchy dawn eh guy she musk",
+   "heard": [
+    {
+     "speed": 1.0,
+     "text": "(speaking in foreign language)"
+    },
+    {
+     "speed": 0.85,
+     "text": "(speaking in foreign language)"
+    }
+   ]
+  },
+  {
+   "id": "jp-000002",
+   "japanese": "はい",
+   "diceSki": "high",
+   "heard": [
+    {
+     "speed": 1.0,
+     "text": "Hey!"
+    },
+    {
+     "speed": 0.85,
+     "text": "Hey!"
+    }
+   ]
+  }
+ ]
+}
