@@ -35,7 +35,7 @@ export const APPS = [
     href: "/live-subtitles", href_en: "/en/live-subtitles", open_ja: "すぐ使う →", open_en: "Use it now →",
     story_head_ja: "言葉の壁を、字幕で越える。", story_head_en: "Subtitles that cross the language barrier.",
     story: [
-      ["話した言葉が、その場で日本語・英語・中国語の字幕になって、スクリーンに映ります。海外のお客様も、日本のお客様も、同じ瞬間に笑えるように。", "As you speak, your words appear on screen as subtitles in Japanese, English and Chinese, so guests from abroad and from Japan can laugh at the very same moment."],
+      ["話した言葉が、その場で日本語・英語・中国語の字幕になって、スクリーンに映ります。海外のお客様も、日本のお客様も、同じ瞬間に心が動くように。", "As you speak, your words appear on screen as subtitles in Japanese, English and Chinese, so guests from abroad and from Japan can share the very same moment."],
       ["もとは、講談師・旭堂南不二が、英語字幕の講談と大学の授業のために作った道具です。台本やスライドを読み込んでおけば、人の名前や専門の言葉もまちがえにくくなります。", "Kōdan storyteller Kyokudo Minamifuji first built it for subtitled kōdan shows and university classes. Load your script or slides beforehand, and names and special terms come out right more often."],
       ["翻訳はパソコンの Google Chrome の中で行うので、無料。登録もインストールもいりません。講談、授業、会議、観光案内に。", "Translation runs inside Google Chrome on your computer, so it's free. No sign-up, no install. For storytelling, classes, meetings and guided tours."]
     ]
