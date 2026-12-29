@@ -288,7 +288,7 @@ function renderPastItem(e) {
     ? `<span class="mf-archive-piece" data-ja="${esc(`演目『${piece.ja}』`)}" data-en="${esc(piece.en ? `Program: ${piece.en}` : `Program: ${piece.ja}`)}">${esc(`演目『${piece.ja}』`)}</span>`
     : "";
   const detail = e.detail_url
-    ? `<a class="mf-archive-link" href="${esc(e.detail_url)}" data-ja="詳細 →" data-en="Details →">詳細 →</a>`
+    ? `<a class="mf-archive-link" href="${esc(e.detail_url)}" data-ja="${esc(e.archive_label_ja || "詳細 →")}" data-en="${esc(e.archive_label_en || "Details →")}">${esc(e.archive_label_ja || "詳細 →")}</a>`
     : "";
   return `<li class="mf-archive-item">
           <time datetime="${esc(e.date)}"><span class="mf-archive-md">${esc(`${Number(month)}.${Number(day)}`)}</span><span class="mf-archive-dow" data-ja="${esc(WEEKDAY_JA[dow] || "")}" data-en="${esc(weekday(e.date).slice(0, 3))}">${esc(WEEKDAY_JA[dow] || "")}</span></time>
