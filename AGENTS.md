@@ -80,6 +80,7 @@ seo-title-worker → seo-worker → profile-photo-worker → site-worker
 - 短い動画はサイトから直接配信してよい：`assets/videos/` に置き（1本25MB未満。H.264・faststart で軽くする）、`src` と表紙画像 `poster` を書く
 - 動画があるときだけ、トップのヒーロー直後に動画欄「History」が出る（最大4本。`home: false` で除外）。2026-12-01 から15秒の動画は `home: false` にして、「高座の風景」の写真の先頭に置いている（src/gallery.js の SCENE_VIDEO）
   `category: "english"` の動画は /english-kodan にも出る
+- イマーシブ講談の動画（50秒・音声あり）は、トップの15秒動画のすぐ下の暗い帯（#mf-immersive）。実装は src/agent-redesign.js の `IMMERSIVE_VIDEO`
 - 押すまで YouTube を読み込まない（自動再生なし）。再生は GA の `video_play` イベントで数える
 
 ## ウェブアプリのコーナー

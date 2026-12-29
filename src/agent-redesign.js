@@ -1,6 +1,6 @@
 // トップページの「出演を頼む人（主催者）向け」並べ替え。2026-12-05 オーナー決定。
 // seo-title-worker.js で polishHomepage の後（英語化の前）に呼ぶ。
-// 並び：ヒーロー（＋実績の帯）→ 三つの講談 → 動画 → 出演情報 → …（以下は従来どおり）
+// 並び：ヒーロー（＋実績の帯）→ 三つの講談 → 動画 → イマーシブ講談の動画 → 出演情報 → …（以下は従来どおり）
 import { SCENE_VIDEO } from "./gallery.js";
 import { VIDEO_SCRIPT } from "./videos.js";
 import { BOOKING_FORM_ATTRS } from "./booking-form.js";
@@ -124,6 +124,31 @@ function videoSection(en) {
   </div></section>`;
 }
 
+// イマーシブ講談（2026-12-27 初公演）の動画。「WATCH」欄のすぐ下に、暗い帯で置く。押すまで読み込まない
+const IMMERSIVE_VIDEO = {
+  src: "/videos/immersive/immersive-kodan.mp4",
+  poster: "/videos/immersive/immersive-kodan.webp",
+  label: "動画を再生：イマーシブ講談（50秒・音声あり）",
+  label_en: "Play video: immersive kōdan (50 seconds, with sound)"
+};
+function immersiveSection(en) {
+  const v = IMMERSIVE_VIDEO;
+  return `<section class="mf-video mf-immersive" id="mf-immersive" aria-labelledby="mf-immersive-title"><div class="wrap">
+    <div class="mf-video-text">
+      <div class="eyebrow">IMMERSIVE KŌDAN</div>
+      ${t(en, "その物語の中に、あなたがいる。", "You are inside the story.", "h2", ' id="mf-immersive-title"')}
+      ${t(en, "燃える本能寺、伊賀の山道、目の前に広がる海。語りに合わせて、背景の映像が移り変わるイマーシブ講談です。",
+        "Honnō-ji in flames, a mountain trail through Iga, the open sea. In immersive kōdan, the scenery behind the storyteller changes as the tale unfolds.", "p")}
+      ${t(en, "2026年12月 初公演より（50秒・音声あり）", "From the first performance, December 2026 (50 sec, in Japanese, with sound)", "small", ' class="mf-immersive-note"')}
+    </div>
+    <div class="mf-scene-video mf-video-frame">
+      <button type="button" class="mfv-play" data-mfv-src="${esc(v.src)}" data-mfv-title="${esc(en ? v.label_en : v.label)}" aria-label="${esc(en ? v.label_en : v.label)}" data-en-aria-label="${esc(v.label_en)}">
+        <img src="${esc(v.poster)}" width="720" height="1280" alt="" loading="lazy" decoding="async">
+        <span class="mf-scene-play" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div></section>`;
+}
 
 // 主催者の方へ：チラシ・告知用のプロフィール文（3種）と宣材写真。出演料は載せない
 const PROFILES = [
@@ -192,6 +217,11 @@ const STYLE = `<style id="mf-agent-redesign-style">
 .mf-video p{margin:0 0 22px;color:#756d62;line-height:1.95;max-width:520px}
 .mf-video-cta{font-weight:700;color:#9f2d26;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
 .mf-video-frame{width:100%;max-width:300px;justify-self:end}
+.mf-immersive{background:#15130f}
+.mf-immersive .eyebrow,.mf-immersive .mf-immersive-note{color:#cfab75}
+.mf-immersive h2{color:#fffdf8;text-wrap:balance;word-break:auto-phrase}
+.mf-immersive p{color:#d5cbbb}
+.mf-immersive-note{display:block;font-size:.8rem;line-height:1.7}
 .mf-invite .mf-plan-fee{font-weight:700;color:var(--ink,#1b1b1a)}
 .mf-hero-services{margin:14px 0 0;color:#e5c99e;font-size:.92rem;letter-spacing:.06em;line-height:1.7}
 .hero .actions{margin-top:20px;flex-wrap:wrap!important;gap:10px!important}
@@ -256,7 +286,7 @@ export default function applyAgentRedesign(html, path) {
   // 三つの講談（旧「講談との出会い方、三つ。」を差し替え）を取り出しておく
   html = html.replace(/<section class="mf-three-paths"[\s\S]*?<\/section>\s*/, "");
   // ヒーロー直後：実績の帯 → 三つの講談 → 動画
-  html = html.replace(/(<section class="hero">[\s\S]*?<\/section>)/, m => m + "\n" + trustBar(en) + "\n" + offerSection(en) + "\n" + videoSection(en));
+  html = html.replace(/(<section class="hero">[\s\S]*?<\/section>)/, m => m + "\n" + trustBar(en) + "\n" + offerSection(en) + "\n" + videoSection(en) + "\n" + immersiveSection(en));
 
   // 「出演依頼」はすべて「こんな場にお呼びください」欄へ
   html = html.replace(/href="#contact"( data-ja="出演依頼")/g, 'href="#invite"$1');
