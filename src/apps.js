@@ -113,6 +113,7 @@ const TOP_STYLE = `<style id="mf-apps-top">
 .mf-apps-jump{display:none}
 @media(max-width:760px){.hero .actions .mf-hero-apps{display:none!important}}
 @media(max-width:950px){.nav .mf-apps-jump{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin-left:auto;margin-right:7px;background:#9f2d26;color:#fff;font-size:.78rem;font-weight:700;white-space:nowrap;text-decoration:none}.nav{gap:0!important}.nav .lang{white-space:nowrap;font-size:.7rem;padding:9px 9px;min-height:44px}}
+@media(max-width:430px){.nav .brand img{width:min(175px,calc(100vw - 246px))!important;height:auto!important}}
 @media(max-width:360px){.nav .mf-apps-jump{padding:0 8px;margin-right:6px;font-size:.72rem}.nav .lang{font-size:.66rem;padding:9px 7px}.nav .brand img{width:96px!important;height:auto!important}}
 </style>`;
 
