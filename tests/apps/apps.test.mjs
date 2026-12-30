@@ -28,6 +28,19 @@ function leftoverJapanese(html, allow) {
 }
 const qs = (html) => { const a = html.indexOf("export const QUESTIONS = ") + 25; return JSON.parse(html.slice(a, html.indexOf("];", a) + 1)); };
 
+test("殿のお気持ち 紙で回答版：日本語版も英語版も検索に出し、互いを対として示す", () => {
+  const O = "https://kyokudominamifuji.com";
+  const ja = paperGameHtml, en = buildTonoPaperEn();
+  for (const html of [ja, en]) {
+    assert.doesNotMatch(html, /name="robots"/);
+    assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+    assert.ok(html.includes(`hreflang="ja" href="${O}/games/tono-paper"`));
+    assert.ok(html.includes(`hreflang="en" href="${O}/en/games/tono-paper"`));
+  }
+  assert.ok(ja.includes(`rel="canonical" href="${O}/games/tono-paper"`));
+  assert.ok(en.includes(`rel="canonical" href="${O}/en/games/tono-paper"`));
+});
+
 test("置き換えはすべて見つかる", () => {
   allFound(classSubtitlesHtml, SWAPS, EN_SWAPS);
   allFound(paperGameHtml, TONO_EN_SWAPS);

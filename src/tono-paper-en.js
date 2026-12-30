@@ -34,7 +34,8 @@ header span{font:700 19px/1 var(--disp);letter-spacing:.01em}
 // [日本語版の文, 英語]。上から順に置き換える
 export const TONO_EN_SWAPS = [
   ['<html lang="ja">', '<html lang="en">'],
-  ['<meta name="robots" content="noindex,nofollow">', ''],
+  // 日本語版の canonical・hreflang は消す（英語版のものは HEAD_EN で入れる）
+  ['<link rel="canonical" href="https://kyokudominamifuji.com/games/tono-paper"><link rel="alternate" hreflang="ja" href="https://kyokudominamifuji.com/games/tono-paper"><link rel="alternate" hreflang="en" href="https://kyokudominamifuji.com/en/games/tono-paper"><link rel="alternate" hreflang="x-default" href="https://kyokudominamifuji.com/games/tono-paper">', ''],
   [HEAD_JA, HEAD_EN],
   ['<meta property="og:title" content="殿のお気持ち｜殿が喜ぶ答えを当てる、紙とペンのゲーム">', '<meta property="og:title" content="Tono no Okimochi: What Would Please the Lord?">'],
   ['<meta property="og:description" content="殿の気持ちを思い浮かべて、家臣が紙に書く。お気に入りの答えには小判が1枚。3〜8人、スマホ1台で。">', '<meta property="og:description" content="Imagine how the lord feels and write your answer on paper. The favorite wins a gold coin. 3 to 8 players, one phone."><meta property="og:locale" content="en_US">'],
