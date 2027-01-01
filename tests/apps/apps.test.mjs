@@ -41,6 +41,20 @@ test("殿のお気持ち 紙で回答版：日本語版も英語版も検索に�
   assert.ok(en.includes(`rel="canonical" href="${O}/en/games/tono-paper"`));
 });
 
+test("言霊時雨：日本語版と英語版が互いを対として示し、canonical は1つ", () => {
+  const O = "https://kyokudominamifuji.com";
+  const ja = arigatoHtml, en = buildKotodamaEn();
+  for (const html of [ja, en]) {
+    assert.doesNotMatch(html, /name="robots"/);
+    assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+    assert.equal((html.match(/hreflang="ja"/g) || []).length, 1);
+    assert.ok(html.includes(`hreflang="ja" href="${O}/games/arigato"`));
+    assert.ok(html.includes(`hreflang="en" href="${O}/en/games/kotodama"`));
+  }
+  assert.ok(ja.includes(`rel="canonical" href="${O}/games/arigato"`));
+  assert.ok(en.includes(`rel="canonical" href="${O}/en/games/kotodama"`));
+});
+
 test("置き換えはすべて見つかる", () => {
   allFound(classSubtitlesHtml, SWAPS, EN_SWAPS);
   allFound(paperGameHtml, TONO_EN_SWAPS);
