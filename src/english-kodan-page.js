@@ -8,6 +8,7 @@
 import { approvedVideos, videoCard, videoJsonLd, VIDEO_STYLE, VIDEO_SCRIPT } from "./videos.js";
 import { NAME_NOTRANSLATE_SCRIPT } from "./name-notranslate.js";
 import { BOOKING_FORM_ATTRS } from "./booking-form.js";
+import { postalAddress } from "./postal-address.js";
 import EVENTS from "./events.json";
 
 const ORIGIN = "https://kyokudominamifuji.com";
@@ -211,7 +212,7 @@ function eventItem(e, t, lang) {
 
 function eventJsonLd(e, lang) {
   const en = lang === "en";
-  const [venueName, ...rest] = String((en && e.venue_en) || e.venue_ja || "").split(/\s*·\s*/);
+  const { venueName, address } = postalAddress(e, en);
   const price = (String(e.price_ja || "").match(/([\d,]+)\s*円/) || [])[1];
   const data = {
     "@context": "https://schema.org",
@@ -223,7 +224,7 @@ function eventJsonLd(e, lang) {
     location: {
       "@type": "Place",
       name: venueName,
-      address: { "@type": "PostalAddress", streetAddress: rest.join(" ").trim() || venueName, addressCountry: "JP" }
+      address
     },
     description: en
       ? [e.category_en, e.tagline_en, "Japanese Kōdan with English subtitles", e.time_en, e.price_en].filter(Boolean).join(" / ")
