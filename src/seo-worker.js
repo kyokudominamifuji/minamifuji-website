@@ -38,12 +38,13 @@ function seoHead(lang) {
         "@type": "Person",
         "@id": `${ORIGIN}/#person`,
         "name": "旭堂南不二",
-        "alternateName": "Kyokudo Minamifuji",
+        "alternateName": ["Kyokudo Minamifuji", "きょくどう みなみふじ"],
         "url": `${ORIGIN}/`,
         "jobTitle": "講談師 / Japanese Kodan Storyteller",
         "sameAs": [
           "https://www.kamigata-kodan.jp/index.php/member/minamihuji",
-          "https://www.instagram.com/373.fuji/"
+          "https://www.instagram.com/373.fuji/",
+          "https://note.com/kyokudo373fuji"
         ],
         "description": lang === "en"
           ? "A Japanese Kodan storyteller from Fuji City, Shizuoka, bringing history and stories to today's audiences across Japan."

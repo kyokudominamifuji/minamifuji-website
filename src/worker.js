@@ -1,5 +1,6 @@
 import site from "./index.js";
 import { BOOKING_FORM_ATTRS, bookingFormPlanAttrs } from "./booking-form.js";
+import { postalAddress } from "./postal-address.js";
 // 公演データはデプロイ時に同梱する（main へ push すると自動デプロイで反映）。
 import EVENTS from "./events.json";
 
@@ -337,8 +338,7 @@ export function eventJsonLd(e, lang = "ja") {
   const en = lang === "en";
   // 専用ページ（events.json の page）がある公演は、そのURLを公演データのURLにする
   const pageUrl = e.page && e.detail_url ? `${SITE_ORIGIN}${en ? "/en" : ""}${e.detail_url}` : "";
-  const [venueName, ...rest] = String((en && e.venue_en) || e.venue_ja || "").split(/\s*·\s*/);
-  const address = rest.join(" ").replace(/（[^）]*）/g, "").trim();
+  const { venueName, address } = postalAddress(e, en, e.page?.postal_code || "");
   const price = (String(e.price_ja || "").match(/([\d,]+)\s*円/) || [])[1];
   const piece = minamifujiPiece(e);
   const data = {
@@ -351,7 +351,7 @@ export function eventJsonLd(e, lang = "ja") {
     location: {
       "@type": "Place",
       name: venueName,
-      address: { "@type": "PostalAddress", streetAddress: address || venueName, addressCountry: "JP" }
+      address
     },
     description: en
       ? [e.category_en, e.tagline_en, e.time_en, e.price_en].filter(Boolean).join(" / ")
