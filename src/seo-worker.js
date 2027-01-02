@@ -172,17 +172,18 @@ export default {
     if (url.pathname === "/sitemap.xml") {
       const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>${ORIGIN}/</loc><lastmod>2026-12-25</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/" /></url>
-  <url><loc>${ORIGIN}/en/</loc><lastmod>2026-12-25</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/" /></url>
+  <url><loc>${ORIGIN}/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/" /></url>
+  <url><loc>${ORIGIN}/en/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/" /></url>
   <url><loc>${ORIGIN}/english-kodan</loc><lastmod>2026-12-10</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/english-kodan" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/english-kodan" /></url>
   <url><loc>${ORIGIN}/en/english-kodan</loc><lastmod>2026-12-10</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/english-kodan" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/english-kodan" /></url>
-  <url><loc>${ORIGIN}/apps</loc><lastmod>2026-12-25</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/apps" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/apps" /></url>
-  <url><loc>${ORIGIN}/en/apps</loc><lastmod>2026-12-25</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/apps" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/apps" /></url>
+  <url><loc>${ORIGIN}/apps</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/apps" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/apps" /></url>
+  <url><loc>${ORIGIN}/en/apps</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/apps" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/apps" /></url>
   <url><loc>${ORIGIN}/live-subtitles</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/live-subtitles" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/live-subtitles" /></url>
   <url><loc>${ORIGIN}/en/live-subtitles</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/live-subtitles" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/live-subtitles" /></url>
   <url><loc>${ORIGIN}/games/tono-paper</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/games/tono-paper" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/games/tono-paper" /></url>
   <url><loc>${ORIGIN}/en/games/tono-paper</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/games/tono-paper" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/games/tono-paper" /></url>
-  <url><loc>${ORIGIN}/en/games/kotodama</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>${ORIGIN}/games/arigato</loc><lastmod>2026-12-25</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/games/arigato" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/games/kotodama" /></url>
+  <url><loc>${ORIGIN}/en/games/kotodama</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${ORIGIN}/games/arigato" /><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/en/games/kotodama" /></url>
 ${eventSitemapEntries()}</urlset>`;
       return new Response(xml, { headers: { "content-type": "application/xml; charset=UTF-8", "cache-control": "public, max-age=3600" } });
     }
